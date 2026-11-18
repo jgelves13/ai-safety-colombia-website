@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import SiteFooter from "@/components/site-footer";
-import SiteHeader from "@/components/site-header";
 import { GlobalSouthHackathon } from "@/components/global-south-hackathon";
-import { HERO_SECTION, PAGE_SHELL } from "@/components/ui";
+import { PAGE_SHELL } from "@/components/ui";
 import { alternativas } from "@/lib/idiomas";
 import { openGraph } from "@/lib/metadatos";
 
@@ -19,9 +18,6 @@ export const metadata: Metadata = {
 export default function PaginaGlobalSouthHackathon() {
   return (
     <main className={PAGE_SHELL}>
-      <section className={`${HERO_SECTION} [&>header:first-child]:relative z-30 overflow-visible!`}>
-        <SiteHeader active={RUTA} />
-      </section>
       <GlobalSouthHackathon locale="es" />
       <SiteFooter idioma="es" />
     </main>

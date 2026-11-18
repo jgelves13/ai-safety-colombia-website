@@ -32,6 +32,8 @@ export type EventoPasado = {
   nombre: string;
   inicio: Record<Idioma, string>;
   proyectos: Record<Idioma, string>;
+  /* La página del evento en Apart, con todos los proyectos presentados. */
+  apart: string;
   fecha: Record<Idioma, string>;
   mes: string;
   filas: Fila[];
@@ -43,6 +45,7 @@ export const EVENTOS: Record<ClaveEvento, EventoPasado> = {
     nombre: "AI Incident Response Sprint",
     inicio: { es: "/sprint", en: "/en/sprint", pt: "/pt/sprint" },
     proyectos: { es: "/sprint/proyectos", en: "/en/sprint/projects", pt: "/pt/sprint/projetos" },
+    apart: "https://apartresearch.com/sprints/ai-incident-response-sprint-2026-09-11-to-2026-09-13",
     fecha: { es: "14 sep 2026", en: "Sep 14, 2026", pt: "14 set 2026" },
     mes: "September",
     filas: sprint as Fila[],
@@ -60,6 +63,7 @@ export const EVENTOS: Record<ClaveEvento, EventoPasado> = {
       en: "/en/globalsouthaishackathon/projects",
       pt: "/pt/globalsouthaishackathon/projetos",
     },
+    apart: "https://apartresearch.com/sprints/global-south-ais-hackathon-2026-06-19-to-2026-06-21",
     fecha: { es: "20 al 22 jun 2026", en: "Jun 20 to 22, 2026", pt: "20 a 22 jun 2026" },
     mes: "June",
     filas: gs as Fila[],
