@@ -62,7 +62,7 @@ type Confirmacion = {
   nombre: string;
   correo: string;
   /* De dónde vino: 'enlace' es el correo de aceptación, con la identidad
-     firmada; 'abierto' es /sprint/confirmar/abierto, donde la persona escribió
+     firmada; 'abierto' es /aiincidentresponsesprint/confirmar/abierto, donde la persona escribió
      su nombre a mano y nadie verificó que sea quien dice. La columna existe
      para poder revisar esas filas contra la lista de seleccionados. */
   origen: "enlace" | "abierto";
@@ -297,7 +297,7 @@ export async function POST(req: Request) {
      salen de la firma y no de lo que mande el navegador, y un token que no
      cuadre se rechaza en vez de degradarse a confirmación abierta —si se
      degradara, firmar los enlaces no serviría de nada. Sin token, la petición
-     viene de /sprint/confirmar/abierto y la persona escribió sus datos. */
+     viene de /aiincidentresponsesprint/confirmar/abierto y la persona escribió sus datos. */
   const enviado = texto(crudo.token, 2000);
   const invitada = enviado ? verificarInvitacion(enviado) : null;
   if (enviado && !invitada) return NextResponse.json({ error: "enlace" }, { status: 403 });

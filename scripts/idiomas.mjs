@@ -20,7 +20,7 @@
 
    Lo que esta guarda NO cubre, porque TypeScript ya lo cubre: los archivos que
    llevan los tres idiomas adentro (`components/charts.tsx`, `lib/idiomas.ts`,
-   `lib/textos-aplicar.ts`, `app/sprint/datos.ts`). Son `Record<Idioma, …>`, así
+   `lib/textos-aplicar.ts`, `app/aiincidentresponsesprint/datos.ts`). Son `Record<Idioma, …>`, así
    que dejar un idioma sin escribir no compila. */
 
 import { createHash } from "node:crypto";
@@ -50,7 +50,7 @@ function filas() {
   return salida;
 }
 
-/** La convención del App Router: /sprint/aplicar vive en app/sprint/aplicar/page.tsx */
+/** La convención del App Router: /aiincidentresponsesprint/aplicar vive en app/aiincidentresponsesprint/aplicar/page.tsx */
 function archivo(ruta) {
   return join(RAIZ, "app", ruta === "/" ? "" : ruta, "page.tsx");
 }

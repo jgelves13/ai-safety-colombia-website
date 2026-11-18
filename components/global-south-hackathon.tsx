@@ -18,16 +18,16 @@ type Locale = "es" | "en" | "pt";
 
 /* Las pestañas de la página, en los tres idiomas. */
 const TABS = {
-  etiqueta: { es: "Secciones del hackathon", en: "Hackathon sections", pt: "Seções do hackathon" },
+  etiqueta: {
+    es: "Secciones del hackathon",
+    en: "Hackathon sections",
+    pt: "Seções do hackathon",
+  },
   proyectos: { es: "Proyectos", en: "Projects", pt: "Projetos" },
   resumen: { es: "Resumen", en: "Summary", pt: "Resumo" },
   retos: { es: "Retos", en: "Challenges", pt: "Desafios" },
   agenda: { es: "Agenda", en: "Agenda", pt: "Agenda" },
   premios: { es: "Premios", en: "Prizes", pt: "Prêmios" },
-  hubs: { es: "Hubs", en: "Hubs", pt: "Hubs" },
-  ponentes: { es: "Ponentes", en: "Speakers", pt: "Palestrantes" },
-  jurado: { es: "Jurado", en: "Judges", pt: "Júri" },
-  preguntas: { es: "Preguntas", en: "FAQ", pt: "Perguntas" },
 } satisfies Record<string, Record<Locale, string>>;
 
 /* UI strings: es/en from the old site's ui.ts, pt translated from them.
@@ -39,15 +39,9 @@ const ui = {
     altMeta: "19-21 de junio · Bogotá presencial u online",
     altLead:
       "Un fin de semana para construir herramientas, evaluaciones e investigación de política sobre los riesgos de IA que más importan en la región.",
-    closedNote: "Las postulaciones al hackathon cerraron.",
-    closedButton: "Postulaciones cerradas",
-    modeClosed: "Postulaciones cerradas · 12 jun",
-    altSecondaryCta: "Ver retos",
+    closedNote: "Este hackathon ya terminó",
     altPanelTitle: "Destacados",
     altPanelAria: "Datos clave del hackathon",
-    finalKicker: "Postulaciones cerradas",
-    finalTitle: "Las postulaciones al hub presencial de Bogotá cerraron.",
-    onlineFooter: "La participación en línea se gestiona directamente con Apart Research.",
     whatTitle: "¿Qué es?",
     whyTitle: "¿Por qué participar?",
     tracksTitle: "Retos",
@@ -58,11 +52,13 @@ const ui = {
     ourHub: "Nuestro hub",
     whoTitle: "¿Quién puede participar?",
     agendaTitle: "Agenda · 3 días",
-    agendaNote: "Agenda aproximada. Apart confirmará los horarios exactos con las personas inscritas.",
+    agendaNote:
+      "Agenda aproximada. Apart confirmará los horarios exactos con las personas inscritas.",
     judgesTitle: "Jurado",
     judgeEvalLabel: "Evalúa:",
     camaraLabel: "Perfil en la Cámara",
-    judgesTba: "Jurado por confirmar. Anunciaremos a los jueces antes del evento.",
+    judgesTba:
+      "Jurado por confirmar. Anunciaremos a los jueces antes del evento.",
     sourceLabel: "Más sobre el impacto de Apart Research",
     deliverableLabel: "Entregable",
     speakersTitle: "Ponentes",
@@ -81,15 +77,9 @@ const ui = {
     altMeta: "June 19-21 · Bogotá in person or online",
     altLead:
       "A weekend building tools, evaluations, and policy research on the AI risks that matter most in the region.",
-    closedNote: "Applications to the hackathon have closed.",
-    closedButton: "Applications closed",
-    modeClosed: "Applications closed · Jun 12",
-    altSecondaryCta: "View challenges",
+    closedNote: "This hackathon has ended",
     altPanelTitle: "Highlights",
     altPanelAria: "Hackathon key facts",
-    finalKicker: "Applications closed",
-    finalTitle: "Applications to the in-person Bogotá hub have closed.",
-    onlineFooter: "Online participation is managed directly with Apart Research.",
     whatTitle: "What it is",
     whyTitle: "Why take part",
     tracksTitle: "Challenges",
@@ -100,11 +90,13 @@ const ui = {
     ourHub: "Our hub",
     whoTitle: "Who can take part",
     agendaTitle: "Agenda · 3 days",
-    agendaNote: "Approximate agenda. Apart will confirm exact times with registered participants.",
+    agendaNote:
+      "Approximate agenda. Apart will confirm exact times with registered participants.",
     judgesTitle: "Judges",
     judgeEvalLabel: "Evaluates:",
     camaraLabel: "Cámara profile",
-    judgesTba: "Judges to be announced. We will confirm the panel before the event.",
+    judgesTba:
+      "Judges to be announced. We will confirm the panel before the event.",
     sourceLabel: "More on Apart Research's impact",
     deliverableLabel: "Deliverable",
     speakersTitle: "Speakers",
@@ -123,15 +115,9 @@ const ui = {
     altMeta: "19-21 de junho · Bogotá presencial ou online",
     altLead:
       "Um fim de semana construindo ferramentas, avaliações e pesquisa de políticas sobre os riscos de IA que mais importam na região.",
-    closedNote: "As inscrições para o hackathon foram encerradas.",
-    closedButton: "Inscrições encerradas",
-    modeClosed: "Inscrições encerradas · 12 jun",
-    altSecondaryCta: "Ver desafios",
+    closedNote: "Este hackathon já terminou",
     altPanelTitle: "Destaques",
     altPanelAria: "Dados principais do hackathon",
-    finalKicker: "Inscrições encerradas",
-    finalTitle: "As inscrições para o hub presencial de Bogotá foram encerradas.",
-    onlineFooter: "A participação online é gerenciada diretamente com a Apart Research.",
     whatTitle: "O que é?",
     whyTitle: "Por que participar?",
     tracksTitle: "Desafios",
@@ -142,7 +128,8 @@ const ui = {
     ourHub: "Nosso hub",
     whoTitle: "Quem pode participar?",
     agendaTitle: "Agenda · 3 dias",
-    agendaNote: "Agenda aproximada. A Apart confirmará os horários exatos com as pessoas inscritas.",
+    agendaNote:
+      "Agenda aproximada. A Apart confirmará os horários exatos com as pessoas inscritas.",
     judgesTitle: "Júri",
     judgeEvalLabel: "Avalia:",
     camaraLabel: "Perfil na Cámara",
@@ -196,7 +183,12 @@ type ScheduleEvent = {
   note?: string;
   noteEn?: string;
 };
-type ScheduleDay = { day: string; dayEn: string; accent?: string; events: ScheduleEvent[] };
+type ScheduleDay = {
+  day: string;
+  dayEn: string;
+  accent?: string;
+  events: ScheduleEvent[];
+};
 
 type DetailCard = {
   labelEs: string;
@@ -236,7 +228,8 @@ const H3 = "text-display-4 font-semibold text-aisc-forest";
 const CUERPO = "text-body md:text-body-lg text-aisc-ink/85";
 const KICKER = "text-kicker font-bold text-aisc-coral";
 const TARJETA = "rounded-xl border border-aisc-line bg-white p-4 shadow-2xs";
-const RECUADRO = "rounded-2xl border border-aisc-forest/20 bg-aisc-sand/60 p-6 md:p-8";
+const RECUADRO =
+  "rounded-2xl border border-aisc-forest/20 bg-aisc-sand/60 p-6 md:p-8";
 const SUBSECCION = "border-t border-aisc-line pt-8";
 const PILDORA =
   "text-meta inline-flex items-center gap-1.5 rounded-full border border-aisc-forest/30 bg-aisc-sand/30 px-3 py-1 font-medium text-aisc-forest transition-colors hover:border-aisc-forest hover:bg-aisc-forest hover:text-aisc-sand";
@@ -255,12 +248,67 @@ const initials = (name: string) =>
 
 const html = (s: string | undefined) => ({ __html: s ?? "" });
 
-function Vineta({ children, html: h }: { children?: React.ReactNode; html?: string }) {
+// Tres datos del hackathon, con el mismo formato que las tarjetas de def/acc.
+const DATOS_CLAVE: Record<Locale, { valor: string; nota: string }[]> = {
+  es: [
+    {
+      valor: "2 charlas",
+      nota: "Juan Cerón (OpenAI) y Alejandro Toro (Congreso de Colombia)",
+    },
+    {
+      valor: "Jurado experto",
+      nota: "OpenAI, Google, UC Berkeley, PNUD, BID Lab y más",
+    },
+    {
+      valor: "USD 3.000",
+      nota: "En premios para los tres mejores equipos de LATAM",
+    },
+  ],
+  en: [
+    {
+      valor: "2 talks",
+      nota: "Juan Cerón (OpenAI) and Alejandro Toro (Congress of Colombia)",
+    },
+    {
+      valor: "Expert judges",
+      nota: "OpenAI, Google, UC Berkeley, UNDP, IDB Lab and more",
+    },
+    { valor: "US$3,000", nota: "In prizes for the top three LATAM teams" },
+  ],
+  pt: [
+    {
+      valor: "2 palestras",
+      nota: "Juan Cerón (OpenAI) e Alejandro Toro (Congresso da Colômbia)",
+    },
+    {
+      valor: "Júri especialista",
+      nota: "OpenAI, Google, UC Berkeley, PNUD, BID Lab e mais",
+    },
+    {
+      valor: "US$ 3.000",
+      nota: "Em prêmios para as três melhores equipes da América Latina",
+    },
+  ],
+};
+
+function Vineta({
+  children,
+  html: h,
+}: {
+  children?: React.ReactNode;
+  html?: string;
+}) {
   return (
     <li className="flex items-start gap-3">
-      <span className="mt-1.5 size-2 shrink-0 rounded-full bg-aisc-coral" aria-hidden="true" />
+      <span
+        className="mt-1.5 size-2 shrink-0 rounded-full bg-aisc-coral"
+        aria-hidden="true"
+      />
       {h !== undefined ? (
-        <span className={`text-body-sm text-aisc-ink/90 ${PROSA}`} dangerouslySetInnerHTML={html(h)} />
+        <span
+          className={`text-body-sm text-aisc-ink/90 ${PROSA}`}
+          dangerouslySetInnerHTML={html(h)}
+        />
       ) : (
         <span className="text-body-sm text-aisc-ink/90">{children}</span>
       )}
@@ -268,7 +316,13 @@ function Vineta({ children, html: h }: { children?: React.ReactNode; html?: stri
   );
 }
 
-function CuerpoPestana({ children, ancho = "max-w-[860px] px-6 md:px-8" }: { children: React.ReactNode; ancho?: string }) {
+function CuerpoPestana({
+  children,
+  ancho = "max-w-[860px] px-6 md:px-8",
+}: {
+  children: React.ReactNode;
+  ancho?: string;
+}) {
   return (
     <section className="bg-aisc-cream">
       <div className={`mx-auto w-full ${ancho} py-12 md:py-16`}>{children}</div>
@@ -278,7 +332,14 @@ function CuerpoPestana({ children, ancho = "max-w-[860px] px-6 md:px-8" }: { chi
 
 function IconoLinkedin() {
   return (
-    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false">
+    <svg
+      viewBox="0 0 24 24"
+      width="14"
+      height="14"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
     </svg>
   );
@@ -303,7 +364,13 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
   const apartProyectos = `${EVENTOS.gs.apart}#entries`;
 
   const attLabel = (a?: Person["attendance"]) =>
-    a === "inperson" ? s.attInperson : a === "remote" ? s.attRemote : a === "tbc" ? s.attTbc : "";
+    a === "inperson"
+      ? s.attInperson
+      : a === "remote"
+        ? s.attRemote
+        : a === "tbc"
+          ? s.attTbc
+          : "";
 
   const personAlt = (p: Person) =>
     `${p.name} — ${es ? p.affiliationEs || p.affiliationEn || "" : p.affiliationEn || p.affiliationEs || ""}`.replace(
@@ -382,7 +449,10 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
           decoding="async"
         />
       ) : (
-        <span className="text-display-4 font-bold text-aisc-forest" aria-hidden="true">
+        <span
+          className="text-display-4 font-bold text-aisc-forest"
+          aria-hidden="true"
+        >
           {initials(p.name)}
         </span>
       )}
@@ -401,8 +471,14 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
         <div className="flex items-start gap-4">
           {avatar(p)}
           <div className="min-w-0">
-            {p.attendance && <span className={`${KICKER} block`}>{attLabel(p.attendance)}</span>}
-            <h3 className="text-display-4 mt-0.5 font-semibold text-aisc-forest">{p.name}</h3>
+            {p.attendance && (
+              <span className={`${KICKER} block`}>
+                {attLabel(p.attendance)}
+              </span>
+            )}
+            <h3 className="text-display-4 mt-0.5 font-semibold text-aisc-forest">
+              {p.name}
+            </h3>
             {aff && (
               <p
                 className={`text-meta mt-0.5 font-medium text-aisc-muted ${PROSA}`}
@@ -413,7 +489,10 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
         </div>
         {evalTopic && (
           <p className="text-body-sm text-aisc-ink/85">
-            <span className="font-semibold text-aisc-ink">{s.judgeEvalLabel}</span> {evalTopic}
+            <span className="font-semibold text-aisc-ink">
+              {s.judgeEvalLabel}
+            </span>{" "}
+            {evalTopic}
           </p>
         )}
         {bio && (
@@ -426,28 +505,6 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
       </li>
     );
   };
-
-  const modos = [
-    {
-      label: pick(data.inPerson.modeInpersonLabelEs, data.inPerson.modeInpersonLabelEn),
-      title: pick(data.inPerson.bogotaHubTitleEs, data.inPerson.bogotaHubTitleEn),
-      tag: pick(data.inPerson.bogotaTagEs, data.inPerson.bogotaTagEn),
-      items: data.inPerson.items,
-      footer: (
-        <p
-          className={`text-body-sm text-aisc-ink/85 ${PROSA}`}
-          dangerouslySetInnerHTML={html(pick(data.inPerson.bogotaApplyEs, data.inPerson.bogotaApplyEn))}
-        />
-      ),
-    },
-    {
-      label: pick(data.inPerson.modeOnlineLabelEs, data.inPerson.modeOnlineLabelEn),
-      title: pick(data.inPerson.onlineTitleEs, data.inPerson.onlineTitleEn),
-      tag: pick(data.inPerson.virtualTagEs, data.inPerson.virtualTagEn),
-      items: data.inPerson.onlineItems,
-      footer: <p className="text-body-sm text-aisc-ink/85">{s.onlineFooter}</p>,
-    },
-  ];
 
   return (
     <>
@@ -462,15 +519,26 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
               <span className="block">{s.altHubTitle}</span>
               {s.altHeadline}
             </h1>
-            <p className="text-meta-lg mt-6 font-semibold tracking-wide text-aisc-coral uppercase">{s.altMeta}</p>
-            <p className="mt-6 max-w-[720px] text-body md:text-body-lg text-aisc-sand/90">{s.altLead}</p>
-            <p className="text-body-sm mt-4 text-aisc-sand/70">{s.closedNote}</p>
+            <p className="text-meta-lg mt-6 font-semibold tracking-wide text-aisc-coral uppercase">
+              {s.altMeta}
+            </p>
+            <p className="mt-6 max-w-[720px] text-body md:text-body-lg text-aisc-sand/90">
+              {s.altLead}
+            </p>
+            <p className="text-meta mt-6 rounded-full border border-aisc-sand/30 px-4 py-1.5 font-medium text-aisc-sand/85">
+              {s.closedNote}
+            </p>
 
             <div className="mt-8 flex w-full max-w-[360px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center [&>*]:justify-center">
               <Link className={CTA_LINK_PRIMARY} href="#proyectos">
                 {PROYECTOS.ver[locale](totalProyectos)}
               </Link>
-              <a className={CTA_LINK} href={apartProyectos} target="_blank" rel="noopener noreferrer">
+              <a
+                className={CTA_LINK}
+                href={apartProyectos}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {PROYECTOS.apart[locale]}
               </a>
             </div>
@@ -479,7 +547,10 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
       </section>
 
       {/* Organizadores y apoyo, en la banda de arena pegada al hero */}
-      <section className="border-b border-aisc-line/60 bg-aisc-sand" aria-label={s.partnersTitle}>
+      <section
+        className="border-b border-aisc-line/60 bg-aisc-sand"
+        aria-label={s.partnersTitle}
+      >
         <div className="mx-auto w-full max-w-[1448px] px-6 sm:px-8 md:px-16">
           <div className="flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between md:gap-10 md:py-8">
             <div className="flex flex-col items-start gap-2.5 sm:gap-3">
@@ -487,7 +558,11 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                 {PROYECTOS.organizan[locale]}
               </span>
               <div className="flex items-center gap-5 sm:gap-8">
-                <Link className="block transition-opacity hover:opacity-60" href={rutaEn(locale, "/")} title="AI Safety Colombia">
+                <Link
+                  className="block transition-opacity hover:opacity-60"
+                  href={rutaEn(locale, "/")}
+                  title="AI Safety Colombia"
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     alt="AI Safety Colombia"
@@ -496,7 +571,10 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                     src="/aisc/logo-lockup-oscuro.png"
                   />
                 </Link>
-                <span className="text-2xl font-light text-aisc-coral sm:text-3xl" aria-hidden="true">
+                <span
+                  className="text-2xl font-light text-aisc-coral sm:text-3xl"
+                  aria-hidden="true"
+                >
                   ×
                 </span>
                 <a
@@ -517,36 +595,50 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                   />
                 </a>
               </div>
-              <p className="text-meta max-w-[460px] text-aisc-muted">{s.apartDescriptor}</p>
+              <p className="text-meta max-w-[460px] text-aisc-muted">
+                {s.apartDescriptor}
+              </p>
             </div>
 
-            <div className="hidden h-20 w-px bg-aisc-forest/15 md:block" aria-hidden="true" />
+            <div
+              className="hidden h-20 w-px bg-aisc-forest/15 md:block"
+              aria-hidden="true"
+            />
 
             <div className="flex flex-col items-start gap-2.5 border-t border-aisc-line/50 pt-5 md:border-t-0 md:pt-0">
               <span className="text-kicker font-semibold tracking-wider text-aisc-muted uppercase">
                 {s.supportEyebrow}
               </span>
-              <span className="text-display-3 font-semibold text-aisc-forest">Schmidt Sciences</span>
+              <span className="text-display-3 font-semibold text-aisc-forest">
+                Schmidt Sciences
+              </span>
             </div>
           </div>
         </div>
       </section>
 
       {/* Tres datos, en tarjetas oscuras */}
-      <section className="bg-aisc-cream pt-9 pb-8 md:pt-10 md:pb-10" aria-label={s.altPanelAria}>
+      <section
+        className="bg-aisc-cream pt-9 pb-8 md:pt-10 md:pb-10"
+        aria-label={s.altPanelAria}
+      >
         <h2 className="sr-only">{s.altPanelTitle}</h2>
         <div className="mx-auto w-full max-w-[1448px] px-8 md:px-16">
-          <ul className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
-            {facts.slice(0, 3).map((fact, i) => (
-              <li
-                key={i}
+          <dl className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
+            {DATOS_CLAVE[locale].map((item) => (
+              <div
                 className="flex min-h-[122px] flex-col justify-start rounded-[8px] bg-aisc-forest-deep px-5 py-5 text-aisc-sand md:min-h-[142px] md:px-7 md:py-7"
+                key={item.valor}
               >
-                <span className="text-display-4 font-mono font-bold text-aisc-coral">{String(i + 1).padStart(2, "0")}</span>
-                <p className="text-body md:text-body-lg mt-3 font-medium text-aisc-sand">{fact}</p>
-              </li>
+                <dt className="text-display-4 md:text-display-4-lg break-words">
+                  {item.valor}
+                </dt>
+                <dd className="text-body-sm mt-3 text-aisc-sand">
+                  {item.nota}
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </div>
       </section>
 
@@ -561,8 +653,15 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
             contenido: (
               <CuerpoPestana ancho="max-w-[1240px] px-4 md:px-8">
                 <div className="mb-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                  <p className="text-body-sm max-w-[620px] text-aisc-muted">{PROYECTOS.nota[locale]}</p>
-                  <a className={CTA_LINK_VERDE} href={apartProyectos} target="_blank" rel="noopener noreferrer">
+                  <p className="text-body-sm max-w-[620px] text-aisc-muted">
+                    {PROYECTOS.nota[locale]}
+                  </p>
+                  <a
+                    className={CTA_LINK_VERDE}
+                    href={apartProyectos}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     {PROYECTOS.apart[locale]}
                   </a>
                 </div>
@@ -577,24 +676,43 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
           {
             id: "resumen",
             label: TABS.resumen[locale],
+            anclas: ["details", "faq"],
             contenido: (
               <CuerpoPestana>
                 <div className="space-y-12">
                   <div className="space-y-5">
                     <h2 className={H2}>{s.whatTitle}</h2>
-                    <div className={`${CUERPO} ${PROSA}`} dangerouslySetInnerHTML={html(whatBody)} />
+                    <div
+                      className={`${CUERPO} ${PROSA}`}
+                      dangerouslySetInnerHTML={html(whatBody)}
+                    />
                   </div>
 
-                  <ul id="details" className="grid scroll-mt-40 grid-cols-1 gap-3 md:grid-cols-3">
+                  <ul
+                    id="details"
+                    className="grid scroll-mt-40 grid-cols-1 gap-3 md:grid-cols-3"
+                  >
                     {cards.map((card, i) => (
                       <li key={i} className={`${TARJETA} flex flex-col gap-2`}>
-                        <span className={KICKER}>{pick(card.labelEs, card.labelEn)}</span>
-                        <h3 className={H3}>{pick(card.titleEs, card.titleEn)}</h3>
-                        <p className="text-body-sm text-aisc-ink/85">{pick(card.bodyEs, card.bodyEn)}</p>
+                        <span className={KICKER}>
+                          {pick(card.labelEs, card.labelEn)}
+                        </span>
+                        <h3 className={H3}>
+                          {pick(card.titleEs, card.titleEn)}
+                        </h3>
+                        <p className="text-body-sm text-aisc-ink/85">
+                          {pick(card.bodyEs, card.bodyEn)}
+                        </p>
                         {card.links && (
                           <div className="mt-auto flex flex-wrap gap-2 pt-1">
                             {card.links.map((link) => (
-                              <a key={link.href} className={PILDORA} href={link.href} target="_blank" rel="noopener noreferrer">
+                              <a
+                                key={link.href}
+                                className={PILDORA}
+                                href={link.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
                                 {pick(link.labelEs, link.labelEn)}
                               </a>
                             ))}
@@ -604,44 +722,20 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                     ))}
                   </ul>
 
-                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                    {modos.map((modo, i) => (
-                      <article
-                        key={i}
-                        className="flex flex-col gap-4 rounded-2xl border border-aisc-line bg-white p-6 shadow-xs md:p-8"
-                      >
-                        <div>
-                          <span className={KICKER}>{modo.label}</span>
-                          <h3 className="text-display-3 mt-1 text-aisc-ink">{modo.title}</h3>
-                          <p className="text-meta mt-1 font-medium text-aisc-muted">{modo.tag}</p>
-                        </div>
-                        <ul className="space-y-2.5">
-                          {modo.items.map((item, ii) => (
-                            <Vineta key={ii}>{pick(item.es, item.en)}</Vineta>
-                          ))}
-                        </ul>
-                        {modo.footer}
-                        <span className="text-meta mt-auto w-fit rounded-full border border-aisc-line bg-aisc-cream px-3 py-1 font-medium text-aisc-muted">
-                          {s.modeClosed}
-                        </span>
-                      </article>
-                    ))}
-                  </div>
-
-                  <div className={RECUADRO}>
-                    <span className={KICKER}>{s.finalKicker}</span>
-                    <h3 className="text-display-3 mt-1 text-aisc-forest">{s.finalTitle}</h3>
-                  </div>
-
                   <div className={`${SUBSECCION} space-y-6`}>
                     <h2 className={H2}>{s.whoTitle}</h2>
                     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                       {data.eligibility.map((e, i) => (
-                        <li key={i} className={`${TARJETA} flex items-start gap-3.5`}>
+                        <li
+                          key={i}
+                          className={`${TARJETA} flex items-start gap-3.5`}
+                        >
                           <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-aisc-forest text-sm font-bold text-aisc-cream">
                             {i + 1}
                           </span>
-                          <span className="text-body-sm pt-0.5 text-aisc-ink/90">{pick(e.es, e.en)}</span>
+                          <span className="text-body-sm pt-0.5 text-aisc-ink/90">
+                            {pick(e.es, e.en)}
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -649,19 +743,53 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
 
                   <div className={`${SUBSECCION} space-y-6`}>
                     <h2 className={H2}>{s.whyTitle}</h2>
-                    <p className={CUERPO}>{pick(data.whyIntroEs, data.whyIntroEn)}</p>
+                    <p className={CUERPO}>
+                      {pick(data.whyIntroEs, data.whyIntroEn)}
+                    </p>
                     <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
                       {data.whyCases.map((c, i) => (
                         <li key={i} className={`${TARJETA} space-y-2 p-5`}>
                           <h3 className={H3}>{pick(c.areaEs, c.areaEn)}</h3>
                           <div
                             className={`text-body-sm leading-relaxed text-aisc-ink/85 ${PROSA}`}
-                            dangerouslySetInnerHTML={html(pick(c.bodyEs, c.bodyEn))}
+                            dangerouslySetInnerHTML={html(
+                              pick(c.bodyEs, c.bodyEn),
+                            )}
                           />
                         </li>
                       ))}
                     </ul>
-                    <p className={CUERPO}>{pick(data.whyCloseEs, data.whyCloseEn)}</p>
+                    <p className={CUERPO}>
+                      {pick(data.whyCloseEs, data.whyCloseEn)}
+                    </p>
+                  </div>
+                  <div
+                    id="faq"
+                    className={`${SUBSECCION} scroll-mt-40 space-y-6`}
+                  >
+                    <h2 className={H2}>{s.faqHeading}</h2>
+                    <div className="space-y-3">
+                      {faqs.map((f, i) => (
+                        <details
+                          key={i}
+                          open={i === 0}
+                          className="group rounded-2xl border border-aisc-line bg-white p-5"
+                        >
+                          <summary className="text-display-4 flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-aisc-ink [&::-webkit-details-marker]:hidden">
+                            <span>{f.q}</span>
+                            <span
+                              className="text-xl font-bold text-aisc-coral transition-transform group-open:rotate-45"
+                              aria-hidden="true"
+                            >
+                              +
+                            </span>
+                          </summary>
+                          <p className="text-body-sm mt-3 border-t border-aisc-line/60 pt-3 leading-relaxed text-aisc-ink/80">
+                            {f.a}
+                          </p>
+                        </details>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </CuerpoPestana>
@@ -685,8 +813,12 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                       <span className="text-display-3 font-mono font-bold text-aisc-coral">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <h3 className="text-display-3 mt-2 text-aisc-ink">{pick(track.titleEs, track.titleEn)}</h3>
-                      <p className="text-body mt-3 text-aisc-ink/85">{pick(track.descEs, track.descEn)}</p>
+                      <h3 className="text-display-3 mt-2 text-aisc-ink">
+                        {pick(track.titleEs, track.titleEn)}
+                      </h3>
+                      <p className="text-body mt-3 text-aisc-ink/85">
+                        {pick(track.descEs, track.descEn)}
+                      </p>
                       <ul className="mt-5 space-y-2.5">
                         {track.subareas.map((sub, si) => (
                           <Vineta key={si}>{pick(sub.es, sub.en)}</Vineta>
@@ -706,7 +838,9 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                 <div className="space-y-10">
                   <div className="space-y-3">
                     <h2 className={H2}>{s.agendaTitle}</h2>
-                    <p className="text-body-sm text-aisc-muted">{s.agendaNote}</p>
+                    <p className="text-body-sm text-aisc-muted">
+                      {s.agendaNote}
+                    </p>
                   </div>
                   {schedule.map((day, i) => (
                     <div key={i} className="space-y-3">
@@ -714,7 +848,9 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                         <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-aisc-forest text-sm font-bold text-aisc-cream">
                           {i + 1}
                         </span>
-                        <span className="text-display-4 font-semibold text-aisc-forest">{pick(day.day, day.dayEn)}</span>
+                        <span className="text-display-4 font-semibold text-aisc-forest">
+                          {pick(day.day, day.dayEn)}
+                        </span>
                       </h3>
                       <ul className="space-y-2">
                         {day.events.map((ev, ei) => {
@@ -728,8 +864,14 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                                 {pick(ev.time, ev.timeEn)}
                               </span>
                               <div>
-                                <p className="text-display-4 font-semibold text-aisc-ink">{pick(ev.title, ev.titleEn)}</p>
-                                {note && <p className="text-body-sm mt-1 text-aisc-muted">{note}</p>}
+                                <p className="text-display-4 font-semibold text-aisc-ink">
+                                  {pick(ev.title, ev.titleEn)}
+                                </p>
+                                {note && (
+                                  <p className="text-body-sm mt-1 text-aisc-muted">
+                                    {note}
+                                  </p>
+                                )}
                               </div>
                             </li>
                           );
@@ -740,6 +882,12 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                   <div className={RECUADRO}>
                     <span className={KICKER}>{s.deliverableLabel}</span>
                     <p className={`${CUERPO} mt-2`}>{submission}</p>
+                  </div>
+                  <div className={`${SUBSECCION} space-y-8`}>
+                    <h2 className={H2}>{s.speakersTitle}</h2>
+                    <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                      {speakers.map((sp) => tarjetaPersona(sp, false))}
+                    </ul>
                   </div>
                 </div>
               </CuerpoPestana>
@@ -756,17 +904,26 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                     <li>
                       <article className="flex min-h-[148px] w-full flex-col justify-between gap-4 rounded-[8px] bg-aisc-forest p-5 text-aisc-sand md:min-h-[164px] md:p-6">
                         <span className="text-meta font-semibold tracking-widest uppercase">
-                          {pick(data.prizesDetail.headlineEs, data.prizesDetail.headlineEn)}
+                          {pick(
+                            data.prizesDetail.headlineEs,
+                            data.prizesDetail.headlineEn,
+                          )}
                         </span>
                         <span className="font-[family-name:var(--font-display)] text-[1.85rem] leading-none font-extrabold tracking-tight tabular-nums lg:text-[2.1rem]">
-                          {pick(data.prizesDetail.amountEs, data.prizesDetail.amountEn)}
+                          {pick(
+                            data.prizesDetail.amountEs,
+                            data.prizesDetail.amountEn,
+                          )}
                         </span>
                       </article>
                     </li>
                     <li>
                       <article className="flex min-h-[148px] w-full flex-col justify-between gap-4 rounded-[8px] border border-aisc-forest/55 bg-aisc-cream p-5 text-aisc-ink md:min-h-[164px] md:p-6">
                         <p className="text-body text-aisc-ink/90">
-                          {pick(data.prizesDetail.totalEs, data.prizesDetail.totalEn)}
+                          {pick(
+                            data.prizesDetail.totalEs,
+                            data.prizesDetail.totalEn,
+                          )}
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {data.prizesDetail.perks.map((perk, i) => (
@@ -783,126 +940,94 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                   </ul>
 
                   <div className={`${RECUADRO} space-y-4`}>
-                    {facts[3] && <h3 className="text-display-4 font-semibold text-aisc-forest">{facts[3]}</h3>}
+                    {facts[3] && (
+                      <h3 className="text-display-4 font-semibold text-aisc-forest">
+                        {facts[3]}
+                      </h3>
+                    )}
                     <div
                       className={`text-body-sm leading-relaxed text-aisc-ink/85 ${PROSA}`}
-                      dangerouslySetInnerHTML={html(pick(data.prizesDetail.fellowsEs, data.prizesDetail.fellowsEn))}
+                      dangerouslySetInnerHTML={html(
+                        pick(
+                          data.prizesDetail.fellowsEs,
+                          data.prizesDetail.fellowsEn,
+                        ),
+                      )}
                     />
                   </div>
 
                   <div className={`${SUBSECCION} space-y-5`}>
                     <h3 className="text-display-3 text-aisc-ink">
-                      {pick(data.prizesDetail.successTitleEs, data.prizesDetail.successTitleEn)}
+                      {pick(
+                        data.prizesDetail.successTitleEs,
+                        data.prizesDetail.successTitleEn,
+                      )}
                     </h3>
                     <ul className="space-y-3">
                       {data.prizesDetail.successExamples.map((ex, i) => (
                         <Vineta key={i} html={pick(ex.es, ex.en)} />
                       ))}
                     </ul>
-                    <a className={PILDORA} href="https://apartresearch.com/impact" target="_blank" rel="noopener noreferrer">
+                    <a
+                      className={PILDORA}
+                      href="https://apartresearch.com/impact"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
                       {s.sourceLabel} ↗
                     </a>
                   </div>
-                </div>
-              </CuerpoPestana>
-            ),
-          },
-          {
-            id: "hubs",
-            label: TABS.hubs[locale],
-            contenido: (
-              <CuerpoPestana>
-                <div className="space-y-8">
-                  <h2 className={H2}>{s.hubsTitle}</h2>
-                  <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                    {regions.map((region, ri) => (
-                      <li key={ri} className={`${TARJETA} space-y-4 p-5`}>
-                        <div>
-                          <h3 className={H3}>{pick(region.nameEs, region.nameEn)}</h3>
-                          <p className="text-meta mt-0.5 font-medium text-aisc-muted">
-                            {pick(region.teamsEs, region.teamsEn)} · {pick(region.prizeEs, region.prizeEn)}
-                          </p>
-                        </div>
-                        <ul className="flex flex-wrap gap-2">
-                          {region.cities.map((city, ci) => (
-                            <li
-                              key={ci}
-                              className={`text-meta inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${
-                                city.bogota
-                                  ? "bg-aisc-forest text-aisc-cream"
-                                  : city.tbd
-                                    ? "border border-dashed border-aisc-line text-aisc-muted"
-                                    : "border border-aisc-forest/30 bg-aisc-sand/30 text-aisc-forest"
-                              }`}
-                            >
-                              {es ? (city.nameEs ?? city.name) : city.name}
-                              {city.bogota && (
-                                <span className="text-kicker font-bold text-aisc-coral">· {s.ourHub}</span>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                      </li>
-                    ))}
-                  </ul>
-                  <p className="text-body-sm text-aisc-muted">{s.hubsNote}</p>
-                </div>
-              </CuerpoPestana>
-            ),
-          },
-          {
-            id: "ponentes",
-            label: TABS.ponentes[locale],
-            contenido: (
-              <CuerpoPestana>
-                <h2 className={H2}>{s.speakersTitle}</h2>
-                <ul className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
-                  {speakers.map((sp) => tarjetaPersona(sp, false))}
-                </ul>
-              </CuerpoPestana>
-            ),
-          },
-          {
-            id: "jurado",
-            label: TABS.jurado[locale],
-            contenido: (
-              <CuerpoPestana>
-                <h2 className={H2}>{s.judgesTitle}</h2>
-                {judges.length > 0 ? (
-                  <ul className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2">
-                    {judges.map((j) => tarjetaPersona(j, true))}
-                  </ul>
-                ) : (
-                  <p className="text-body-sm mt-6 text-aisc-muted">{s.judgesTba}</p>
-                )}
-              </CuerpoPestana>
-            ),
-          },
-          {
-            id: "preguntas",
-            label: TABS.preguntas[locale],
-            anclas: ["faq"],
-            contenido: (
-              <CuerpoPestana>
-                <div id="faq" className="scroll-mt-40 space-y-6">
-                  <h2 className={H2}>{s.faqHeading}</h2>
-                  <div className="space-y-3">
-                    {faqs.map((f, i) => (
-                      <details key={i} open={i === 0} className="group rounded-2xl border border-aisc-line bg-white p-5">
-                        <summary className="text-display-4 flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-aisc-ink [&::-webkit-details-marker]:hidden">
-                          <span>{f.q}</span>
-                          <span
-                            className="text-xl font-bold text-aisc-coral transition-transform group-open:rotate-45"
-                            aria-hidden="true"
-                          >
-                            +
-                          </span>
-                        </summary>
-                        <p className="text-body-sm mt-3 border-t border-aisc-line/60 pt-3 leading-relaxed text-aisc-ink/80">
-                          {f.a}
-                        </p>
-                      </details>
-                    ))}
+                  <div className={`${SUBSECCION} space-y-8`}>
+                    <h2 className={H2}>{s.hubsTitle}</h2>
+                    <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                      {regions.map((region, ri) => (
+                        <li key={ri} className={`${TARJETA} space-y-4 p-5`}>
+                          <div>
+                            <h3 className={H3}>
+                              {pick(region.nameEs, region.nameEn)}
+                            </h3>
+                            <p className="text-meta mt-0.5 font-medium text-aisc-muted">
+                              {pick(region.teamsEs, region.teamsEn)} ·{" "}
+                              {pick(region.prizeEs, region.prizeEn)}
+                            </p>
+                          </div>
+                          <ul className="flex flex-wrap gap-2">
+                            {region.cities.map((city, ci) => (
+                              <li
+                                key={ci}
+                                className={`text-meta inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${
+                                  city.bogota
+                                    ? "bg-aisc-forest text-aisc-cream"
+                                    : city.tbd
+                                      ? "border border-dashed border-aisc-line text-aisc-muted"
+                                      : "border border-aisc-forest/30 bg-aisc-sand/30 text-aisc-forest"
+                                }`}
+                              >
+                                {es ? (city.nameEs ?? city.name) : city.name}
+                                {city.bogota && (
+                                  <span className="text-kicker font-bold text-aisc-coral">
+                                    · {s.ourHub}
+                                  </span>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-body-sm text-aisc-muted">{s.hubsNote}</p>
+                  </div>
+                  <div className={`${SUBSECCION} space-y-8`}>
+                    <h2 className={H2}>{s.judgesTitle}</h2>
+                    {judges.length > 0 ? (
+                      <ul className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+                        {judges.map((j) => tarjetaPersona(j, true))}
+                      </ul>
+                    ) : (
+                      <p className="text-body-sm text-aisc-muted">
+                        {s.judgesTba}
+                      </p>
+                    )}
                   </div>
                 </div>
               </CuerpoPestana>
@@ -911,7 +1036,10 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
         ]}
       />
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: faqJson }}
+      />
     </>
   );
 }

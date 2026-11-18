@@ -5,7 +5,7 @@
    más. La clave vive en la variable de entorno SPRINT_PASE; si no está puesta,
    ningún pase sirve y el cierre del 6 de septiembre manda igual que siempre.
 
-   Vive acá y no en `app/sprint/datos.ts` a propósito: ese módulo lo importa el
+   Vive acá y no en `app/aiincidentresponsesprint/datos.ts` a propósito: ese módulo lo importa el
    formulario, que es componente de cliente, y la clave no puede terminar cerca
    de un paquete que se le manda al navegador. Nada de esto se importa desde el
    cliente: la página lee el pase en el servidor y el formulario solo lo devuelve

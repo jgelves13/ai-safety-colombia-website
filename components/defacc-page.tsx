@@ -493,7 +493,7 @@ export default function DefAccPage({
         </div>
       </section>
 
-      {/* Las tres cifras duras, en tarjetas oscuras debajo de la tira de logos: igual que en /sprint */}
+      {/* Las tres cifras duras, en tarjetas oscuras debajo de la tira de logos: igual que en /aiincidentresponsesprint */}
       <section className="bg-aisc-cream pt-9 pb-8 md:pt-10 md:pb-10">
         <div className="mx-auto w-full max-w-[1448px] px-8 md:px-16">
           <dl className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
@@ -690,7 +690,7 @@ export default function DefAccPage({
                   </div>
                 </div>
 
-                {/* 7. Jueces (al final de El reto, con retrato cuadrado estilo /sprint) */}
+                {/* 7. Jueces (al final de El reto, con retrato cuadrado estilo /aiincidentresponsesprint) */}
                 <div className="border-t border-aisc-line pt-8">
                   <h3 className="text-display-3 text-aisc-ink">
                     {d.reglas.juradosTitulo}

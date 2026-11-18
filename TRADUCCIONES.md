@@ -37,8 +37,8 @@ Los archivos de página son tres por ruta, escritos a mano:
 |---|---|---|
 | `app/page.tsx` | `app/en/page.tsx` | `app/pt/page.tsx` |
 | `app/seguridad-de-la-ia/` | `app/en/ai-safety/` | `app/pt/seguranca-da-ia/` |
-| `app/sprint/` | `app/en/sprint/` | `app/pt/sprint/` |
-| `app/sprint/aplicar/` | `app/en/sprint/apply/` | `app/pt/sprint/inscricao/` |
+| `app/aiincidentresponsesprint/` | `app/en/aiincidentresponsesprint/` | `app/pt/aiincidentresponsesprint/` |
+| `app/aiincidentresponsesprint/aplicar/` | `app/en/aiincidentresponsesprint/apply/` | `app/pt/aiincidentresponsesprint/inscricao/` |
 | `app/investigacion/` | `app/en/research/` | `app/pt/pesquisa/` |
 | `app/recursos/` | `app/en/resources/` | `app/pt/recursos/` |
 | `app/unete/` | `app/en/join/` | `app/pt/participe/` |
@@ -47,7 +47,7 @@ Los archivos de página son tres por ruta, escritos a mano:
 Hay una segunda clase de archivo, la que lleva los tres idiomas adentro en un
 `Record<Idioma, …>`: `components/charts.tsx` (los rótulos de las gráficas),
 `components/indice-ensayo.tsx`, `lib/textos-aplicar.ts` (el formulario) y
-`app/sprint/datos.ts` (la fecha de cierre). Esos no necesitan guardián:
+`app/aiincidentresponsesprint/datos.ts` (la fecha de cierre). Esos no necesitan guardián:
 TypeScript no compila si falta un idioma. Cuando algo cambie seguido —una
 fecha, una lista de mentores— conviene que viva ahí y no en las tres páginas.
 

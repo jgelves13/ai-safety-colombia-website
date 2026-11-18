@@ -8,7 +8,7 @@ import {
   GRUPO_COMUNIDAD,
   EQUIPO_FORM,
   TRACKS_FORM,
-} from "@/app/sprint/datos";
+} from "@/app/aiincidentresponsesprint/datos";
 import type { Idioma } from "@/lib/idiomas";
 import { RUTA_SPRINT, TEXTOS_APLICAR } from "@/lib/textos-aplicar";
 import { RUTA_POLITICA, TEXTOS_POLITICA } from "@/lib/politica-datos";

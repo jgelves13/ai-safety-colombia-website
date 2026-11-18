@@ -163,7 +163,7 @@ const TEXTOS = {
     buscar: "Buscar proyectos",
     buscarN: (n: number) => `Buscar ${n} proyectos…`,
     deN: (v: number, n: number) => `${v} de ${n} proyectos`,
-    mas: (x: number, q: number) => `Mostrar ${x} más (quedan ${q})`,
+    mas: (x: number) => `Mostrar ${x} más`,
     ninguno: "Ningún proyecto coincide con esa búsqueda.",
     todos: "Ver todos los proyectos",
     menos: "Ver menos",
@@ -181,7 +181,7 @@ const TEXTOS = {
     buscar: "Search projects",
     buscarN: (n: number) => `Search ${n} projects…`,
     deN: (v: number, n: number) => `${v} of ${n} projects`,
-    mas: (x: number, q: number) => `Show ${x} more (${q} left)`,
+    mas: (x: number) => `Show ${x} more`,
     ninguno: "No project matches that search.",
     todos: "See all projects",
     menos: "Show less",
@@ -199,7 +199,7 @@ const TEXTOS = {
     buscar: "Buscar projetos",
     buscarN: (n: number) => `Buscar ${n} projetos…`,
     deN: (v: number, n: number) => `${v} de ${n} projetos`,
-    mas: (x: number, q: number) => `Mostrar mais ${x} (restam ${q})`,
+    mas: (x: number) => `Mostrar mais ${x}`,
     ninguno: "Nenhum projeto corresponde a essa busca.",
     todos: "Ver todos os projetos",
     menos: "Ver menos",
@@ -277,7 +277,7 @@ export function ListaConBuscador({
                 onClick={() => setCuantos((c) => c + POR_PAGINA)}
                 className="inline-flex h-11 items-center rounded-full border border-aisc-line bg-white px-6 text-[0.9375rem] font-medium text-aisc-ink transition-colors hover:border-aisc-forest hover:text-aisc-forest-deep"
               >
-                {T.mas(Math.min(POR_PAGINA, quedan), quedan)}
+                {T.mas(Math.min(POR_PAGINA, quedan))}
               </button>
             </div>
           ) : null}

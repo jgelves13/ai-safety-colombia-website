@@ -101,7 +101,7 @@ export const PAGINAS: Pagina[] = [
     },
   },
   {
-    ruta: { es: "/sprint", en: "/en/sprint", pt: "/pt/sprint" },
+    ruta: { es: "/aiincidentresponsesprint", en: "/en/aiincidentresponsesprint", pt: "/pt/aiincidentresponsesprint" },
     nav: {
       es: "AI Incident Response Sprint",
       en: "AI Incident Response Sprint",
@@ -194,16 +194,16 @@ export const PAGINAS: Pagina[] = [
     ruta: { es: "/seguridad-de-la-ia", en: "/en/ai-safety", pt: "/pt/seguranca-da-ia" },
   },
   {
-    ruta: { es: "/sprint/aplicar", en: "/en/sprint/apply", pt: "/pt/sprint/inscricao" },
+    ruta: { es: "/aiincidentresponsesprint/aplicar", en: "/en/aiincidentresponsesprint/apply", pt: "/pt/aiincidentresponsesprint/inscricao" },
   },
   {
     ruta: { es: "/seminarios/aplicar", en: "/en/seminars/apply", pt: "/pt/seminarios/inscricao" },
   },
   {
     ruta: {
-      es: "/sprint/aplicar/recomendacion",
-      en: "/en/sprint/apply/referral",
-      pt: "/pt/sprint/inscricao/indicacao",
+      es: "/aiincidentresponsesprint/aplicar/recomendacion",
+      en: "/en/aiincidentresponsesprint/apply/referral",
+      pt: "/pt/aiincidentresponsesprint/inscricao/indicacao",
     },
   },
   {
@@ -263,9 +263,9 @@ export function idiomaDe(ruta: string): Idioma {
    se cae en la página del evento. */
 const PROYECTOS: (Partial<Record<Idioma, string>> & { evento: Partial<Record<Idioma, string>> })[] = [
   {
-    es: "/sprint/proyectos",
-    en: "/en/sprint/projects",
-    pt: "/pt/sprint/projetos",
+    es: "/aiincidentresponsesprint/proyectos",
+    en: "/en/aiincidentresponsesprint/projects",
+    pt: "/pt/aiincidentresponsesprint/projetos",
     evento: {},
   },
   {

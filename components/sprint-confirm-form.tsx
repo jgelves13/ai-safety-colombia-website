@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { ARRANQUE, COMPROMISO_HORARIO, GRUPO_WHATSAPP, SEDE } from "@/app/sprint/datos";
+import { ARRANQUE, COMPROMISO_HORARIO, GRUPO_WHATSAPP, SEDE } from "@/app/aiincidentresponsesprint/datos";
 
 /* Formulario de confirmación de quienes quedaron seleccionados.
 
@@ -11,7 +11,7 @@ import { ARRANQUE, COMPROMISO_HORARIO, GRUPO_WHATSAPP, SEDE } from "@/app/sprint
 
    Sirve para los dos casos. Con token —el enlace firmado del correo— la
    identidad no se pregunta: viene de la firma, y arriba solo se muestra a
-   nombre de quién se está confirmando. Sin token, en /sprint/confirmar/abierto,
+   nombre de quién se está confirmando. Sin token, en /aiincidentresponsesprint/confirmar/abierto,
    la persona escribe su nombre y su correo a mano.
 
    El registro es el de junio: una línea de contexto por bloque, nunca un

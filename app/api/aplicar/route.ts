@@ -4,7 +4,7 @@ import {
   DISPONIBILIDAD_FORM,
   EQUIPO_FORM,
   TRACKS_FORM,
-} from "@/app/sprint/datos";
+} from "@/app/aiincidentresponsesprint/datos";
 import { paseValido } from "@/lib/pase";
 import { POLITICA_VERSION } from "@/lib/politica-datos";
 
@@ -55,8 +55,8 @@ const LIMITES: Record<string, number> = {
   hubExtra: 800,
 };
 
-/* Hay dos formularios contra esta misma ruta. El largo, en /sprint/aplicar,
-   pregunta todo. El corto, en /sprint/aplicar/recomendacion, es el enlace que
+/* Hay dos formularios contra esta misma ruta. El largo, en /aiincidentresponsesprint/aplicar,
+   pregunta todo. El corto, en /aiincidentresponsesprint/aplicar/recomendacion, es el enlace que
    se le manda a quien llega recomendado: nombre, apellidos, correo, LinkedIn y
    por que quiere venir. Las columnas que el corto no llena viajan vacias, igual
    que scholar; en la tabla se reconocen porque career y hub_problem estan en

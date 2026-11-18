@@ -1,10 +1,10 @@
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { HERO_CORNER_CLASS, HERO_INNER, HERO_SECTION, PAGE_SHELL } from "@/components/ui";
-import { CONFIRMA_LLAMADO, FECHAS, SEDE } from "@/app/sprint/datos";
+import { CONFIRMA_LLAMADO, FECHAS, SEDE } from "@/app/aiincidentresponsesprint/datos";
 
 /* El marco de las dos páginas de confirmación: la del enlace firmado
-   (/sprint/confirmar) y la abierta (/sprint/confirmar/abierto). Vive acá para
+   (/aiincidentresponsesprint/confirmar) y la abierta (/aiincidentresponsesprint/confirmar/abierto). Vive acá para
    que el encabezado no se escriba dos veces y las fechas no se puedan
    desincronizar entre una página y la otra. */
 
@@ -23,7 +23,7 @@ export function ConfirmarMarco({ children }: { children: React.ReactNode }) {
           style={{ color: "transparent" }}
           src="/aisc/patterns/aisc-hero-hackathon.svg"
         />
-        <SiteHeader active="/sprint" />
+        <SiteHeader active="/aiincidentresponsesprint" />
         <div className={HERO_INNER}>
           <div className="flex max-w-[760px] flex-col gap-5">
             <span className="text-kicker text-aisc-sand/70">

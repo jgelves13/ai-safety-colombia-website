@@ -8,7 +8,7 @@ import { createHmac, timingSafeEqual } from "node:crypto";
    No es un sistema de sesión: es un enlace de un solo uso lógico que caduca
    cuando pasa la fecha de cierre.
 
-   Este módulo vive aparte de app/sprint/datos.ts por la misma razón que
+   Este módulo vive aparte de app/aiincidentresponsesprint/datos.ts por la misma razón que
    lib/pase.ts: datos.ts lo importa un componente de cliente, y la llave no
    puede terminar en el navegador. */
 

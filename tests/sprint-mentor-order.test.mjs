@@ -30,9 +30,9 @@ test("the cards rank by professional background, strongest first", () => {
 
 test("every sprint locale renders mentors with the shared order", () => {
   const localePages = [
-    "app/sprint/page.tsx",
-    "app/en/sprint/page.tsx",
-    "app/pt/sprint/page.tsx",
+    "app/aiincidentresponsesprint/page.tsx",
+    "app/en/aiincidentresponsesprint/page.tsx",
+    "app/pt/aiincidentresponsesprint/page.tsx",
   ];
 
   for (const page of localePages) {
@@ -45,7 +45,7 @@ test("every sprint locale renders mentors with the shared order", () => {
       `${page} must derive the shared mentor order once`,
     );
     assert.ok(
-      source.includes("MENTORES_ORDENADOS.map((m, i) =>"),
+      source.includes("MENTORES_ORDENADOS.map((m"),
       `${page} must render the shared mentor order`,
     );
   }

@@ -86,7 +86,7 @@ const PASOS: PasoUnete[] = [
         cuerpo: "O hub presencial em Bogotá dos hackathons da Apart Research. As equipes saem com um trabalho publicado e retorno de jurados.",
         datos: "Um fim de semana, de sexta a domingo, no hub de Bogotá, com seleção prévia. Grátis.",
         cta: "Ver o último sprint",
-        href: "/pt/sprint",
+        href: "/pt/aiincidentresponsesprint",
         externo: false,
         secundario: { texto: "Ver os projetos premiados", href: "/pt/pesquisa#hackathons" },
       },

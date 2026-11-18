@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 
 const localePages = [
-  "app/sprint/page.tsx",
-  "app/en/sprint/page.tsx",
-  "app/pt/sprint/page.tsx",
+  "app/aiincidentresponsesprint/page.tsx",
+  "app/en/aiincidentresponsesprint/page.tsx",
+  "app/pt/aiincidentresponsesprint/page.tsx",
 ];
 
 test("Luis Montoya is a public mentor and speaker in every sprint locale", () => {
@@ -28,7 +28,7 @@ test("Luis Montoya is a public mentor and speaker in every sprint locale", () =>
 
 const matsBioExpectations = [
   {
-    page: "app/sprint/page.tsx",
+    page: "app/aiincidentresponsesprint/page.tsx",
     phrases: [
       "En MATS, con Neel Nanda",
       "estudió si un modelo reconoce que lo evalúan",
@@ -36,7 +36,7 @@ const matsBioExpectations = [
     ],
   },
   {
-    page: "app/en/sprint/page.tsx",
+    page: "app/en/aiincidentresponsesprint/page.tsx",
     phrases: [
       "At MATS, with Neel Nanda",
       "studied whether models recognize",
@@ -44,7 +44,7 @@ const matsBioExpectations = [
     ],
   },
   {
-    page: "app/pt/sprint/page.tsx",
+    page: "app/pt/aiincidentresponsesprint/page.tsx",
     phrases: [
       "No MATS, com Neel Nanda",
       "estudou se um modelo reconhece",
@@ -55,15 +55,15 @@ const matsBioExpectations = [
 
 const previousLuisBios = new Map([
   [
-    "app/sprint/page.tsx",
+    "app/aiincidentresponsesprint/page.tsx",
     "Investigador de seguridad de IA y becario de Pivotal Research. Es primer autor de un artículo del taller de interpretabilidad de ICML 2026: un modelo puede comportarse distinto cuando sabe que lo evalúan, aunque deje de decirlo.",
   ],
   [
-    "app/en/sprint/page.tsx",
+    "app/en/aiincidentresponsesprint/page.tsx",
     "AI safety researcher and Pivotal Research fellow. First author of an ICML 2026 workshop paper on interpretability: a model can behave differently when it knows it is being evaluated, even after it stops saying so.",
   ],
   [
-    "app/pt/sprint/page.tsx",
+    "app/pt/aiincidentresponsesprint/page.tsx",
     "Pesquisador de segurança de IA e bolsista da Pivotal Research. É primeiro autor de um artigo do workshop de interpretabilidade do ICML 2026: um modelo pode agir diferente quando sabe que o avaliam, mesmo sem dizê-lo.",
   ],
 ]);

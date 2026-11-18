@@ -94,9 +94,9 @@ export type TextosAplicar = {
 };
 
 export const RUTA_SPRINT: Record<Idioma, string> = {
-  es: "/sprint",
-  en: "/en/sprint",
-  pt: "/pt/sprint",
+  es: "/aiincidentresponsesprint",
+  en: "/en/aiincidentresponsesprint",
+  pt: "/pt/aiincidentresponsesprint",
 };
 
 const es: TextosAplicar = {

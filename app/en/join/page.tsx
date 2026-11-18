@@ -86,7 +86,7 @@ const PASOS: PasoUnete[] = [
         cuerpo: "The in-person Bogotá hub for Apart Research's hackathons. Teams leave with published work and feedback from judges.",
         datos: "A full weekend, Friday to Sunday, at the Bogotá hub, with prior selection. Free.",
         cta: "See the latest sprint",
-        href: "/en/sprint",
+        href: "/en/aiincidentresponsesprint",
         externo: false,
         secundario: { texto: "See the award-winning projects", href: "/en/research#hackathons" },
       },

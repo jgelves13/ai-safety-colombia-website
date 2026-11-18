@@ -17,11 +17,23 @@ import type { NextConfig } from "next";
 const viejas: { from: string; to: string; permanent: boolean }[] = [
   { from: "/sobre", to: "/quienes-somos", permanent: true },
   { from: "/hackathon", to: "/defacchackathon", permanent: false },
-  { from: "/hackathon/aplicar", to: "/defacchackathon/aplicar", permanent: false },
+  {
+    from: "/hackathon/aplicar",
+    to: "/defacchackathon/aplicar",
+    permanent: false,
+  },
   { from: "/defacc-hackathon", to: "/defacchackathon", permanent: false },
-  { from: "/defacc-hackathon/aplicar", to: "/defacchackathon/aplicar", permanent: false },
+  {
+    from: "/defacc-hackathon/aplicar",
+    to: "/defacchackathon/aplicar",
+    permanent: false,
+  },
   { from: "/def-acc-hackathon", to: "/defacchackathon", permanent: false },
-  { from: "/def-acc-hackathon/aplicar", to: "/defacchackathon/aplicar", permanent: false },
+  {
+    from: "/def-acc-hackathon/aplicar",
+    to: "/defacchackathon/aplicar",
+    permanent: false,
+  },
   { from: "/def-acc", to: "/defacchackathon", permanent: false },
   { from: "/cyberbear", to: "/defacchackathon", permanent: false },
   { from: "/aplicar", to: "/defacchackathon/aplicar", permanent: false },
@@ -33,37 +45,146 @@ const viejas: { from: string; to: string; permanent: boolean }[] = [
   { from: "/en/contact", to: "/en/join", permanent: true },
   { from: "/en/groups", to: "/en/join", permanent: true },
   { from: "/en/hackathon", to: "/en/defacchackathon", permanent: false },
-  { from: "/en/def-acc-hackathon", to: "/en/defacchackathon", permanent: false },
+  {
+    from: "/en/def-acc-hackathon",
+    to: "/en/defacchackathon",
+    permanent: false,
+  },
   { from: "/pt/hackathon", to: "/pt/defacchackathon", permanent: false },
-  { from: "/pt/def-acc-hackathon", to: "/pt/defacchackathon", permanent: false },
+  {
+    from: "/pt/def-acc-hackathon",
+    to: "/pt/defacchackathon",
+    permanent: false,
+  },
 
   /* La via de recomendacion se llamo un dia "rapido", que describia el formato
      y no para quien era. Van temporales, no permanentes: la direccion es de
      ayer, y si vuelve a cambiar de nombre un 308 ya cacheado en el navegador
      del visitante no habria manera de deshacerlo. */
-  { from: "/sprint/aplicar/rapido", to: "/sprint/aplicar/recomendacion", permanent: false },
-  { from: "/en/sprint/apply/quick", to: "/en/sprint/apply/referral", permanent: false },
-  { from: "/pt/sprint/inscricao/rapida", to: "/pt/sprint/inscricao/indicacao", permanent: false },
+  {
+    from: "/aiincidentresponsesprint/aplicar/rapido",
+    to: "/aiincidentresponsesprint/aplicar/recomendacion",
+    permanent: false,
+  },
+  {
+    from: "/en/aiincidentresponsesprint/apply/quick",
+    to: "/en/aiincidentresponsesprint/apply/referral",
+    permanent: false,
+  },
+  {
+    from: "/pt/aiincidentresponsesprint/inscricao/rapida",
+    to: "/pt/aiincidentresponsesprint/inscricao/indicacao",
+    permanent: false,
+  },
+  {
+    from: "/sprint/aplicar/rapido",
+    to: "/aiincidentresponsesprint/aplicar/recomendacion",
+    permanent: false,
+  },
+  {
+    from: "/en/sprint/apply/quick",
+    to: "/en/aiincidentresponsesprint/apply/referral",
+    permanent: false,
+  },
+  {
+    from: "/pt/sprint/inscricao/rapida",
+    to: "/pt/aiincidentresponsesprint/inscricao/indicacao",
+    permanent: false,
+  },
+
+  /* El sprint vivió en /sprint hasta noviembre de 2026; ahora lleva su nombre
+     completo. Los enlaces viejos (correos de confirmación con ?t= incluidos,
+     porque la redirección conserva la consulta) siguen llegando. */
+  { from: "/sprint", to: "/aiincidentresponsesprint", permanent: false },
+  {
+    from: "/sprint/:path*",
+    to: "/aiincidentresponsesprint/:path*",
+    permanent: false,
+  },
+  { from: "/en/sprint", to: "/en/aiincidentresponsesprint", permanent: false },
+  {
+    from: "/en/sprint/:path*",
+    to: "/en/aiincidentresponsesprint/:path*",
+    permanent: false,
+  },
+  { from: "/pt/sprint", to: "/pt/aiincidentresponsesprint", permanent: false },
+  {
+    from: "/pt/sprint/:path*",
+    to: "/pt/aiincidentresponsesprint/:path*",
+    permanent: false,
+  },
 
   /* Los seminarios de BlueDot vivieron un día en /cursos/<nombre de BlueDot>;
      ahora llevan el nombre con el que se anuncian. Temporales por lo mismo. */
-  { from: "/cursos/agi-strategy", to: "/seminarios/futuro-y-riesgos", permanent: false },
-  { from: "/cursos/technical-ai-safety", to: "/seminarios/tecnico", permanent: false },
+  {
+    from: "/cursos/agi-strategy",
+    to: "/seminarios/futuro-y-riesgos",
+    permanent: false,
+  },
+  {
+    from: "/cursos/technical-ai-safety",
+    to: "/seminarios/tecnico",
+    permanent: false,
+  },
   { from: "/cursos/aplicar", to: "/seminarios/aplicar", permanent: false },
-  { from: "/en/courses/agi-strategy", to: "/en/seminars/future-and-risks", permanent: false },
-  { from: "/en/courses/technical-ai-safety", to: "/en/seminars/technical", permanent: false },
+  {
+    from: "/en/courses/agi-strategy",
+    to: "/en/seminars/future-and-risks",
+    permanent: false,
+  },
+  {
+    from: "/en/courses/technical-ai-safety",
+    to: "/en/seminars/technical",
+    permanent: false,
+  },
   { from: "/en/courses/apply", to: "/en/seminars/apply", permanent: false },
-  { from: "/pt/cursos/agi-strategy", to: "/pt/seminarios/futuro-e-riscos", permanent: false },
-  { from: "/pt/cursos/technical-ai-safety", to: "/pt/seminarios/tecnico", permanent: false },
-  { from: "/pt/cursos/inscricao", to: "/pt/seminarios/inscricao", permanent: false },
+  {
+    from: "/pt/cursos/agi-strategy",
+    to: "/pt/seminarios/futuro-e-riscos",
+    permanent: false,
+  },
+  {
+    from: "/pt/cursos/technical-ai-safety",
+    to: "/pt/seminarios/tecnico",
+    permanent: false,
+  },
+  {
+    from: "/pt/cursos/inscricao",
+    to: "/pt/seminarios/inscricao",
+    permanent: false,
+  },
 
   /* Y un día más con el nombre largo; ahora el slug es corto. */
-  { from: "/seminarios/futuro-y-riesgos-de-la-ia", to: "/seminarios/futuro-y-riesgos", permanent: false },
-  { from: "/seminarios/tecnico-seguridad-de-la-ia", to: "/seminarios/tecnico", permanent: false },
-  { from: "/en/seminars/future-and-risks-of-ai", to: "/en/seminars/future-and-risks", permanent: false },
-  { from: "/en/seminars/technical-ai-safety", to: "/en/seminars/technical", permanent: false },
-  { from: "/pt/seminarios/futuro-e-riscos-da-ia", to: "/pt/seminarios/futuro-e-riscos", permanent: false },
-  { from: "/pt/seminarios/tecnico-seguranca-da-ia", to: "/pt/seminarios/tecnico", permanent: false },
+  {
+    from: "/seminarios/futuro-y-riesgos-de-la-ia",
+    to: "/seminarios/futuro-y-riesgos",
+    permanent: false,
+  },
+  {
+    from: "/seminarios/tecnico-seguridad-de-la-ia",
+    to: "/seminarios/tecnico",
+    permanent: false,
+  },
+  {
+    from: "/en/seminars/future-and-risks-of-ai",
+    to: "/en/seminars/future-and-risks",
+    permanent: false,
+  },
+  {
+    from: "/en/seminars/technical-ai-safety",
+    to: "/en/seminars/technical",
+    permanent: false,
+  },
+  {
+    from: "/pt/seminarios/futuro-e-riscos-da-ia",
+    to: "/pt/seminarios/futuro-e-riscos",
+    permanent: false,
+  },
+  {
+    from: "/pt/seminarios/tecnico-seguranca-da-ia",
+    to: "/pt/seminarios/tecnico",
+    permanent: false,
+  },
 ];
 
 const nextConfig: NextConfig = {

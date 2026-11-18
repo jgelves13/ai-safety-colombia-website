@@ -18,7 +18,7 @@ import {
   P,
   Parrafo,
   Tabla,
-} from "../../sprint/guia-comun";
+} from "../../aiincidentresponsesprint/guia-comun";
 
 /* Guía para participantes seleccionados. Solo en español, fuera del índice de
    buscadores y sin enlaces desde el sitio: se comparte por correo. */

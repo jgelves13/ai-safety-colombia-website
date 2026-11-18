@@ -60,6 +60,6 @@ for (const linea of lineas) {
     continue;
   }
   console.log(
-    [nombre, correo, `${BASE}/sprint/confirmar?t=${firmar(nombre, correo)}`].join("\t"),
+    [nombre, correo, `${BASE}/aiincidentresponsesprint/confirmar?t=${firmar(nombre, correo)}`].join("\t"),
   );
 }

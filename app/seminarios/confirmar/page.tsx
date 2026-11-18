@@ -11,7 +11,7 @@ import {
   type SeminarioId,
 } from "@/lib/seminarios-confirmar";
 
-/* Igual que /sprint/confirmar: solo en español, sin enlazar desde ningún lado y
+/* Igual que /aiincidentresponsesprint/confirmar: solo en español, sin enlazar desde ningún lado y
    con noindex. Se llega por el enlace firmado del correo de aceptación, que
    trae el nombre, el correo y el seminario. */
 export const metadata: Metadata = {

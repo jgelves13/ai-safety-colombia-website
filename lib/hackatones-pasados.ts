@@ -43,8 +43,8 @@ export const EVENTOS: Record<ClaveEvento, EventoPasado> = {
   sprint: {
     clave: "sprint",
     nombre: "AI Incident Response Sprint",
-    inicio: { es: "/sprint", en: "/en/sprint", pt: "/pt/sprint" },
-    proyectos: { es: "/sprint/proyectos", en: "/en/sprint/projects", pt: "/pt/sprint/projetos" },
+    inicio: { es: "/aiincidentresponsesprint", en: "/en/aiincidentresponsesprint", pt: "/pt/aiincidentresponsesprint" },
+    proyectos: { es: "/aiincidentresponsesprint/proyectos", en: "/en/aiincidentresponsesprint/projects", pt: "/pt/aiincidentresponsesprint/projetos" },
     apart: "https://apartresearch.com/sprints/ai-incident-response-sprint-2026-09-11-to-2026-09-13",
     fecha: { es: "14 sep 2026", en: "Sep 14, 2026", pt: "14 set 2026" },
     mes: "September",
