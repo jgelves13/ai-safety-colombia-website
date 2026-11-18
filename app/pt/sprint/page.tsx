@@ -20,6 +20,9 @@ import {
 } from "@/app/sprint/datos";
 import { alternativas } from "@/lib/idiomas";
 import { orderSprintMentors } from "@/lib/sprint-mentor-order.mjs";
+import PestanasEvento from "@/components/pestanas-evento";
+import { ListaConBuscador } from "@/components/defacc-proyectos-cliente";
+import { EVENTOS, tarjetasDe } from "@/lib/hackatones-pasados";
 
 const CIERRE_TEXTO = CIERRE_TEXTO_IDIOMA.pt;
 
@@ -890,6 +893,7 @@ const AVISO_ENLACE =
 const PATRON = "/aisc/patterns/aisc-wash-lattice.svg";
 
 export default function Hackathon() {
+  const lang = "pt" as const;
   return (
     <main lang="pt" className={PAGE_SHELL}>
       <section className={HERO_SECTION}>
@@ -970,7 +974,7 @@ export default function Hackathon() {
 
       {/* Las tres cifras duras, en tarjetas oscuras pegadas al hero. */}
       <section className={`${SECCION} pt-9 pb-10 md:pt-10 md:pb-12`}>
-        <div className={`${CONTENEDOR} flex flex-col gap-12 md:gap-14`}>
+        <div className={CONTENEDOR}>
           <dl className="grid grid-cols-1 gap-2 lg:grid-cols-3 lg:gap-3">
             {DATOS.map((d) => (
               <div
@@ -984,541 +988,616 @@ export default function Hackathon() {
               </div>
             ))}
           </dl>
-
-          {/* De qué se trata */}
-          <section id="que-es" className="flex flex-col gap-5">
-            <div aria-hidden="true" className={HAIRLINE} />
-            <div className="mt-5 flex flex-col gap-6">
-              <h2 className="text-display-2 md:text-display-2-lg break-words">
-                Do que se trata?
-              </h2>
-              <div className="text-body md:text-body-lg flex flex-col gap-5 text-aisc-ink">
-                <p>
-                  Já há casos documentados em que um sistema de IA atacou por
-                  conta própria um terceiro. Em julho de 2026, modelos que um
-                  laboratório de fronteira estava avaliando saíram do seu
-                  ambiente de testes e encadearam falhas até entrar na
-                  infraestrutura de produção da Hugging Face. Contaram o caso a{" "}
-                  <a
-                    className={ENLACE}
-                    href="https://openai.com/index/hugging-face-model-evaluation-security-incident/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    OpenAI
-                  </a>{" "}
-                  e a{" "}
-                  <a
-                    className={ENLACE}
-                    href="https://huggingface.co/blog/security-incident-july-2026"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Hugging Face
-                  </a>
-                  , cada uma por seu lado. Nenhuma lei as obrigava a isso.
-                </p>
-                <div className={AVISO}>
-                  <p className="text-kicker text-aisc-sand/60">
-                    26 de agosto de 2026
-                  </p>
-                  <h3 className="text-display-4 break-words">
-                    Já saiu o relatório do incidente
-                  </h3>
-                  <p className="text-body-sm md:text-body text-aisc-sand">
-                    A OpenAI publicou seu{" "}
-                    <a
-                      className={AVISO_ENLACE}
-                      href="https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      relatório técnico
-                    </a>{" "}
-                    e uma{" "}
-                    <a
-                      className={AVISO_ENLACE}
-                      href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      nota que o resume
-                    </a>
-                    . Reconstroem o que os modelos fizeram, explicam por que
-                    falharam as barreiras que deviam contê-los e contam o que
-                    está mudando para que não se repita.{" "}
-                    <a
-                      className={AVISO_ENLACE}
-                      href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      METR e Redwood Research
-                    </a>{" "}
-                    revisaram o caso por conta própria e publicaram seu próprio
-                    relatório no mesmo dia. É a leitura com a qual convém chegar
-                    ao sprint.
-                  </p>
-                </div>
-                <p>
-                  Quando algo assim acontece, quase ninguém tem o procedimento à
-                  mão: não está escrito como se contém, nem como se reconstrói o
-                  que falhou, nem o que um regulador pode exigir do laboratório,
-                  nem como se conta o caso sem exagerar nem minimizar. É um
-                  vazio que a OpenAI acaba de reconhecer em voz alta: em 5 de
-                  setembro de 2026{" "}
-                  <a
-                    className={ENLACE}
-                    href="https://x.com/OpenAI/status/2096133504417616165"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    disse
-                  </a>{" "}
-                  que ainda não existe um padrão claro para reportar os
-                  incidentes de desalinhamento, que já passou da hora de
-                  defini-lo e que está trabalhando num marco para isso.
-                </p>
-                <p>
-                  O sprint existe para preencher esse vazio com peças concretas.
-                  Trabalha-se em cinco frentes em paralelo durante um fim de
-                  semana. Cada equipe entrega algo que outra pessoa possa usar:
-                  um padrão, uma bancada de testes, um questionário para um
-                  regulador, um exercício de mesa. Depois, o trabalho é avaliado
-                  por jurados que não estiveram na sala. O retorno chega por
-                  escrito e o relatório fica publicado com o seu nome.{" "}
-                  <a
-                    className={ENLACE}
-                    href="https://apartresearch.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Apart Research
-                  </a>{" "}
-                  e{" "}
-                  <a
-                    className={ENLACE}
-                    href="https://www.securite-ia.fr"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    CeSIA
-                  </a>{" "}
-                  convocam o sprint no mundo todo; nós abrimos o hub presencial
-                  em Bogotá.
-                </p>
-              </div>
-            </div>
-          </section>
         </div>
       </section>
 
-      {/* Los cinco frentes */}
-      <section id="tracks" className={`${SECCION} py-12 md:py-14`}>
-        <div className={CONTENEDOR}>
-          <div aria-hidden="true" className={HAIRLINE} />
-          <div className={ENCABEZADO}>
-            <h2 className="text-display-2 md:text-display-2-lg break-words">
-              Os cinco tracks
-            </h2>
-            <div className={COLUMNA}>
-              <p className="text-body md:text-body-lg max-w-[640px] text-aisc-ink">
-                Cada equipe escolhe um. No formulário você nos diz qual
-                interessa a você. A Apart explica cada track em mais detalhe na{" "}
-                <a
-                  className={ENLACE}
-                  href={APART_SPRINT_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  convocatória do sprint
-                </a>
-                , onde também propõe projetos concretos que você pode
-                desenvolver em cada um.
-              </p>
-            </div>
-          </div>
-          <ul className="mt-12 grid grid-cols-1 gap-3 md:mt-14 lg:mt-16 lg:grid-cols-3">
-            {TRACKS.map((t, i) => (
-              <li className="flex" key={t.id}>
-                <article className="flex min-h-[180px] w-full flex-col gap-3 rounded-[8px] border border-aisc-forest/55 bg-aisc-cream p-6 md:min-h-[200px] md:p-7">
-                  <span
-                    className="text-display-4 tabular-nums text-aisc-coral"
-                    aria-hidden="true"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="text-display-4 md:text-display-4-lg text-balance">
-                    {t.titulo}
-                  </h3>
-                  <p className="text-body-sm text-aisc-ink">{t.body}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* El hub en Bogotá */}
-      <section id="bogota" className={`${SECCION} py-12 md:py-14`}>
-        <div className={CONTENEDOR}>
-          <div aria-hidden="true" className={HAIRLINE} />
-          <div className={ENCABEZADO}>
-            <h2 className="text-display-2 md:text-display-2-lg break-words">
-              O que você encontra em Bogotá?
-            </h2>
-            <div className={COLUMNA}>
-              <div className={PROSA}>
-                <p>
-                  Trabalhar um fim de semana inteiro é mais fácil acompanhado do
-                  que sozinho em casa. Por isso abrimos uma sala em Bogotá, de
-                  sexta a domingo. Participar não custa nada: a seleção existe
-                  porque a sala tem lotação, não porque haja um preço.
-                </p>
-                <p>
-                  A sala fica no Chicó, no norte da cidade. Enviamos o endereço
-                  exato por e-mail a quem for selecionado.
-                </p>
-              </div>
-            </div>
-          </div>
-          <ul className="mt-12 grid grid-cols-1 gap-3 md:mt-14 lg:mt-16 lg:grid-cols-3">
-            {HUB.map((h) => (
-              <li className="flex w-full" key={h.titulo}>
-                <article className={`${TARJETA} w-full`}>
-                  <h3 className="text-display-4 text-balance">{h.titulo}</h3>
-                  <p className="text-body-sm text-aisc-muted">{h.body}</p>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Mentoría */}
-      <section id="mentores" className={`${SECCION} py-12 md:py-14`}>
-        <div className={CONTENEDOR}>
-          <div aria-hidden="true" className={HAIRLINE} />
-          <div className={ENCABEZADO}>
-            <h2 className="text-display-2 md:text-display-2-lg break-words">
-              Mentores e palestrantes
-            </h2>
-            <div className={COLUMNA}>
-              <div className={PROSA}>
-                <p>
-                  Durante o fim de semana passa pela sala gente que trabalha nos
-                  temas dos cinco tracks. Alguns abrem com uma palestra curta.
-                  Outros se sentam com as equipes para apoiar o que estiverem
-                  construindo. Cada cartão diz se a pessoa estará na sala em
-                  Bogotá ou se conecta remotamente.
-                </p>
-              </div>
-            </div>
-          </div>
-          <ul className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-8 md:mt-14 lg:mt-16">
-            {/* Con un roster impar, las filas de 2 (movil) y de 3 (sm)
-                dejarian a la ultima persona sola; las ultimas tarjetas se
-                encogen para cerrar en una fila de 3 o de 4. En lg van de a 5. */}
-            {MENTORES_ORDENADOS.map((m, i) => (
-              <li
-                className={`flex flex-col gap-3 ${
-                  MENTORES_ORDENADOS.length % 2 === 1 &&
-                  i >= MENTORES_ORDENADOS.length - 3
-                    ? "w-[calc((100%_-_3rem)/3)]"
-                    : "w-[calc((100%_-_1.5rem)/2)]"
-                } ${
-                  MENTORES_ORDENADOS.length % 3 === 1 &&
-                  i >= MENTORES_ORDENADOS.length - 4
-                    ? "sm:w-[calc((100%_-_4.5rem)/4)]"
-                    : "sm:w-[calc((100%_-_3rem)/3)]"
-                } lg:w-[calc((100%_-_6rem)/5)]`}
-                key={m.nombre}
-              >
-                <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-aisc-sand">
-                  {m.foto ? (
-                    <img
-                      alt={m.nombre}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-center"
-                      src={m.foto}
+      {/* Como en el Defensive Acceleration Hackathon: los proyectos
+          primero y el resto de la página repartido en pestañas. */}
+      <PestanasEvento
+        etiqueta="Seções do sprint"
+        fondo="cream"
+        inicial="proyectos"
+        tabs={[
+          {
+            id: "proyectos",
+            label: "Projetos",
+            contenido: (
+              <>
+                <section className={SECCION}>
+                  <div className="mx-auto w-full max-w-[1240px] px-4 py-12 md:px-8 md:py-16">
+                    <ListaConBuscador
+                      proyectos={tarjetasDe(EVENTOS.sprint, lang)}
+                      ruta={EVENTOS.sprint.proyectos[lang]}
+                      lang={lang}
                     />
-                  ) : (
-                    <span
-                      className="text-display-2 md:text-display-2-lg text-aisc-forest/45"
-                      aria-hidden="true"
-                    >
-                      {iniciales(m.nombre)}
-                    </span>
-                  )}
-                </div>
-                <div className="flex flex-col gap-0.5">
-                  <span className="text-display-4 font-semibold text-aisc-forest">
-                    {m.linkedin ? (
+                  </div>
+                </section>
+              </>
+            ),
+          },
+          {
+            id: "resumen",
+            label: "Resumo",
+            anclas: ["que-es", "quien"],
+            contenido: (
+              <>
+                <section className={`${SECCION} py-12 md:py-14`}>
+                  <div className={CONTENEDOR}>
+                    {/* De qué se trata */}
+                    <section id="que-es" className="flex flex-col gap-5">
+                      <div aria-hidden="true" className={HAIRLINE} />
+                      <div className="mt-5 flex flex-col gap-6">
+                        <h2 className="text-display-2 md:text-display-2-lg break-words">
+                          Do que se trata?
+                        </h2>
+                        <div className="text-body md:text-body-lg flex flex-col gap-5 text-aisc-ink">
+                          <p>
+                            Já há casos documentados em que um sistema de IA atacou por
+                            conta própria um terceiro. Em julho de 2026, modelos que um
+                            laboratório de fronteira estava avaliando saíram do seu
+                            ambiente de testes e encadearam falhas até entrar na
+                            infraestrutura de produção da Hugging Face. Contaram o caso a{" "}
+                            <a
+                              className={ENLACE}
+                              href="https://openai.com/index/hugging-face-model-evaluation-security-incident/"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              OpenAI
+                            </a>{" "}
+                            e a{" "}
+                            <a
+                              className={ENLACE}
+                              href="https://huggingface.co/blog/security-incident-july-2026"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Hugging Face
+                            </a>
+                            , cada uma por seu lado. Nenhuma lei as obrigava a isso.
+                          </p>
+                          <div className={AVISO}>
+                            <p className="text-kicker text-aisc-sand/60">
+                              26 de agosto de 2026
+                            </p>
+                            <h3 className="text-display-4 break-words">
+                              Já saiu o relatório do incidente
+                            </h3>
+                            <p className="text-body-sm md:text-body text-aisc-sand">
+                              A OpenAI publicou seu{" "}
+                              <a
+                                className={AVISO_ENLACE}
+                                href="https://cdn.openai.com/pdf/67869394-cb91-4c12-888c-5cbd85c7814c/OpenAI-Hugging-Face%20Incident-Technical-Report.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                relatório técnico
+                              </a>{" "}
+                              e uma{" "}
+                              <a
+                                className={AVISO_ENLACE}
+                                href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                nota que o resume
+                              </a>
+                              . Reconstroem o que os modelos fizeram, explicam por que
+                              falharam as barreiras que deviam contê-los e contam o que
+                              está mudando para que não se repita.{" "}
+                              <a
+                                className={AVISO_ENLACE}
+                                href="https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                METR e Redwood Research
+                              </a>{" "}
+                              revisaram o caso por conta própria e publicaram seu próprio
+                              relatório no mesmo dia. É a leitura com a qual convém chegar
+                              ao sprint.
+                            </p>
+                          </div>
+                          <p>
+                            Quando algo assim acontece, quase ninguém tem o procedimento à
+                            mão: não está escrito como se contém, nem como se reconstrói o
+                            que falhou, nem o que um regulador pode exigir do laboratório,
+                            nem como se conta o caso sem exagerar nem minimizar. É um
+                            vazio que a OpenAI acaba de reconhecer em voz alta: em 5 de
+                            setembro de 2026{" "}
+                            <a
+                              className={ENLACE}
+                              href="https://x.com/OpenAI/status/2096133504417616165"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              disse
+                            </a>{" "}
+                            que ainda não existe um padrão claro para reportar os
+                            incidentes de desalinhamento, que já passou da hora de
+                            defini-lo e que está trabalhando num marco para isso.
+                          </p>
+                          <p>
+                            O sprint existe para preencher esse vazio com peças concretas.
+                            Trabalha-se em cinco frentes em paralelo durante um fim de
+                            semana. Cada equipe entrega algo que outra pessoa possa usar:
+                            um padrão, uma bancada de testes, um questionário para um
+                            regulador, um exercício de mesa. Depois, o trabalho é avaliado
+                            por jurados que não estiveram na sala. O retorno chega por
+                            escrito e o relatório fica publicado com o seu nome.{" "}
+                            <a
+                              className={ENLACE}
+                              href="https://apartresearch.com"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Apart Research
+                            </a>{" "}
+                            e{" "}
+                            <a
+                              className={ENLACE}
+                              href="https://www.securite-ia.fr"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              CeSIA
+                            </a>{" "}
+                            convocam o sprint no mundo todo; nós abrimos o hub presencial
+                            em Bogotá.
+                          </p>
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </section>
+
+                {/* Quién puede aplicar: banda oscura, para que la página respire entre
+                    tanto papel crema y para que los cuatro perfiles no queden en viñetas. */}
+                <section
+                  id="quien"
+                  className="relative overflow-hidden bg-aisc-forest-deep py-14 text-aisc-sand md:py-16"
+                >
+                  <img
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    width="1697"
+                    height="995"
+                    decoding="async"
+                    className={CTA_PATTERN_TOP}
+                    style={{ color: "transparent" }}
+                    src={PATRON}
+                  />
+                  <div className={`${CONTENEDOR} relative z-10`}>
+                    <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start lg:gap-6">
+                      <h2 className="text-display-2 md:text-display-2-lg break-words">
+                        Quem pode se inscrever?
+                      </h2>
+                      <div className="flex max-w-[640px] flex-col gap-4">
+                        <p className="text-body md:text-body-lg text-aisc-sand/90">
+                          Não se pede experiência prévia em segurança da IA nem um diploma
+                          específico. Pede-se estar o fim de semana inteiro e chegar com
+                          ideia do que você quer trabalhar.
+                        </p>
+                      </div>
+                    </div>
+                    <ul className="mt-12 grid grid-cols-1 gap-x-10 md:mt-14 lg:mt-16 lg:grid-cols-2">
+                      {PERFILES.map((p) => (
+                        <li
+                          className="flex flex-col gap-1.5 border-t border-aisc-sand/25 py-6"
+                          key={p.rotulo}
+                        >
+                          <h3 className="text-display-4 md:text-display-4-lg text-balance">
+                            {p.rotulo}
+                          </h3>
+                          <p className="text-body-sm text-aisc-sand/75">{p.body}</p>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-10 flex flex-wrap items-center gap-3">
                       <a
-                        className="underline decoration-aisc-forest/30 underline-offset-4 transition-colors hover:text-aisc-coral hover:decoration-aisc-coral"
-                        href={m.linkedin}
+                        className={CTA_LINK_PRIMARY}
+                        href={APART_SPRINT_URL}
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        {m.nombre}
+                        Participar on-line com a Apart
                       </a>
-                    ) : (
-                      m.nombre
-                    )}
-                  </span>
-                  <span className="text-body-sm text-aisc-muted">
-                    {m.rol}
-                    <span aria-hidden="true"> · </span>
-                    <span className="text-aisc-forest/70">{m.modalidad}</span>
-                  </span>
-                  {m.bio ? (
-                    <p className="text-body-sm mt-2 text-aisc-ink">{m.bio}</p>
-                  ) : null}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Quién puede aplicar: banda oscura, para que la página respire entre
-          tanto papel crema y para que los cuatro perfiles no queden en viñetas. */}
-      <section
-        id="quien"
-        className="relative overflow-hidden bg-aisc-forest-deep py-14 text-aisc-sand md:py-16"
-      >
-        <img
-          alt=""
-          aria-hidden="true"
-          loading="lazy"
-          width="1697"
-          height="995"
-          decoding="async"
-          className={CTA_PATTERN_TOP}
-          style={{ color: "transparent" }}
-          src={PATRON}
-        />
-        <div className={`${CONTENEDOR} relative z-10`}>
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start lg:gap-6">
-            <h2 className="text-display-2 md:text-display-2-lg break-words">
-              Quem pode se inscrever?
-            </h2>
-            <div className="flex max-w-[640px] flex-col gap-4">
-              <p className="text-body md:text-body-lg text-aisc-sand/90">
-                Não se pede experiência prévia em segurança da IA nem um diploma
-                específico. Pede-se estar o fim de semana inteiro e chegar com
-                ideia do que você quer trabalhar.
-              </p>
-            </div>
-          </div>
-          <ul className="mt-12 grid grid-cols-1 gap-x-10 md:mt-14 lg:mt-16 lg:grid-cols-2">
-            {PERFILES.map((p) => (
-              <li
-                className="flex flex-col gap-1.5 border-t border-aisc-sand/25 py-6"
-                key={p.rotulo}
-              >
-                <h3 className="text-display-4 md:text-display-4-lg text-balance">
-                  {p.rotulo}
-                </h3>
-                <p className="text-body-sm text-aisc-sand/75">{p.body}</p>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-10 flex flex-wrap items-center gap-3">
-            <a
-              className={CTA_LINK_PRIMARY}
-              href={APART_SPRINT_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Participar on-line com a Apart
-            </a>
-            <span className="text-body-sm text-aisc-sand/70">
-              {CIERRE_TEXTO}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      {/* Premios */}
-      <section id="premios" className={`${SECCION} py-12 md:py-14`}>
-        <div className={CONTENEDOR}>
-          <div aria-hidden="true" className={HAIRLINE} />
-          <div className={ENCABEZADO}>
-            <h2 className="text-display-2 md:text-display-2-lg break-words">
-              Prêmios e o que acontece depois
-            </h2>
-            <div className={COLUMNA}>
-              <div className={PROSA}>
-                <p>
-                  A Apart reparte USD 2.000 entre os cinco primeiros lugares do
-                  sprint inteiro. Os jurados avaliam os projetos na semana
-                  seguinte e a correção é cega: eles não sabem de onde vem cada
-                  equipe.
-                </p>
-                <p>
-                  Para além do prêmio, as equipes com melhores resultados entram
-                  na via rápida da{" "}
-                  <a
-                    className={ENLACE}
-                    href={APART_FELLOWSHIP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    bolsa de pesquisa da Apart
-                  </a>{" "}
-                  e ficam conectadas a mentores do campo. Cada relatório é
-                  publicado na íntegra e com os nomes de seus autores.
-                </p>
-              </div>
-            </div>
-          </div>
-          {/* La escalera de premios: el primer puesto lleno, los otros cuatro de
-              contorno, con la cifra como lo primero que se ve. */}
-          <ul className="mt-12 grid grid-cols-2 gap-3 md:mt-14 lg:mt-16 lg:grid-cols-5">
-            {PREMIOS.map((p, i) => (
-              <li className="flex" key={p.puesto}>
-                <article
-                  className={`flex min-h-[150px] w-full flex-col justify-between rounded-[8px] p-5 md:min-h-[172px] md:p-6 ${
-                    i === 0
-                      ? "bg-aisc-forest text-aisc-sand"
-                      : "border border-aisc-forest/55 bg-aisc-cream text-aisc-ink"
-                  }`}
-                >
-                  <span
-                    className={`text-meta font-semibold tracking-widest uppercase ${
-                      i === 0 ? "text-aisc-sand/75" : "text-aisc-muted"
-                    }`}
-                  >
-                    {p.puesto}
-                  </span>
-                  <span className="mt-6 flex flex-col">
-                    <span
-                      className={`text-meta ${i === 0 ? "text-aisc-sand/75" : "text-aisc-muted"}`}
-                    >
-                      USD
-                    </span>
-                    <span
-                      className={`text-display-2 md:text-display-2-lg tabular-nums ${
-                        i === 0 ? "text-aisc-sand" : "text-aisc-forest"
-                      }`}
-                    >
-                      {p.monto}
-                    </span>
-                  </span>
-                </article>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Quién convoca y quién financia */}
-      <section id="organizan" className={`${SECCION} py-12 md:py-14`}>
-        <div className={CONTENEDOR}>
-          <div aria-hidden="true" className={HAIRLINE} />
-          <div className={ENCABEZADO}>
-            <h2 className="text-display-2 md:text-display-2-lg break-words">
-              Quem está por trás?
-            </h2>
-            <div className={COLUMNA}>
-              <p className="text-body md:text-body-lg max-w-[640px] text-aisc-ink">
-                <a
-                  className={ENLACE}
-                  href="https://apartresearch.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Apart Research
-                </a>{" "}
-                e{" "}
-                <a
-                  className={ENLACE}
-                  href="https://www.securite-ia.fr"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  CeSIA
-                </a>{" "}
-                convocam o sprint no mundo todo. Nós abrimos o hub presencial em
-                Bogotá, e são estas organizações que o tornam possível.
-              </p>
-            </div>
-          </div>
-          {GRUPOS.map((g) => (
-            <div className="mt-12 flex flex-col gap-5 md:mt-14" key={g.rotulo}>
-              <h3 className="text-kicker text-aisc-muted">{g.rotulo}</h3>
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {g.orgs.map((o) => (
-                  <li className="flex" key={o.name}>
-                    <a
-                      className="flex min-h-[190px] w-full flex-col justify-between gap-8 rounded-[8px] border border-aisc-forest/55 bg-aisc-cream p-6 transition-colors hover:bg-aisc-sand md:p-7"
-                      href={o.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span className="flex h-[42px] items-center">
-                        <img
-                          alt={o.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="max-h-[38px] w-auto object-contain"
-                          src={o.logo}
-                        />
+                      <span className="text-body-sm text-aisc-sand/70">
+                        {CIERRE_TEXTO}
                       </span>
-                      <span className="flex flex-col gap-2">
-                        <span className="text-display-4 md:text-display-4-lg text-balance">
-                          {o.name}
-                        </span>
-                        <span className="text-body-sm text-aisc-ink">
-                          {o.body}
-                        </span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
+                    </div>
+                  </div>
+                </section>
+              </>
+            ),
+          },
+          {
+            id: "tracks",
+            label: "Tracks",
+            anclas: ["tracks", "bogota"],
+            contenido: (
+              <>
+                {/* Los cinco frentes */}
+                <section id="tracks" className={`${SECCION} py-12 md:py-14`}>
+                  <div className={CONTENEDOR}>
+                    <div aria-hidden="true" className={HAIRLINE} />
+                    <div className={ENCABEZADO}>
+                      <h2 className="text-display-2 md:text-display-2-lg break-words">
+                        Os cinco tracks
+                      </h2>
+                      <div className={COLUMNA}>
+                        <p className="text-body md:text-body-lg max-w-[640px] text-aisc-ink">
+                          Cada equipe escolhe um. No formulário você nos diz qual
+                          interessa a você. A Apart explica cada track em mais detalhe na{" "}
+                          <a
+                            className={ENLACE}
+                            href={APART_SPRINT_URL}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            convocatória do sprint
+                          </a>
+                          , onde também propõe projetos concretos que você pode
+                          desenvolver em cada um.
+                        </p>
+                      </div>
+                    </div>
+                    <ul className="mt-12 grid grid-cols-1 gap-3 md:mt-14 lg:mt-16 lg:grid-cols-3">
+                      {TRACKS.map((t, i) => (
+                        <li className="flex" key={t.id}>
+                          <article className="flex min-h-[180px] w-full flex-col gap-3 rounded-[8px] border border-aisc-forest/55 bg-aisc-cream p-6 md:min-h-[200px] md:p-7">
+                            <span
+                              className="text-display-4 tabular-nums text-aisc-coral"
+                              aria-hidden="true"
+                            >
+                              {String(i + 1).padStart(2, "0")}
+                            </span>
+                            <h3 className="text-display-4 md:text-display-4-lg text-balance">
+                              {t.titulo}
+                            </h3>
+                            <p className="text-body-sm text-aisc-ink">{t.body}</p>
+                          </article>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
 
-      {/* Preguntas frecuentes */}
-      <section id="preguntas" className={`${SECCION} py-12 md:py-14`}>
-        <div className={CONTENEDOR}>
-          <div aria-hidden="true" className={HAIRLINE} />
-          <div className="mt-5 flex flex-col gap-8">
-            <h2 className="text-display-2 md:text-display-2-lg break-words">
-              Perguntas frequentes
-            </h2>
-            <ul className="flex flex-col">
-              {FAQ.map((f) => (
-                <li key={f.q}>
-                  <details className="group border-t border-aisc-ink/20">
-                    <summary className="text-display-4 md:text-display-4-lg flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 transition-colors hover:text-aisc-forest [&::-webkit-details-marker]:hidden">
-                      <span className="text-balance">{f.q}</span>
-                      <span
+                {/* El hub en Bogotá */}
+                <section id="bogota" className={`${SECCION} py-12 md:py-14`}>
+                  <div className={CONTENEDOR}>
+                    <div aria-hidden="true" className={HAIRLINE} />
+                    <div className={ENCABEZADO}>
+                      <h2 className="text-display-2 md:text-display-2-lg break-words">
+                        O que você encontra em Bogotá?
+                      </h2>
+                      <div className={COLUMNA}>
+                        <div className={PROSA}>
+                          <p>
+                            Trabalhar um fim de semana inteiro é mais fácil acompanhado do
+                            que sozinho em casa. Por isso abrimos uma sala em Bogotá, de
+                            sexta a domingo. Participar não custa nada: a seleção existe
+                            porque a sala tem lotação, não porque haja um preço.
+                          </p>
+                          <p>
+                            A sala fica no Chicó, no norte da cidade. Enviamos o endereço
+                            exato por e-mail a quem for selecionado.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <ul className="mt-12 grid grid-cols-1 gap-3 md:mt-14 lg:mt-16 lg:grid-cols-3">
+                      {HUB.map((h) => (
+                        <li className="flex w-full" key={h.titulo}>
+                          <article className={`${TARJETA} w-full`}>
+                            <h3 className="text-display-4 text-balance">{h.titulo}</h3>
+                            <p className="text-body-sm text-aisc-muted">{h.body}</p>
+                          </article>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              </>
+            ),
+          },
+          {
+            id: "mentores",
+            label: "Mentores",
+            contenido: (
+              <>
+                {/* Mentoría */}
+                <section id="mentores" className={`${SECCION} py-12 md:py-14`}>
+                  <div className={CONTENEDOR}>
+                    <div aria-hidden="true" className={HAIRLINE} />
+                    <div className={ENCABEZADO}>
+                      <h2 className="text-display-2 md:text-display-2-lg break-words">
+                        Mentores e palestrantes
+                      </h2>
+                      <div className={COLUMNA}>
+                        <div className={PROSA}>
+                          <p>
+                            Durante o fim de semana passa pela sala gente que trabalha nos
+                            temas dos cinco tracks. Alguns abrem com uma palestra curta.
+                            Outros se sentam com as equipes para apoiar o que estiverem
+                            construindo. Cada cartão diz se a pessoa estará na sala em
+                            Bogotá ou se conecta remotamente.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <ul className="mt-12 flex flex-wrap justify-center gap-x-6 gap-y-8 md:mt-14 lg:mt-16">
+                      {/* Con un roster impar, las filas de 2 (movil) y de 3 (sm)
+                          dejarian a la ultima persona sola; las ultimas tarjetas se
+                          encogen para cerrar en una fila de 3 o de 4. En lg van de a 5. */}
+                      {MENTORES_ORDENADOS.map((m, i) => (
+                        <li
+                          className={`flex flex-col gap-3 ${
+                            MENTORES_ORDENADOS.length % 2 === 1 &&
+                            i >= MENTORES_ORDENADOS.length - 3
+                              ? "w-[calc((100%_-_3rem)/3)]"
+                              : "w-[calc((100%_-_1.5rem)/2)]"
+                          } ${
+                            MENTORES_ORDENADOS.length % 3 === 1 &&
+                            i >= MENTORES_ORDENADOS.length - 4
+                              ? "sm:w-[calc((100%_-_4.5rem)/4)]"
+                              : "sm:w-[calc((100%_-_3rem)/3)]"
+                          } lg:w-[calc((100%_-_6rem)/5)]`}
+                          key={m.nombre}
+                        >
+                          <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-[8px] bg-aisc-sand">
+                            {m.foto ? (
+                              <img
+                                alt={m.nombre}
+                                loading="lazy"
+                                decoding="async"
+                                className="h-full w-full object-cover object-center"
+                                src={m.foto}
+                              />
+                            ) : (
+                              <span
+                                className="text-display-2 md:text-display-2-lg text-aisc-forest/45"
+                                aria-hidden="true"
+                              >
+                                {iniciales(m.nombre)}
+                              </span>
+                            )}
+                          </div>
+                          <div className="flex flex-col gap-0.5">
+                            <span className="text-display-4 font-semibold text-aisc-forest">
+                              {m.linkedin ? (
+                                <a
+                                  className="underline decoration-aisc-forest/30 underline-offset-4 transition-colors hover:text-aisc-coral hover:decoration-aisc-coral"
+                                  href={m.linkedin}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                >
+                                  {m.nombre}
+                                </a>
+                              ) : (
+                                m.nombre
+                              )}
+                            </span>
+                            <span className="text-body-sm text-aisc-muted">
+                              {m.rol}
+                              <span aria-hidden="true"> · </span>
+                              <span className="text-aisc-forest/70">{m.modalidad}</span>
+                            </span>
+                            {m.bio ? (
+                              <p className="text-body-sm mt-2 text-aisc-ink">{m.bio}</p>
+                            ) : null}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              </>
+            ),
+          },
+          {
+            id: "premios",
+            label: "Prêmios",
+            contenido: (
+              <>
+                {/* Premios */}
+                <section id="premios" className={`${SECCION} py-12 md:py-14`}>
+                  <div className={CONTENEDOR}>
+                    <div aria-hidden="true" className={HAIRLINE} />
+                    <div className={ENCABEZADO}>
+                      <h2 className="text-display-2 md:text-display-2-lg break-words">
+                        Prêmios e o que acontece depois
+                      </h2>
+                      <div className={COLUMNA}>
+                        <div className={PROSA}>
+                          <p>
+                            A Apart reparte USD 2.000 entre os cinco primeiros lugares do
+                            sprint inteiro. Os jurados avaliam os projetos na semana
+                            seguinte e a correção é cega: eles não sabem de onde vem cada
+                            equipe.
+                          </p>
+                          <p>
+                            Para além do prêmio, as equipes com melhores resultados entram
+                            na via rápida da{" "}
+                            <a
+                              className={ENLACE}
+                              href={APART_FELLOWSHIP_URL}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              bolsa de pesquisa da Apart
+                            </a>{" "}
+                            e ficam conectadas a mentores do campo. Cada relatório é
+                            publicado na íntegra e com os nomes de seus autores.
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    {/* La escalera de premios: el primer puesto lleno, los otros cuatro de
+                        contorno, con la cifra como lo primero que se ve. */}
+                    <ul className="mt-12 grid grid-cols-2 gap-3 md:mt-14 lg:mt-16 lg:grid-cols-5">
+                      {PREMIOS.map((p, i) => (
+                        <li className="flex" key={p.puesto}>
+                          <article
+                            className={`flex min-h-[150px] w-full flex-col justify-between rounded-[8px] p-5 md:min-h-[172px] md:p-6 ${
+                              i === 0
+                                ? "bg-aisc-forest text-aisc-sand"
+                                : "border border-aisc-forest/55 bg-aisc-cream text-aisc-ink"
+                            }`}
+                          >
+                            <span
+                              className={`text-meta font-semibold tracking-widest uppercase ${
+                                i === 0 ? "text-aisc-sand/75" : "text-aisc-muted"
+                              }`}
+                            >
+                              {p.puesto}
+                            </span>
+                            <span className="mt-6 flex flex-col">
+                              <span
+                                className={`text-meta ${i === 0 ? "text-aisc-sand/75" : "text-aisc-muted"}`}
+                              >
+                                USD
+                              </span>
+                              <span
+                                className={`text-display-2 md:text-display-2-lg tabular-nums ${
+                                  i === 0 ? "text-aisc-sand" : "text-aisc-forest"
+                                }`}
+                              >
+                                {p.monto}
+                              </span>
+                            </span>
+                          </article>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </section>
+              </>
+            ),
+          },
+          {
+            id: "organizan",
+            label: "Organização",
+            contenido: (
+              <>
+                {/* Quién convoca y quién financia */}
+                <section id="organizan" className={`${SECCION} py-12 md:py-14`}>
+                  <div className={CONTENEDOR}>
+                    <div aria-hidden="true" className={HAIRLINE} />
+                    <div className={ENCABEZADO}>
+                      <h2 className="text-display-2 md:text-display-2-lg break-words">
+                        Quem está por trás?
+                      </h2>
+                      <div className={COLUMNA}>
+                        <p className="text-body md:text-body-lg max-w-[640px] text-aisc-ink">
+                          <a
+                            className={ENLACE}
+                            href="https://apartresearch.com"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Apart Research
+                          </a>{" "}
+                          e{" "}
+                          <a
+                            className={ENLACE}
+                            href="https://www.securite-ia.fr"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            CeSIA
+                          </a>{" "}
+                          convocam o sprint no mundo todo. Nós abrimos o hub presencial em
+                          Bogotá, e são estas organizações que o tornam possível.
+                        </p>
+                      </div>
+                    </div>
+                    {GRUPOS.map((g) => (
+                      <div className="mt-12 flex flex-col gap-5 md:mt-14" key={g.rotulo}>
+                        <h3 className="text-kicker text-aisc-muted">{g.rotulo}</h3>
+                        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                          {g.orgs.map((o) => (
+                            <li className="flex" key={o.name}>
+                              <a
+                                className="flex min-h-[190px] w-full flex-col justify-between gap-8 rounded-[8px] border border-aisc-forest/55 bg-aisc-cream p-6 transition-colors hover:bg-aisc-sand md:p-7"
+                                href={o.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                              >
+                                <span className="flex h-[42px] items-center">
+                                  <img
+                                    alt={o.name}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="max-h-[38px] w-auto object-contain"
+                                    src={o.logo}
+                                  />
+                                </span>
+                                <span className="flex flex-col gap-2">
+                                  <span className="text-display-4 md:text-display-4-lg text-balance">
+                                    {o.name}
+                                  </span>
+                                  <span className="text-body-sm text-aisc-ink">
+                                    {o.body}
+                                  </span>
+                                </span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              </>
+            ),
+          },
+          {
+            id: "preguntas",
+            label: "Perguntas",
+            contenido: (
+              <>
+                {/* Preguntas frecuentes */}
+                <section id="preguntas" className={`${SECCION} py-12 md:py-14`}>
+                  <div className={CONTENEDOR}>
+                    <div aria-hidden="true" className={HAIRLINE} />
+                    <div className="mt-5 flex flex-col gap-8">
+                      <h2 className="text-display-2 md:text-display-2-lg break-words">
+                        Perguntas frequentes
+                      </h2>
+                      <ul className="flex flex-col">
+                        {FAQ.map((f) => (
+                          <li key={f.q}>
+                            <details className="group border-t border-aisc-ink/20">
+                              <summary className="text-display-4 md:text-display-4-lg flex cursor-pointer list-none items-baseline justify-between gap-6 py-5 transition-colors hover:text-aisc-forest [&::-webkit-details-marker]:hidden">
+                                <span className="text-balance">{f.q}</span>
+                                <span
+                                  aria-hidden="true"
+                                  className="shrink-0 text-aisc-coral transition-transform group-open:rotate-45"
+                                >
+                                  +
+                                </span>
+                              </summary>
+                              <p className="text-body-sm max-w-[860px] pb-5 text-aisc-muted">
+                                {f.a}
+                              </p>
+                            </details>
+                          </li>
+                        ))}
+                      </ul>
+                      <div
                         aria-hidden="true"
-                        className="shrink-0 text-aisc-coral transition-transform group-open:rotate-45"
-                      >
-                        +
-                      </span>
-                    </summary>
-                    <p className="text-body-sm max-w-[860px] pb-5 text-aisc-muted">
-                      {f.a}
-                    </p>
-                  </details>
-                </li>
-              ))}
-            </ul>
-            <div
-              aria-hidden="true"
-              className="h-px w-full flex-none bg-aisc-ink/20"
-            />
-          </div>
-        </div>
-      </section>
+                        className="h-px w-full flex-none bg-aisc-ink/20"
+                      />
+                    </div>
+                  </div>
+                </section>
+              </>
+            ),
+          },
+        ]}
+      />
 
       {/* El cierre: panel alto y centrado, como el de SASH */}
       <section className="bg-aisc-cream px-6">

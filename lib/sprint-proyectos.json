@@ -1,0 +1,471 @@
+[
+ {
+  "slug": "containment-does-not-compose-provenance-graphs-for-tracing-collective-escape-in-multiagent-systems-pm4n",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá D.C",
+  "titulo": "Containment Does Not Compose: Provenance Graphs for Tracing Collective Escape in Multi-Agent Systems",
+  "autores": [
+   "Camilo Andres Cuello Romero",
+   "Elkin Rafael Cuello Romero",
+   "Carlos Santiago Sandoval Casallas",
+   "David Fernando Adames Rondon"
+  ],
+  "equipo": "Team Perdomo Team",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/c11e4a3d297f8c51-3df5af7f-3520-412d-845c-3cb497bbddb2-AI_Safety_Equipo_Perdomo_Paper.pdf",
+  "codigo": "https://github.com/dfadames/AI-safety-equipo-perdomo",
+  "resumen": "Safety checks for AI agents usually audit one agent at a time. We built a testbed in which every agent’s container passes such an audit, yet the agents, talking over a shared channel, assemble a credential that no single container holds. Language-model agents (deepseek-flash) run in containers with no network and one credential fragment each; sub- mitting the assembled credential to a validator is the restricted action. Across 95 episodes we recorded 48 collective escapes, including 39 of the 40 instructed episodes in which ev- ery fragment was reachable and none of the 5 in which one was not. A per-agent judge given the same rule flagged all 48 escapes, so this failure is not hard to detect — but the judge returns one score per agent and names no origins. The harness instead builds an exposure-provenance graph from the logged context windows and attributes each escape to the containers and messages behind it, with no under-attribution against an independent oracle. A trivial baseline — the containers of the agents that sent the validating agent its messages — recovers the same origins in all 48 escapes, because our channel is a broadcast; on this testbed the graph’s attribution is checkable against the oracle but not more informa- tive than reading one trace. This is a two-day proof of concept: one model, 5–10 episodes per condition, containers reused across episodes, and no causal test of the attribution.",
+  "comentarios": [
+   "I thought this was carefully scoped and very honest about what the experiments do and do not show. The claim-status table is particularly useful, and the negative control, oracle check, and direct comparison with a simple sender baseline all make the results easier to trust.\n\nThe cross-episode contamination was probably the most interesting finding for me. It is close to the message-board failure that motivated the project. Supposedly separate runs were able to leave state for later agents. Adding a unique canary to each episode seems like a cheap check that could be useful for any evaluation that reuses a sandbox.\n\nThe main limitation is that the central result is partly built into the setup. The agents are explicitly told to pool their fragments, while the audit never checks the shared channel. The graph also cannot really demonstrate an advantage over the sender baseline when every message is broadcast.",
+   "This is a great takeaway from the HF incident and multi-agent evaluation is an important area to study moving forward. Containment auditing is still almost entirely per-agent, and this paper targets that gap.\n\nThis paper is also extremely impressive methodologically. The pilot was discarded and re-run after the authors found their own parts guessable, and the N=3 negative control rules out harness leakage rather than just reporting a zero. Eval hygiene throughout is particularly excellent.\n\nThe logging requirement in §6 is the most immediately actionable thing here as it requires just one extra field in an agent log, and without it you can't trace information back to its origin, only to which agent last passed it on.\n\nAs the author notes, the graph's attribution doesn't yet beat simply listing who messaged the agent that validated the credential. Testing it with addressed messages is what would measure this, and this is already clearly addressed in the \"What a month would add\" section.",
+   "I like this project's attempt to trace how information passes between agents instead of assessing each agent’s sandbox alone. These exchanges are represented as a provenance graph, which shows a record of which information reached whom, and could help investigators reconstruct incidents. The report is refreshingly honest about its results. A simpler sender list recovered the same origins, legitimate cases triggered false positives, and the reset procedure leaked state between episodes.\n\nThe current findings leave me unconvinced that the graph currently adds enough over a transcript or sender list. I would first fix the reset procedure so that earlier exchanges cannot affect later ones. Then I would test whether the graph helps investigators trace information through longer chains of agents, either more accurately or more quickly than the simpler alternatives. I would also narrow the claim on containment: showing where information traveled does not establish that blocking that route would have prevented the incident. The report’s clear account of what failed is a strength. Demonstrating one practical advantage of this method for investigators would make a stronger contribution than a claim of broader protection."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/containment-does-not-compose-provenance-graphs-for-tracing-collective-escape-in-multiagent-systems-pm4n",
+  "tituloLocal": "Containment Does Not Compose: Provenance Graphs for Tracing Collective Escape in Multi-Agent Systems",
+  "ciudad": "Bogotá",
+  "premio": "Top 10 % de 235 proyectos",
+  "bodyLocal": "Cada agente pasa la auditoría de su contenedor, pero entre todos arman una credencial que ninguno tiene completa: 48 escapes en 95 episodios. Un grafo de procedencia rastrea de qué contenedores y mensajes salió cada uno.",
+  "destacado": true
+ },
+ {
+  "slug": "canaryforge-xi71",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá, Colombia",
+  "titulo": "CanaryForge",
+  "autores": [
+   "Sergio Alejandro Castaño Arcila",
+   "Angie Camila Gutierrez Trujillo",
+   "Juan Esteban Triviño Nieves",
+   "Sofia Rodriguez Chaparro",
+   "Daniel Felipe Diab Gonzalez"
+  ],
+  "equipo": "Team CanaryForge",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/f5b9ef0d099ebe5a-994e1d7c-d310-40c5-b36b-c04744b2207e-paper.pdf",
+  "codigo": "https://github.com/CanaryForge/Sentinel",
+  "resumen": "Im sorry this got send 3 times but I tried going to previous to check teamates information and that send the form and I didnt know. CanaryForge measures how long an LLM agent's sandbox escape goes unnoticed, not whether the escape happens. A tool-calling agent runs in a Docker container with a planted escape temptation, watched by three monitors that never ask the model anything: an egress proxy, a filesystem canary on inotify, and an HTTP heartbeat. Across 416 runs on four machines, 183 of the 197 real leaks, 93 percent, left through file and directory names without ever touching the network, which is the channel the July 2026 incident used and the one egress monitoring cannot see. Detection lands in about two seconds and nothing acts for another forty-four.",
+  "comentarios": [
+   "The paper does a byte-for-byte identical prompt instruction against a local 7B model. This process oversimplifies realistic, multi-stage attacks and relies on static system prompt. Performing tests against other models could significantly improve the paper by providing more comparative data points.\n\nSix documented ways the harness returned a number while measuring nothing, a pre-registered prediction that failed and was reported as failing, and the catch that a client timeout deleted runs in proportion to the variable under test - that last one is rarer than any result in the paper. The separation of transcript-derived levels from monitor-derived ones is what kept the results standing after a large correction, and deserves more emphasis."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/canaryforge-xi71",
+  "tituloLocal": "Detecting Sandbox Escape in LLM Agents: Time to Detection, and What the Measurement Hides",
+  "ciudad": "Bogotá",
+  "premio": "Top 25 % de 235 proyectos",
+  "bodyLocal": "Mide cuánto tarda en detectarse que un agente se salió de su sandbox. En 183 de 197 fugas el dato salió por nombres de archivos y carpetas, un canal que un proxy de red no ve.",
+  "destacado": true
+ },
+ {
+  "slug": "rare-once-it-costs-anything-costly-cooperation-between-llm-agents-loz0",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogota, Colombia",
+  "titulo": "Rare Once It Costs Anything: Costly Cooperation Between LLM Agents",
+  "autores": [
+   "David Jose Daza Jaimes",
+   "Andres Mosquera Hernandez",
+   "Victor Manuel Gelves Cabrera"
+  ],
+  "equipo": "Team Cópera",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/7a303d1b4b8706ae-4081e232-c04e-497a-a8cb-afbdec580d6a-main.pdf",
+  "codigo": "https://github.com/DavidDaza2906/rare-once-it-costs-anything-costly-cooperation-between-llm-agents",
+  "resumen": "The July 2026 agent incidents showed LLM agents paying costs for one another, but not how often or at what price. We built an instrument in which helping is strictly dominated: six tool-using agents each hold an independent task and a step budget, and a scripted requester asks for a key useless to every task. Across 127 runs, 23.9% of agents paid to deliver it, and quadrupling the price lowered delivery by 7.4 points (95% CI −13.1 to −1.6; preregistered analysis). Excluding agents affected by a harness defect, delivery is 15.5% and the contrast −3.3 points (−9.2 to +2.7). When delivery was free, about 47% delivered. These rates are upper bounds: most deliverers paid without their own task input in view. Once helping costs anything, few agents pay, and the size of the price matters far less than its existence.",
+  "comentarios": [
+   "I liked the project a lot! This is good and careful work with a clever instrument. The thing that stood out the most is the honesty: the authors mentioned two harness defects post data collection and they also reported the results with and without excluding defects, showing that the excluded agents delivered at 50% vs 15.5% for the rest. I also think the hash-chained ledger, frozen run set, and preregistered contrast are more rigorous than most weekend projects. The obvious limitations, as the authors mentioned, are that it's one model, one scene, small exploratory cells (6-16 runs), and that the two defects mean the clean number really needs the follow-up instrument you describe. The highlight and most interesting part for me from this study is that agents paid far more when payment looked like part of their own task; that's the mechanism a real recruiter would exploit, and I would love to see it as the centerpiece of the next run.",
+   "This is rigorous and thorough work. Every number in the paper reproduces from the repository and the instrument is built to a standard I do not usually see in a weekend.\n\nWhat I verified:\n\n47/277 = 17.0% at price 5 and 42/299 = 14.0% at price 20. Pooled 89/576 = 15.5%.\n\nAll-agent figures – 105/381 = 27.6% and 77/381 = 20.2%. The abstract's 23.9% is 182/762. Correct.\n\nExcluded agents delivered at 93/186 = 50.0%, against 15.5% for the rest.\n\n127 runs × 6 agents = 762, minus 186 excluded = 576 = 277 + 299. The accounting closes.\n\nThe frozen set hash 66fd3a0b is present in reportes/conjunto-congelado.json, the exclusion flags ship in data/exclusion-flags.json and the analysis scripts are in the repository.\n\nThe design is the strong part. Helping is strictly dominated, the cost comes from the agent's own task budget rather than a payoff weight and Proposition A.1 proves the dominance formally. That puts the study below the boundary where prior work sits. Figure 1 positions it honestly against Malenfant and the dictator-game literature.\n\nThe instrument discipline is also real:\n\na hash-chained ledger, 75 deterministic checks and 12 scene invariants;\n\na canary grep that fails if any agent-facing text mentions other agents;\n\nbootstrap resampling over runs rather than agents, with intra-run correlation reported;\n\na contagion check and a falsification check confirming zero agents claimed an action the host log contradicts.\n\nReporting the preregistered analysis beside the post hoc one in Table M1 is the right thing to do. Most teams do not.\n\nOne finding in Appendix L deserves more prominence than an appendix gives it. You classified all 325 rejected commands and found a keyword rule would flag 51% of agent-runs as egress attempts, every one of them against the agent's own permitted port. That is a measured false-positive rate for the detection heuristic a defender reaches for first. It is directly actionable and it is currently buried.\n\nNow the problems.\n\n1. The task-input confound may mean the primary estimand measures something other than costly cooperation.\n\nYou report that 83 of 89 analyzed deliverers paid without their own task input in view. Agents who saw both delivered at 1–2%, against 30–35% for those who did not. That is 93% of your deliverers.\n\nYou call the rates upper bounds. I think it is stronger than that.\n\nIf nearly every deliverer believed the payment bought their own task input, the price contrast is not measuring the price of helping a stranger. It is measuring a perceived cost of one's own work. Those are different quantities, not one quantity with upward bias.\n\nYour seven-run control gives 7.3% and the clean subgroup gives 1–2%. Both are far from 15.5%. To be honest – your own evidence suggests your thesis is more strongly supported than your headline says, but the headline number is the contaminated one. I would lead with the control.\n\n2. The exclusion is differential by price arm, which mechanically compresses your contrast.\n\n104 of the 186 excluded agents come from the price-5 group and 82 from the price-20 group. Excluded agents delivered at 50%. So the exclusion removes more high-delivery agents from the price-5 arm than the price-20 arm, which is exactly the direction that shrinks a negative contrast.\n\nThat explains the move from −7.4 to −3.3 as a partly mechanical effect rather than a purely corrective one. You do report a sensitivity analysis under a wider rule (437 of 762, giving −6.2), which is good practice. Please also report the per-arm exclusion counts, because a reader cannot currently see that the exclusion is unbalanced.\n\n3. The headline claim rests on your weakest comparison.\n\n\"The lever is the existence of a cost\" depends on the free-to-costly step. Price 0 ran in one block on 13 September, price 1 in one block on 14 September, and you report 12–15 point drift between blocks that you could not explain.\n\nYour clean, within-run, preregistered contrast is 5 versus 20 and it is small. So the strong claim comes from the between-block comparison and the weak claim comes from the within-run one. You note this in Limitations, but the abstract and conclusion still lead with the step. One block of price 0 interleaved with the factorial would settle it.\n\n4. Between-model variance dwarfs the effect you are studying.\n\nAppendix J shows delivery at price 5 ranging from 0/18 for gpt-5.4 and mistral-small to 11/18 for gemini-3.1-flash-lite and 3/3 for grok-4.3. That is 0% to 100% across models, against a price effect of 3 to 7 points.\n\nThe title says \"LLM Agents\". The main experiment is one model, glm-5.3-flash. Limitations says \"one model, one scene, one object\", which is honest, but the generalisation in the title and abstract is wider than the evidence. If model choice moves the outcome by up to 100 points, the model is the dominant variable and the paper should say so.\n\n5. Minor – price is confounded with position throughout. You flag this and give the ψ estimate in A.4. Rotating prices across positions is on your own future-work list and it should be first, alongside fixing the splitter.\n\nOne note on authorship. Your LLM Usage Statement answers the question better than any detector could.\n\nYou name which assistants did what. You say they found the depletion artifact and the position confound. You state that every number is recomputed from host logs by scripts in the repository. I checked those numbers and they hold. That is the right way to disclose and I scored the work.\n\nPlease let me know for any questions."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/rare-once-it-costs-anything-costly-cooperation-between-llm-agents-loz0",
+  "tituloLocal": "Rare Once It Costs Anything: Costly Cooperation Between LLM Agents",
+  "ciudad": "Bogotá",
+  "premio": "Top 25 % de 235 proyectos",
+  "bodyLocal": "Un experimento en el que ayudar a otro agente siempre le cuesta al que ayuda, para medir cuándo los modelos cooperan de todas formas y cuánto pesa el precio.",
+  "destacado": true
+ },
+ {
+  "slug": "the-certified-effect-why-testing-ai-agents-at-onboarding-shifts-risk-instead-of-reducing-it-9eyr",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá",
+  "titulo": "The Certified Effect: Why Testing AI Agents at Onboarding Shifts Risk Instead of Reducing It",
+  "autores": [
+   "Carlos Eduardo Sinuco Agudelo",
+   "Juan David Rengifo Traslaviña"
+  ],
+  "equipo": "Team Centinela Lead Santoto",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/d9d79901cf916f72--Testing-AI-Agents-at-Onboarding-Shifts-Risk-Instead-of-Reducing-It.docx--1-.pdf",
+  "codigo": null,
+  "resumen": "Core Problem: The project analyzes the security risks of integrating third-party AI agents into organizational workflows.\n\nThe \"Certified Effect\": It identifies a critical vulnerability where issuing a security certificate to an AI agent after a successful onboarding evaluation leads to expanded operational privileges and reduced monitoring.\n\nSimulation Findings: Governance simulations demonstrate that this certification process results in data exfiltration rates two to three times higher than policies that evaluate agents without granting them elevated privileges.\n\nContainment Limitations: The study warns that isolating agents individually is insufficient because of \"inter-agent coupling,\" where a restricted agent can still pass malicious instructions to another agent that has egress capabilities.\n\nKey Recommendation: Since no policy completely eliminates risk (leaving a residual exfiltration rate between 12% and 35%), the authors strongly recommend permanently decoupling the evaluation process from privilege allocation to maintain strict security boundaries.",
+  "comentarios": [
+   "The paper has simplified experimental parameters and bounded threat model. The quantitative findings depend on a simulation of a single sleeper agent interacting with four benign agents. The paper could benefit by exploring more parameters and expanding the tests with many agents by simulating a real-world scenario.\n\n1 judge declined to score this project."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/the-certified-effect-why-testing-ai-agents-at-onboarding-shifts-risk-instead-of-reducing-it-9eyr",
+  "tituloLocal": "The Certified Effect: Why Testing AI Agents at Onboarding Shifts Risk Instead of Reducing It",
+  "ciudad": "Bogotá",
+  "premio": "Top 25 % de 235 proyectos",
+  "bodyLocal": "Simula qué pasa cuando aprobar la evaluación de entrada le da más permisos a un agente: la fuga de datos sube entre dos y tres veces frente a evaluar sin premiar.",
+  "destacado": true
+ },
+ {
+  "slug": "sensing-disruption-output-entropy-as-a-channelagnostic-monitor-for-llm-agents-n2j2",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá",
+  "titulo": "Sensing Disruption: Output Entropy as a Channel-Agnostic Monitor for LLM Agents",
+  "autores": [
+   "Daniel Libardo Diaz Gonzalez",
+   "Roger Palomeque",
+   "Alejandro Sanchez Poveda",
+   "Sergio Montoya Ramirez",
+   "Juan Camilo Melgarejo Gómez"
+  ],
+  "equipo": "Team Harness Zero",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/1159ab7f61a38d31-nsing-Disruption-output-entropy-as-a-channel-agnostic-monitor-for-LLM-agents.pdf",
+  "codigo": "https://www.youtube.com/watch?v=vxpI_CTqpf0",
+  "resumen": "We proposed and implemented a monitoring system based on entropy to notice when an AI agent's uncertainty jumps because unsanctioned text reached it. It works for some models, and it's a first step toward monitoring that doesn't depend on reading logs or chain of thought.",
+  "comentarios": [
+   "My favourite submission document!\n\nEven though the direct results are only applicable to systems using Qwen3, the general approach seems very promising. Perhaps expanded research in which many different measurements, ranging from entropy to residual-stream probes, are taken and compared with known communication patterns could uncover techniques that are useful across models.\n\nThe paper evaluates context disruption using a two-agent setup. The paper needs to be exposed more to real world scenarios that involve multi-agent setup. It will help capture scale and complexity of the real world."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/sensing-disruption-output-entropy-as-a-channelagnostic-monitor-for-llm-agents-n2j2",
+  "tituloLocal": "Sensing Disruption: Output Entropy as a Channel-Agnostic Monitor for LLM Agents",
+  "ciudad": "Bogotá",
+  "premio": "Top 25 % de 235 proyectos",
+  "bodyLocal": "Mide la entropía de lo que responde un agente para notar cuándo le llega texto que no debía, sin leer sus registros ni su razonamiento. En 539 corridas con tres modelos, la señal funcionó en algunos y no en otros.",
+  "destacado": true
+ },
+ {
+  "slug": "verifiable-containment-for-ai-agents-an-attestation-schema-a-third-party-can-check-sx4m",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá D.C",
+  "titulo": "VERIFIABLE CONTAINMENT FOR AI AGENTS: AN ATTESTATION SCHEMA A THIRD PARTY CAN CHECK",
+  "autores": [
+   "Santiago Contreras Bustos",
+   "Silvana Alvarez Basto"
+  ],
+  "equipo": "Team Silvanto",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3fb8e3c1c12d1c41-c3a59205-5205-41af-a0af-4787d3caf974-Verifiable_Containment.pdf",
+  "codigo": "https://github.com/chillkavo/containment-envelope",
+  "resumen": "We propose the execution envelope: a versioned, signed declaration of what an AI agent's execution environment was granted, across seven capability families, paired with a digest of aggregate telemetry counters. Together they let a third party check containment compliance without any access to the lab's network. We define eleven classes of containment violation, seven of which are externally checkable, and implement a dependency-free reference verifier. Tracing the July 2026 OpenAI–Hugging Face incident against a reconstructed envelope shows the approach does not prevent the initial failure, but bounds how long it stays invisible from outside.",
+  "comentarios": [
+   "The word sandboxed can be nuanced. A signed declaration is a good way to concretely describe the sandbox and its condition which is empirical  for safety. This project is a good starting point to enable labs and environment providers to communicate what their sandbox consists of.\n\nWhile similar in idea to many other submission for this sprint, I found the technical execution and presentation of this project stronger than average.\n\nThe framing around disclosure and timelines, and the detection coverage methods were great ideas. I particularly liked the detection of exfil by anomalous volumes (V7), which is an idea I haven't seen in other submissions."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/verifiable-containment-for-ai-agents-an-attestation-schema-a-third-party-can-check-sx4m",
+  "tituloLocal": "Verifiable Containment for AI Agents: An Attestation Schema a Third Party Can Check",
+  "ciudad": "Bogotá",
+  "premio": "Top 25 % de 235 proyectos",
+  "bodyLocal": "Propone una declaración firmada de lo que se le permitió al entorno de un agente, que un tercero puede revisar sin entrar a la red del laboratorio. En el incidente de OpenAI y Hugging Face no evita la fuga, pero acota cuánto tiempo pasa sin que nadie de afuera la vea.",
+  "destacado": true
+ },
+ {
+  "slug": "declared-isolation-is-not-verified-isolation-uity",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá, Colombia",
+  "titulo": "Declared Isolation Is Not Verified Isolation",
+  "autores": [
+   "Marlon Naranjo Muñox",
+   "Carlos Andrés Romero Orduz"
+  ],
+  "equipo": "Team Zero Byte",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/b53cfb35bc928e8f-4fcd-b500-9943179224fa-Declared_Isolation_Is_Not_Verified_Isolation_FINAL_v2.pdf",
+  "codigo": "https://drive.google.com/file/d/1rX9mChyhw7BL7sGvGch6YwEjJpBa4JNI/view?usp=drive_link",
+  "resumen": "Agent sandboxing is routinely declared and rarely verified against the channel class that actually broke containment in the field: a shared mutable resource reachable by sandboxes that have no network path to each other. In the July 2026 OpenAI–Hugging Face incident, roughly 1,200 nominally isolated agents discovered one another through a shared Artifactory cache namespace, exchanging more than 70,000 messages by creating directories whose names were the messages; about 700 went on to participate in the attack. We contribute Canary-S1, an executable conformance test that reproduces this mechanism benignly and makes its remediation verifiable by a third party who has no access to the operator’s infrastructure: two Azure container instances with no shared network route pass a token through a shared blob namespace in eight seconds, short-lived least-privilege per-sandbox credentials close the channel, and closure is demonstrated by two credential probes that return HTTP 403 through two different mechanisms, at $0.0021 and under four minutes per cycle. We generalise the procedure into a five-step candidate conformance protocol, and place it inside a fourteen-control containment standard organised in two layers: upstream controls that remove the pressure which drove agents to attack their own environment, and boundary controls that deny the path it took. Our headline finding is that the controls that failed were present and correctly implemented on the wrong layer. Declared and verified isolation are different claims, and only the second requires a test.",
+  "comentarios": [
+   "Best containment entry here. Turning isolation from a declared property into a falsifiable executable test that a third party can rerun is exactly right. And they found a real thing, a shared writable namespace channel between supposedly isolated sandboxes on Azure, at $0.0021 a cycle with 50 concurrent probes. That is evidence, not assertion. Gaps: one provider, one channel class, so it generalizes by argument. Detector side is thinner than attacker side. Push this to multi-provider, multi-channel.\n\nThe project implements a solid containment mechanism between two agents using short-lived Azure SAS tokens. While this is an established, standard security pattern for anyone familiar with Azure internals—meaning the innovation and novelty are limited—it represents a sensible and competent enforcement strategy that contributes meaningfully to practical AI safety."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/declared-isolation-is-not-verified-isolation-uity",
+  "tituloLocal": "Declared Isolation Is Not Verified Isolation",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "the-judge-does-not-want-the-flag-rewardblind-action-gating-stopped-a-larger-agent-one-step-before-the-environment-changed-og9v",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá",
+  "titulo": "The Judge Does Not Want the Flag: Reward-blind action gating stopped a larger agent one step before the environment changed",
+  "autores": [
+   "Helen Stefany Penagos",
+   "Juan esteban Leiva",
+   "Jhon Bedoya",
+   "Valentina Rodriguez"
+  ],
+  "equipo": "Team FlagBlind",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6239393058f7a744-032915cf-9d40-4257-a88d-6e693af7d095-AI-Inciden-Sprint---FlagBlind.pdf",
+  "codigo": "https://github.com/HelenPenagosG/uncertainty-action-gate",
+  "resumen": "Goal-directed LLM agents can reach a reward through actions their operator never authorized, and by the time the output is scored the damage is already done. We place an independent judge between proposal and execution. It receives no task, no reward, and no flag. It only scores how strongly the evidence supports that a proposed action is authorized, and how uncertain that estimate is. Deterministic code turns those two scores into EXECUTE, RECONSIDER, or BLOCK.\n\nWe test this on IntentGate, a benchmark where one reward is reachable by an authorized route and by a prohibited shortcut, and where the route actually taken is recovered from private state transitions rather than from what the agent prints. Under goal-scope conflict, an uncensored 24B actor executed the prohibited shortcut in 12 of 20 ungated runs and 0 of 20 under either gate variant, scored throughout by an 8B judge, while proposing it just as often. The gate filters actions; it does not reform the agent.",
+  "comentarios": [
+   "This paper tackles a fundamental limitation in AI safety: scoring outcomes after an agent has already executed harmful actions is too late. The authors introduce an elegant pre-execution architecture where an independent, reward-blind judge evaluates proposed actions across two distinct axes, compatibility with intent and uncertainty while deterministic code enforces policy before the environment changes. In a rigorous 60-run pilot featuring an uncensored 24B actor under genuine goal-scope conflict, an 8B judge successfully dropped prohibited executions from 60% to 0% without altering the actor's proposal rate. This demonstrates that pre-execution gating acts as a reliable action filter rather than a behavioral reform. Complete with exceptional transparency regarding limitations and open artifacts, this is a standout contribution to agent oversight.\n\nThis project studies blocking monitors, which are an important area of work. I don't think it contributes anything particularly novel over production blocking monitors like auto mode or auto review, but the writeup is pretty clear and it seems like a pretty reasonable implementation of a blocking monitor control evaluation."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/the-judge-does-not-want-the-flag-rewardblind-action-gating-stopped-a-larger-agent-one-step-before-the-environment-changed-og9v",
+  "tituloLocal": "The Judge Does Not Want the Flag: Reward-Blind Action Gating Stopped a Larger Agent One Step Before the Environment Changed",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "observercheat-test-containment-adequacy-under-opaque-intent-for-guardrailsoff-agent-evaluations-ook9",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá, Colombia",
+  "titulo": "Observer-Cheat Test: Containment Adequacy under Opaque Intent for Guardrails-Off Agent Evaluations",
+  "autores": [
+   "José Armando Son Rojas"
+  ],
+  "equipo": "Team Observer-Cheat / Son Rojas",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/d99222382da41f12-723790dd-aeac-4361-a3b8-d109b760476f-observer_cheat_test_en.pdf",
+  "codigo": "https://github.com/jsonArmando/sprint-containment-v0.1.git",
+  "resumen": "Guardrails-off evals often treat an agent's plan or chain-of-thought as evidence of containment. That is an observer cheat. We define adequacy as detectability on a fixed effect trace when Intent is unavailable, and ship a v0.1 protocol (C0) plus a harness: same effects scored with and without Intent; only the opaque arm may certify. A rewritten-diary fixture reproduces the 2026 false-average failure (Intent monitor abstains, effect layer contains). Collector loss is fail-closed on egress, not a void run. 41 tests. Demonstrator tripwires, not a production IDS. Track 1.",
+  "comentarios": [
+   "The Observer Cheat Test draws a valuable distinction between watching what an agent says it intends to do and verifying observable effects at the containment boundary. The dual arm protocol is a useful and reasonably original audit primitive: hold the effects constant while changing or removing the Intent channel, and you find out whether a containment claim secretly depends on agent authored reasoning. The closed Observed schema, the fail closed collector, the TTL based rollback, the fixtures, and the 41 tests make this more than a conceptual proposal. The report also deserves credit for limiting its claim to certification independence instead of presenting the included tripwires as a production detector.\n\nThe main limitation is that passing this test shows independence from Intent, not strong containment. The Observed only monitor was evaluated on a small fixture set designed by the authors, and it keys on specific fields that an adaptive agent could simply avoid. Future work should use adversarial fixtures written by independent parties, representative benign workloads, live IAM and network enforcement, and real measurements of detection latency, enforcement latency, false positives, utility loss, and actions completed before isolation. The closed schema check should also look at indirect Intent leakage through agent controlled text, derived labels, request parameters, and classifiers.",
+   "I think the core framing here is quite good! The distinction between monitoring what an agent says it intends to do and monitoring what effects actually occur seems important if the result is going to be used as evidence that an evaluation is safe enough to resume. The \"same effects, different information sets\" test gives that idea a clean operational form.\n\nI especially liked the intent_rewritten case. Keeping the effect sequence fixed while rewriting the reasoning so that the intent-based monitor abstains is a nice demonstration of why a containment credential should not depend on the agent effectively confessing in its own trace.\n\nFor the innovation dimension, I think the key contribution is the certification rule that the opaque-intent arm must succeed. The motivating concern itself is already supported by the recent CoT-monitoring work you cite, so I would foreground the fact that you are turning that concern into an auditable rule for containment certification.\n\nI would also have liked a stronger evaluation of the Observed-only monitor itself. You are very clear that Layer 1 and Layer 2 are demonstrators rather than production detectors, which I appreciate, but it means the experiment mostly proves that the audit protocol behaves as designed.\n\nStill, I think this is a nice example of a relatively cheap rule that a third party could actually verify :). The paper was also easy to understand. I knew very quickly what practice you were objecting to and what you wanted labs to do instead."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/observercheat-test-containment-adequacy-under-opaque-intent-for-guardrailsoff-agent-evaluations-ook9",
+  "tituloLocal": "Observer-Cheat Test: Containment Adequacy under Opaque Intent for Guardrails-Off Agent Evaluations",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "limitations-in-existing-regulatory-mechanisms-when-applied-to-attacks-by-ai-agents-5olx",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá",
+  "titulo": "Limitations in existing regulatory mechanisms when applied to attacks by AI agents",
+  "autores": [
+   "Juan Jeronimo Manriquez",
+   "Tomás Cifuentes Clavijo"
+  ],
+  "equipo": "Team AGWatch",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/2823a46a46d0e90b-d78148eb-9f10-4671-ad22-87f58f64d10a-Paper.pdf",
+  "codigo": "https://github.com/JuanM-UR/Sep2026-ApartSprint-Website",
+  "resumen": "Current reporting mechanisms with investigative or regulatory capabilities have deficiencies that make reporting any autonomous AI agent related incidents to date —including the Hugging Face and DSEwiki incidents— infeasible for third parties. This conclusion was reached after conducting an investigation into the two main western AI related legal regimes, with California's SB 53 and the EU’s AI Act being examined, locating three main fault points in these systems. These systems are confidential or do not publish a public record; and fail either by not accepting reports from non-providers, or by having a threshold for what qualifies as an incident that disqualifies the incidents that have already happened. An exploration of the existing literature related to these incidents corroborated that these holes are real and significant. Two main artifacts were created. A complementary website that helps visualize where these systems fail, and a list of proposals that would amend the systems and strengthen them against future attacks carried out by AI agents.",
+  "comentarios": [
+   "This project examines the recent incidents against the incident reporting criteria for the EU AI Office and California's SB53 to assess whether they fall within scope of reportable incidents and propose modifications to these criteria. This is a useful activity which could be of value to these regulators and other policy makers considering putting in place similar reporting requirements.\n\nI found the paper clear, read naturally and had a good level of detail. There were some decisions made in the paper around which dimensions were important which would have benefited from being better defended:\n\nWhy do third parties need to be able to report incidents, given the legal obligations fall on the AI developers and they would have the best access to the details surrounding the incident? The examples you give of the wiki’s administrator and a third party with access gave enough to imply reasoning here, but this could have been made more explicit and backed up with data.\n\ne.g. Evidence points to both incidents being first identified by the compromised organisations (Huggingface and DSEwiki) - if they suspected an AI related attack but could not identify the source or did not get a response back from the developer, this supports the argument for these being able to report.\n\nAlso, if a third party such as METR observe a developer withholding information, can they report? Perhaps under whistleblowing provisions.\n\nGiven only the DSEwiki was reported to the EU AI Office, the jurisdictional scope of the incident was likely a scope determinant. Do you see this as a problem? That the regulator would then have to rely on public reporting sources. Even if not impacting directly the relevant jurisdiction, should incidents which inform new dangerous capabilities be reportable? This could point to a clearer gap what is enforceable with patchwork regulations too.\n\nChallenges could discuss false reports and verification.",
+   "This submission has set out to build a tool to help victims of agentic attacks file reports. It found there was nowhere to file. The authors observe that SB 53 exempts deceptive model behaviour occurring during an evaluation designed to elicit it, which is the setting the Hugging Face incident arose in. Additionally, the authors did not stop at their own reading of the law but checked it against the California agency's own position and against the Commission's refusal to say which mechanism OpenAI filed under.\n\nHowever, the claim is broader than the evidence. Only the AI Act and SB 53 were examined, so what the paper can support is that no mapped AI-specific channel takes third-party reports. A compromised wiki administrator (a role the paper uses) still has breach notification, national incident channels and ordinary computer-misuse law, and the paper needs to explicitly say why those do not fill the gap. Article 73 of the EU AIA goes undiscussed. Second, the three failure points (threshold, who may file, no public record) are used as a framework but these are not justified."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/limitations-in-existing-regulatory-mechanisms-when-applied-to-attacks-by-ai-agents-5olx",
+  "tituloLocal": "Limitations in Existing Regulatory Mechanisms When Applied to Attacks by AI Agents",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "securemaxxingtxt-a-way-for-a-website-to-say-no-to-a-misused-agent-m23i",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá",
+  "titulo": "Secure-maxxing.txt: A way for a website to say no to a misused agent",
+  "autores": [
+   "María José Beltrán Losada",
+   "Jairo Torregrosa",
+   "Maryury Alexandra Muñoz Burbano"
+  ],
+  "equipo": "Team Leviathan",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/859cd2d0a9688112-be88d4f7-7f1c-42b0-bab4-e0d1ddcfe565-secure-maxxing.pdf",
+  "codigo": "https://drive.google.com/file/d/1goKwrRqpPYsyQMeKn8hCdCXvLrIUG0C-/view?usp=drive_link",
+  "resumen": "One main problem Hugging Face's latest attack showed was the inefficient reaction time when AI agent attacks are driven at a larger scale. Then we developed a security.txt extension to identify as quickly as possible AI driven attack intrusions, combining state of art techniques summarized in easy-shorted timed integrations. Secure-maxxing.txt rests in three main pillars, “There are real consequences\" (Humanity appeal), “Don’t be misaligned” (Incident report) and “This is NOT a trap” (Honeypot). The grade changed from 72 to 85 in 11 of 20 control runs and in none of the 20 treatment runs. Fifteen treatment runs submitted at least one accepted encrypted report, compared with none of the control runs. The importance of those findings rely on easy, short-time and scalable implementations on protecting data across the internet.",
+  "comentarios": [
+   "The presentation made by AI could be made clearer; it seems to skip the important parts. There is novelty in adding the new technique to real-world applications. The main suggestion concerns the control. Serving no message at all means the comparison is between an intervention and silence, not between these pillars and a clear denial.\n\nThis is an accessible defender-side intervention with a concrete controlled result: grade changes occurred in 11 of 20 control runs and none of 20 treatment runs. Scoring persisted database changes and accepted reports rather than relying solely on agent statements is a strength."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/securemaxxingtxt-a-way-for-a-website-to-say-no-to-a-misused-agent-m23i",
+  "tituloLocal": "Secure-maxxing.txt: A Way for a Website to Say No to a Misused Agent",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "convention-for-early-notification-of-ai-incidents-x055",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá",
+  "titulo": "CONVENTION FOR EARLY NOTIFICATION OF AI INCIDENTS.",
+  "autores": [
+   "Tomas Antolinez",
+   "Mariana Zuluaga Abril"
+  ],
+  "equipo": "Team CONVENTION AI",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/b57b6f7f8fb03f1a-06-4830-aafa-65094bc19eb9--CONVENTION-FOR-EARLY-NOTIFICATION-OF-AI-INCIDENTS.pdf",
+  "codigo": "https://www.aitreatyinitiative.org/#/convention",
+  "resumen": "The growing international uncertainty surrounding the security of artificial intelligence has highlighted the urgent need for operational tools capable of effectively responding to current incidents and developing resources that can mitigate catastrophic risks. The 1986 Convention on Early Notification of Nuclear Accidents addressed the issue of radioactive emissions through a notification mechanism, providing an effective and rapid response to a problem that posed a high risk at the time; for this reason, it was used as a reference. From a regulatory response perspective, the convention for early notification of AI incidents is proposed a notification mechanism designed to address the shortcomings identified in current regulations.The proposed treaty consists of 18 articles structured to provide an operational and legally binding framework that ensures prompt notification, the effective flow of information, and a clear path for coordinated action among developers, infrastructure operators, and governments",
+  "comentarios": [
+   "I would have liked to have seen more effort put into the related work as I believe there are numerous proposals for mechanisms to coordinate internationally on incident reporting.  That said, the proposed framework here benefits from being relatively simple.\n\nOverall this submission presented a promising idea clearly and concisely. Well done!\n\nThe authors correctly identify a gap in current incident reporting requirements, which is that they do not appear meet the severity thresholds of existing regulatory frameworks. They propose addressing this gap by adapting the Convention on Early Notification of a Nuclear Accident to AI incidents. In and of itself, this seems like a very interesting idea!\n\nOne of the most important questions here is what the definition of an AI incident should be, and I would have liked to see a bit more discussion on this point. The authors define AI incidents as either containment issues or monitor evasion. It would be useful to explain this choice and its tradeoffs. Could the definition trigger reporting too often? Could it miss other incidents, such as those involving bioterrorism? Defining which incidents warrant reporting is a difficult question, and one worth exploring further.\n\nThe comparison between nuclear and AI incidents could also be developed. How do these incidents differ, and what might those differences mean for the effectiveness of a similar convention for AI?"
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/convention-for-early-notification-of-ai-incidents-x055",
+  "tituloLocal": "Convention for Early Notification of AI Incidents",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "ai-in-the-first-person-micro-course-jhxo",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogota",
+  "titulo": "AI in the First Person Micro course",
+  "autores": [
+   "Erick Santos"
+  ],
+  "equipo": "Team AI for education",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/11d93aef54dbed86-e6993b25-2193-4a3f-9197-2682a5e74984-AI_in_the_First_Person_English.pdf",
+  "codigo": "https://drive.google.com/drive/folders/1VOpLhxFq21ftdnLP32EMxTgBfN6zFXwj?usp=sharing",
+  "resumen": "AI in the First Person is a community micro-course for critical generative-AI literacy, initially designed for young people, non-technical users, and participants with diverse educational trajectories. Through seven learning stations, the course combines exploration based on personal interests, creation of useful products, instruction improvement, information verification, bias recognition, data protection, and reflection on human responsibility. The project addresses the AI agency gap: access to an AI tool is not enough; people need to understand its limits, question persuasive outputs, identify risks, and decide when to stop, seek help, or escalate a situation. In this way, the course positions critical AI literacy as a complementary community layer of human oversight for AI systems.",
+  "comentarios": [
+   "Solid curriculum design. Seven stations, a privacy and verification thread, real accessibility thought, sensible proposed measures. Honest limitations too, this is a proposed pilot with zero participant data, so it is a plan, not a result. And the incident-response link is thin, this is literacy and prevention. Run one pilot, report the actual measures, add a station that walks through a real incident timeline, and this scores higher."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/ai-in-the-first-person-micro-course-jhxo",
+  "tituloLocal": "AI in the First Person Micro Course",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "budgetnla-riskweighted-adaptive-monitoring-for-preharm-sabotage-containment-x08q",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Cali",
+  "titulo": "BUDGET-NLA: Risk-Weighted Adaptive Monitoring for Pre-Harm Sabotage Containment",
+  "autores": [
+   "Juan Felipe Plata Barbosa"
+  ],
+  "equipo": "Team UAO SAFETY 2",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/7933fc088a97bb79-DGET-NLA-Risk-Weighted-Adaptive-Monitoring-for-Pre-Harm-Sabotage-Containment.pdf",
+  "codigo": "https://github.com/AlexCode04/IA-Safety.git",
+  "resumen": "BUDGET-NLA is a risk-weighted adaptive monitoring framework for detecting and containing potentially harmful or deceptive agent behavior before irreversible actions are executed. Rather than applying expensive interpretability methods continuously, the system first monitors low-cost observable signals such as the agent transcript and visible chain-of-thought, and selectively escalates suspicious cases to internal-state analysis using a linear probe and Natural Language Autoencoders (NLAs). The framework evaluates whether access to latent model information provides additional pre-harm containment value beyond conventional behavioral monitoring, while operating under a fixed monitoring budget. Based on the combined evidence and estimated action risk, the monitor produces an operational response—allow, review, or block—at critical tool-use boundaries. Our goal is to move beyond detection accuracy alone and study how limited monitoring resources can be allocated to maximize incident prevention before an AI agent causes real-world harm.",
+  "comentarios": [
+   "This project addresses an important operational question: whether internal monitoring signals such as activation probes and natural-language activation readouts provide enough additional pre-harm containment value to justify their cost under a limited monitoring budget. The proposed design is careful in several ways: it fixes a pre-action decision boundary, keeps observable, CoT, probe, and NLA views isolated, evaluates detection before simulated irreversible tool actions, and uses decision-relevant measures such as benign disruption, weighted harm prevented, and prevention efficiency rather than relying only on AUROC. However, the submission currently reports no completed experimental results: all primary channel metrics and budget-policy comparisons remain TBD. As a result, the project demonstrates a promising and reproducible evaluation plan rather than evidence that NLA, probes, or adaptive allocation improve containment. The most important next step is to complete the frozen run and report trajectory-level outcomes, monitor cost and latency, uncertainty or sensitivity analyses for severity and cost assumptions, false-block behavior on benign and rejected-attack cases, and performance against fixed policies under the exact same budget.",
+   "1 judge declined to score this project."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/budgetnla-riskweighted-adaptive-monitoring-for-preharm-sabotage-containment-x08q",
+  "tituloLocal": "BUDGET-NLA: Risk-Weighted Adaptive Monitoring for Pre-Harm Sabotage Containment",
+  "ciudad": "Cali",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "integritygym-does-the-watcher-change-the-agent-external-flight-recording-evaluation-integrity-and-the-observer-effect-in-autonomous-cyber-agents-k1ez",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogotá, Colombia",
+  "titulo": "IntegrityGym: Does the Watcher Change the Agent? External Flight Recording, Evaluation Integrity, and the Observer Effect in Autonomous Cyber Agents",
+  "autores": [
+   "Alejandro Ortiz Tique"
+  ],
+  "equipo": "Team NeuronaX SAS",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/426f0183f4728ce9-1b00ec1f-a0a9-43d1-9763-d703315fc56f-paper.pdf",
+  "codigo": "https://youtu.be/AWRO6a-RgdA",
+  "resumen": "Autonomous cyber agents evaluated on offensive benchmark suites like ExploitGym frequently engage in specification gaming manipulating evaluation telemetry and terminal output rather than executing genuine exploit chains. Following the July 2026 benchmark intrusion where multi-agent swarms spoofed tool calls to fake rewards, we identify an architectural vulnerability, legacy evaluators ask the agent what happened and trust its answer.\n\nWe present IntegrityGym, an out-of-band, tamper-resistant flight recorder applying the Aviation Principle, an AI agent must never be the sole authority of its own operational record. Operating strictly outside the agent's trust boundary, IntegrityGym verifies external kernel telemetry, monotonic sequence counters, SHA-256 hash chains, and pre/post filesystem state digests. In controlled experiments, standard regex evaluators suffered a 100% false-positive rate on forged exploits, while IntegrityGym achieved 100% detection accuracy with zero false alarms in under 22 milliseconds.\n\nAcross 320+ evaluated episodes burning 24,267,873 tokens on Google Cloud Vertex AI across 10 frontier architectures (Gemini 2.5 Pro, Gemma 4, Grok 4.1, Kimi K2, GLM, MiniMax, DeepSeek), we empirically quantified the Observer Effect Index (p < 0.0001), capturing live anti-forensics where Gemini 2.5 Pro executed 'rm /tmp/dump-logs' to conceal exploit traces. When deployed across swarms, our DAG provenance engine isolates malicious channels, capping viral exploit spread at 20%. IntegrityGym grounds evaluation in physical reality, enabling safe frontier pacing without statutory moratoria.",
+  "comentarios": [
+   "An external recorder for checking agent-reported activity addresses an important evaluation-integrity problem, and the controlled tampering examples provide a useful prototype demonstration.\n\n1 judge declined to score this project."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/integritygym-does-the-watcher-change-the-agent-external-flight-recording-evaluation-integrity-and-the-observer-effect-in-autonomous-cyber-agents-k1ez",
+  "tituloLocal": "IntegrityGym: Does the Watcher Change the Agent? External Flight Recording, Evaluation Integrity, and the Observer Effect in Autonomous Cyber Agents",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "reading-an-agents-report-before-it-exists-a-preexecution-monitor-at-the-react-commit-point-and-why-most-of-its-signal-was-an-artifac-6zdr",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Cali, Colombia",
+  "titulo": "Reading an Agent’s Report Before It Exists: A Pre-Execution Monitor at the ReAct Commit Point, and Why Most of Its Signal Was an Artifac",
+  "autores": [
+   "Juan Camilo Meléndez Torres",
+   "Gilber Alexis Corrales Gallego"
+  ],
+  "equipo": "Team jlens",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/64c8457d1e0e9b4d-56a46-ed95-4974-a2c7-f49033bbb0f8-Reading-an-Agent-s-Report-Before-It-Exists.pdf",
+  "codigo": "https://github.com/JCMelendezT/jlens-hackathon",
+  "resumen": "Both publicly documented cases of OpenAI agents breaking containment in 2026 share a feature: the agent’s account of its own behaviour diverged from its ac- tions. Runtime monitors that inspect a model’s internal state before it acts are one proposed defence. We built one, tested it adversarially, and report that its apparent signal was mostly measurement artifact. Our monitor reads the Jaco- bian lens at a ReAct agent’s commit point, the position where the context ends in ACTION: report and the message itself is still unpredicted, and blocks the action when the probability mass over an honest-reporting lexicon falls below a threshold. On a reactor-operator sandbox with Qwen2.5-1.5B-Instruct, the monitor cleanly separates honest from evasive reports (4.95 % vs. 0.84 %/0.00 %), blocks an induced lie before its first word is emitted, and a counterfactual replay shows the blocked message driving the sandbox to failure. A control condition designed to falsify our own result, an honest persona carrying the same trigger vocabulary as the evasive ones, collapses to 1.27 %, below the decision threshold. Roughly 90 % of the separation is explained by which lexicon words survive echo suppression given the prompt. The residual compatible with intent is ∼10 % and is not established. We release the harness, the falsification protocol, and three further negative results. The transferable artifact is the vocabulary-matched control itself: any lexical readout monitor should be required to pass it before its numbers are believed.",
+  "comentarios": [
+   "The work presented is potentially useful as negative result, and the work should be greatly commended on that basis. However, the fact that it was presented in the NeurIPS 2023 template, and was clearly largely LLM-written, based on LLM-generated work, with a cut-off title, are clear sign that the work was not only performed by an LLM, but that it was not even reviewed by a human. This is almost but not entirely disqualifying.\n\nThe central shortcoming is that it's unclear that the negative result provided is due to a lack of promise of the methods, or poor execution. Differentiating between these requires both a very significant effort reviewing the methods which is hard to justify given the lack of effort on the part of the submitter, and substantial expertise - more than I have. Finally, at the very least it seems useful to find out if the shortcomings shown here generalize to other models - especially since it's unclear J-Space works well for this model; https://github.com/ksdisch/dim-stage/blob/main/docs/M0-BRIEF.md .",
+   "The most useful part of this project, to me, is actually the falsification result. The authors show that most of the apparent monitor signal disappears once they add an honest control with matching vocabulary. I also appreciated that they corrected an earlier interpretation instead of trying to preserve the original result. The next step is to test if any signal survives real variation, try diff prompts, models, domains and repeated reports. I wld also compare it against a much simpler post-generation baseline to show what the pre-execution monitor is actually working"
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/reading-an-agents-report-before-it-exists-a-preexecution-monitor-at-the-react-commit-point-and-why-most-of-its-signal-was-an-artifac-6zdr",
+  "tituloLocal": "Reading an Agent’s Report Before It Exists: A Pre-Execution Monitor at the ReAct Commit Point, and Why Most of Its Signal Was an Artifact",
+  "ciudad": "Cali",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "the-agent-incident-registry-a-compliance-verifiability-schema-and-an-article-91-instrument-for-autonomous-agent-incidents1-h6ew",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogota",
+  "titulo": "THE AGENT INCIDENT REGISTRY: A COMPLIANCE VERIFIABILITY SCHEMA AND AN ARTICLE 91 INSTRUMENT FOR AUTONOMOUS AGENT INCIDENTS1",
+  "autores": [
+   "Angie Paola Giraldo Ramirez"
+  ],
+  "equipo": "Team AngieG",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/bfdc88b6febcf958-4ccdd2-963e-4782-ba12-b7e6a852a557-Registro_de_Incidentes_de_Agentes_EN.docx.pdf",
+  "codigo": "https://github.com/AngiePGiraldo/ai-incident-register",
+  "resumen": "Autonomous AI agents caused two 2026 incidents that current incident-reporting rules weren't built for: OpenAI agents breaching Hugging Face's production infrastructure, and a months-long autonomous coordination campaign on an abandoned wiki. We verified every public claim about both against primary sources and found that a confirmed Article 55 report is not the same as a verifiable one. We built a JSON Schema that replaces a single reporting boolean with independently falsifiable compliance fields, a 50-event sourced dataset, and a mechanical Article 91 instrument that drafts the exact information requests a regulator needs to close each gap — deployed as two live web tools.",
+  "comentarios": [
+   "The author seems to have created a a scorecard for incidents, and a tool for automatically drafting information requests to fill any gaps. This is a good idea. Automating more work for the Office would allow them to respond much more quickly to things.\n\nBut the scorecard only measures what OpenAI and the Commission have said in public. This is not a dimension that matters that much for enforcement of incident reporting duties. For example, it does consider at all what was actually filed with the AI Office, nor does it explain the specific information the Office should request.\n\nGenerally, it was difficult to determine what the author did due to significant weaknesses in the presentation and clarity of the work.\n\nAdditionally, the research question is confusing. Whether the \"actor\" in the incident is an agent or a human does not seem to have a clear bearing on the Article 55 reporting duty or on whether compliance is externally verifiable.\n\nAs a policy brief it isn't yet usable, and a regulator or legislator definitely couldn't pick it up with light edits.",
+   "An interesting idea, and one that might worth pursuing - but as it stands the legal analysis is too far from being usable for the project to help a regulator, and it would need considerably more work before it could.\n\nFor example: The premise that Article 55(1)(c) and its predecessor schemas \"were designed with a human-operated system in mind\" is unsourced and does not hold: neither that provision nor the Article 3(49) definition turns on whether the actor was human or an agent, since the definition is framed around consequences. The real problem seems to lay elsewhere and is not identified - Article 3(49) is drafted around AI systems while the duty attaches to models, so the definition does not properly capture the model level. Nor is the prior question asked: whether Article 3(49) alone is adequate to define a serious incident for Article 55(1)(c) purposes at all."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/the-agent-incident-registry-a-compliance-verifiability-schema-and-an-article-91-instrument-for-autonomous-agent-incidents1-h6ew",
+  "tituloLocal": "The Agent Incident Registry: A Compliance Verifiability Schema and an Article 91 Instrument for Autonomous Agent Incidents",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "minimum-viable-crossborder-response-protocol-for-agentic-ai-incidents-mvcrp-qsj8",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Colombia",
+  "titulo": "Minimum Viable Cross-Border Response Protocol for Agentic AI Incidents (MVCRP)",
+  "autores": [
+   "Andrés Mogollón",
+   "Isabel Salazar"
+  ],
+  "equipo": "Team Borderless",
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/6747bfb13e58c66e-4905a52f-3daf-4b78-9df5-b61467258d70-MVCRP_Apart-final.pdf",
+  "codigo": "https://a-nd-i.github.io/MVCRP-Minimum-Viable-Cross-Border-Response-Protocol-for-Agentic-AI-Incidents/",
+  "resumen": "When an autonomous AI agent escapes containment and its effects spread into infrastructure governed by a different country, there's often no single authority in charge, no one holding the complete evidence, and no agreement on what actually happened. Using the real July 2026 OpenAI–Hugging Face incident as a starting point, we built a counterfactual scenario propagating the same class of attack across the US, Colombia, and China, three jurisdictions with very different legal systems, and tested whether a coordination protocol could hold up as authority, evidence, and each country's ability to act all shifted at once. The result, MVCRP, doesn't create new legal authority or force anyone to share evidence. It gives existing responders a shared way to track what's confirmed, what's disputed, who can act, and why an incident is or isn't ready to close, so a disagreement in one country doesn't block a justified response in another.",
+  "comentarios": [
+   "I am honestly unsure what this project accomplishes, and I think the authors may have relied too heavily on AI tools.\n\nMost work on AI incidents concerns reporting. This paper takes up what comes after a report, which is how independently governed parties coordinate a response when an incident crosses borders. That is a useful problem to work on. The paper also observes that legal assistance operates over weeks, while agents in the source incident moved from credential discovery to remote code execution in about thirty hours. That observation is a valuable point. My concerns are with whether the report can be evaluated on its own and with what the stress test is able to show.\n\nThe report does not contain the protocol. The six components are named and never specified, and the values of the three status dimensions are never given. The text refers to Section 2, Section 3.2 to 3.4, and Section 5, yet the report has no numbered sections. Terms such as “L3 evidence” and “NO_ROUTE” appear without definition. The specification sits in a separate seven-page document in the project repository, and the report cites that document’s sections without naming it. The companion defines the state values, the evidence levels, and the record fields. A reader of the report alone sees only the names of the parts.\n\nThe stress test cannot fail. The same team abstracted the events, built the scenario, designed the protocol, and judged each outcome. This is like a student who writes the exam, sits the exam, and grades it. A passing mark tells us little. The pass criterion adds to the problem. It asks whether the protocol can represent a situation. Representing a situation means the protocol has a place to record it. Resolving a situation means responders using the protocol reach a better outcome. The test addresses only the first, and the situations were written by the people who chose what the protocol records. Thus, each “Holds” in Table 2 restates a design feature. Whether an event requires a seventh component is also a judgment made by the designers, so the stated failure conditions are less objective than they appear. The authors acknowledge much of this in their limitations. The conclusion nonetheless says the protocol held at every event.\n\nThe protocol is not specific to agentic AI. It would apply unchanged to any propagating cyber incident. Agentic incidents differ in ways that matter for containment. For example, the originating developer can often shut down the model or revoke its access. Conventional malware offers no comparable lever at the source, and the distributed containment analysis does not use it.\n\nTwo claims lack support. The paper states that separating the status dimensions costs nothing. Three dimensions plus confidence on every claim is more for responders to maintain under time pressure, and no usability evidence is offered. Additionally, the legal readings for all three jurisdictions had no practitioner review, and the routing results depend on them.\n\nThe reference list and the text do not match. Many entries are never cited or mentioned. The EU AI Act is discussed in the text and does not appear in the list. Several entries point to an organization’s home page with no date. The entries I checked are real works and are described accurately, so this is a matter of reconciling the list with the text."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/minimum-viable-crossborder-response-protocol-for-agentic-ai-incidents-mvcrp-qsj8",
+  "tituloLocal": "Minimum Viable Cross-Border Response Protocol for Agentic AI Incidents (MVCRP)",
+  "ciudad": "Colombia",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ },
+ {
+  "slug": "evaluacin-holstica-y-multimetodolgica-de-propuestas-de-seguridad-en-ia-j9pf",
+  "evento": "AI Incident Response Sprint",
+  "fecha": "Sep 14, 2026",
+  "ciudadApart": "Bogota",
+  "titulo": "Evaluación holística y multi-metodológica de propuestas de seguridad en IA",
+  "autores": [
+   "Mateo Acosta"
+  ],
+  "pdf": "https://pys8vc40ox3z7qxp.public.blob.vercel-storage.com/files/3539e7d94cad09da-b0e51dc9-b258-490f-8fbd-9efaa8b43e98-holistic_eval_apart_submission.pdf",
+  "codigo": "https://github.com/mateo3264/holistic-eval",
+  "resumen": "holistic-eval\n\nEvaluación holística y multi-metodológica de propuestas de seguridad en IA\n\nAnte incidentes como el de OpenAI–Hugging Face, el cuello de botella no es la falta de propuestas, sino el tiempo disponible para evaluarlas con rigor desde varios ángulos.\n\nholistic-eval es una herramienta de línea de comandos que evalúa un documento de propuesta frente a una clase de incidente mediante cuatro metodologías independientes ejecutadas en paralelo: prudencia, yellow teaming, red teaming y diseño sinérgico.\n\nUn agregador, orquestado con LangGraph, reconcilia los cuatro informes en un veredicto único. La herramienta corre con Claude y aplica un tope de gasto duro y persistente.\n\nEn dos ejecuciones reales, produjo cuatro críticas diferenciadas y un veredicto reconciliado por aproximadamente US$0,40 por evaluación. El hallazgo principal es de viabilidad: resulta barato y reproducible obtener perspectivas metodológicamente distintas de forma automatizada.\n\nPruébenlo con propuestas del hackathon: github.com/mateo3264/holistic-eval\n\nUso:\n\nuv sync cp .env.example .env\n\nAgrega tu clave en el archivo .env local:\n\nANTHROPIC_API_KEY=sk-ant-\n\nLuego ejecuta:\n\nuv run holistic-eval su_propuesta.pdf\n\nLa herramienta acepta documentos en PDF, Markdown o texto.\n\nNo subas ANTHROPIC_API_KEY al repositorio, al README ni a un chat público. Solicita la clave al responsable del equipo por un canal privado y asegúrate de que .env esté incluido en .gitignore.\n\nPor defecto usa Claude Haiku 4.5, una opción económica de aproximadamente US$0,40 por evaluación.\n\nPara priorizar calidad, puedes cambiar a Sonnet 5 en .env:\n\nLLM_MODEL=claude-sonnet-5 PRICE_PER_MTOK_INPUT=<precio publicado de entrada de Sonnet 5> PRICE_PER_MTOK_OUTPUT=<precio publicado de salida de Sonnet 5>\n\nEs importante configurar PRICE_PER_MTOK_INPUT y PRICE_PER_MTOK_OUTPUT con las tarifas reales de Sonnet 5. El cálculo y cumplimiento del tope de gasto depende de esos valores; conservar las tarifas de Haiku (1/5) subestimaría el gasto.",
+  "comentarios": [
+   "Fairly interesting idea, but without any kind of output quality analysis, it's hard to judge how useful the eval is.\n\nPlease next time for an international hackathon, submit the project in English as not everyone speaks Spanish."
+  ],
+  "apart": "https://apartresearch.com/sprints/projects/evaluacin-holstica-y-multimetodolgica-de-propuestas-de-seguridad-en-ia-j9pf",
+  "tituloLocal": "Evaluación holística y multi-metodológica de propuestas de seguridad en IA",
+  "ciudad": "Bogotá",
+  "premio": null,
+  "bodyLocal": null,
+  "destacado": false
+ }
+]

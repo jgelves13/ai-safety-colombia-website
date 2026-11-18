@@ -1,8 +1,25 @@
 import type React from "react";
 import "./global-south-hackathon.css";
 import data from "@/lib/global-south-hackathon.json";
+import PestanasEvento from "@/components/pestanas-evento";
+import { ListaConBuscador } from "@/components/defacc-proyectos-cliente";
+import { EVENTOS, tarjetasDe } from "@/lib/hackatones-pasados";
 
 type Locale = "es" | "en" | "pt";
+
+/* Las pestañas de la página, en los tres idiomas. */
+const TABS = {
+  etiqueta: { es: "Secciones del hackathon", en: "Hackathon sections", pt: "Seções do hackathon" },
+  proyectos: { es: "Proyectos", en: "Projects", pt: "Projetos" },
+  resumen: { es: "Resumen", en: "Summary", pt: "Resumo" },
+  retos: { es: "Retos", en: "Challenges", pt: "Desafios" },
+  agenda: { es: "Agenda", en: "Agenda", pt: "Agenda" },
+  premios: { es: "Premios", en: "Prizes", pt: "Prêmios" },
+  hubs: { es: "Hubs", en: "Hubs", pt: "Hubs" },
+  ponentes: { es: "Ponentes", en: "Speakers", pt: "Palestrantes" },
+  jurado: { es: "Jurado", en: "Judges", pt: "Júri" },
+  preguntas: { es: "Preguntas", en: "FAQ", pt: "Perguntas" },
+} satisfies Record<string, Record<Locale, string>>;
 
 /* UI strings: es/en from the old site's ui.ts, pt translated from them.
    Closed-state copy replaces the old "join online" CTA strings. */
@@ -340,520 +357,609 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
 
   return (
     <>
-      {/* Hero block */}
-      <section className="alt-hero">
-        <div className="container alt-hero-grid">
-          <div className="alt-copy">
-            <h1>
-              <span>{s.altHubTitle}</span>
-              {s.altHeadline}
-            </h1>
-            <p className="alt-meta">{s.altMeta}</p>
-            <p className="alt-lead">{s.altLead}</p>
-            <p className="alt-closed-note">{s.closedNote}</p>
-            <div className="alt-actions">
-              <span className="btn btn-closed" aria-disabled="true">
-                {s.closedButton}
-              </span>
-              <a className="btn btn-secondary" href="#retos">
-                {s.altSecondaryCta}
-              </a>
+      <div className="gsh">
+        {/* Hero block */}
+        <section className="alt-hero">
+          <div className="container alt-hero-grid">
+            <div className="alt-copy">
+              <h1>
+                <span>{s.altHubTitle}</span>
+                {s.altHeadline}
+              </h1>
+              <p className="alt-meta">{s.altMeta}</p>
+              <p className="alt-lead">{s.altLead}</p>
+              <p className="alt-closed-note">{s.closedNote}</p>
+              <div className="alt-actions">
+                <span className="btn btn-closed" aria-disabled="true">
+                  {s.closedButton}
+                </span>
+                <a className="btn btn-secondary" href="#retos">
+                  {s.altSecondaryCta}
+                </a>
+              </div>
+            </div>
+
+            <aside className="alt-panel" aria-label={s.altPanelAria}>
+              <h2>{s.altPanelTitle}</h2>
+              <ul>
+                {facts.map((fact, i) => (
+                  <li key={i}>{fact}</li>
+                ))}
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        {/* Details */}
+        <section className="alt-details" id="details">
+          <div className="container">
+            <div className="alt-card-grid">
+              {cards.map((card, i) => (
+                <article className="alt-card" key={i}>
+                  <span>{pick(card.labelEs, card.labelEn)}</span>
+                  <h2>{pick(card.titleEs, card.titleEn)}</h2>
+                  <p>{pick(card.bodyEs, card.bodyEn)}</p>
+                  {card.links && (
+                    <div className="alt-card-links">
+                      {card.links.map((link) => (
+                        <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                          {pick(link.labelEs, link.labelEn)}
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </article>
+              ))}
             </div>
           </div>
+        </section>
+      </div>
 
-          <aside className="alt-panel" aria-label={s.altPanelAria}>
-            <h2>{s.altPanelTitle}</h2>
-            <ul>
-              {facts.map((fact, i) => (
-                <li key={i}>{fact}</li>
+      {/* Como en el Defensive Acceleration Hackathon: los proyectos
+          primero y el resto de la página repartido en pestañas. Cada
+          pestaña lleva su propio .gsh; la lista de proyectos va fuera
+          porque esa hoja de estilos pisa enlaces, listas y títulos. */}
+      <PestanasEvento
+        etiqueta={TABS.etiqueta[locale]}
+        fondo="cream"
+        inicial="proyectos"
+        tabs={[
+        {
+          id: "proyectos",
+          label: TABS.proyectos[locale],
+          contenido: (
+      <section className="bg-aisc-cream">
+        <div className="mx-auto w-full max-w-[1240px] px-4 py-12 md:px-8 md:py-16">
+          <ListaConBuscador
+            proyectos={tarjetasDe(EVENTOS.gs, locale)}
+            ruta={EVENTOS.gs.proyectos[locale]}
+            lang={locale}
+          />
+        </div>
+      </section>
+          ),
+        },
+        {
+          id: "resumen",
+          label: TABS.resumen[locale],
+          contenido: (
+      <div className="gsh">
+        {/* Intro + modes */}
+        <section className="section hk-intro">
+          <div className="container">
+            <h2 className="section-title">{s.whatTitle}</h2>
+            <div className="hk-lead" dangerouslySetInnerHTML={html(whatBody)} />
+
+            <div className="hk-modes">
+              <article className="hk-mode is-coral">
+                <div className="hk-mode-top">
+                  <span className="hk-mode-icon" dangerouslySetInnerHTML={html(pinIcon)} />
+                  <span className="hk-mode-badge">
+                    {pick(data.inPerson.modeInpersonLabelEs, data.inPerson.modeInpersonLabelEn)}
+                  </span>
+                </div>
+                <h3 className="hk-mode-h3">{pick(data.inPerson.bogotaHubTitleEs, data.inPerson.bogotaHubTitleEn)}</h3>
+                <p className="hk-mode-tag">{pick(data.inPerson.bogotaTagEs, data.inPerson.bogotaTagEn)}</p>
+                <ul className="hk-mode-perks">
+                  {data.inPerson.items.map((item, i) => (
+                    <li className="hk-mode-perk" key={i}>
+                      <span
+                        className="hk-mode-perk-ic"
+                        dangerouslySetInnerHTML={html(inPersonIcons[i % inPersonIcons.length])}
+                      />
+                      <span>{pick(item.es, item.en)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p
+                  className="hk-mode-footer"
+                  dangerouslySetInnerHTML={html(pick(data.inPerson.bogotaApplyEs, data.inPerson.bogotaApplyEn))}
+                />
+                <span className="hk-mode-cta hk-mode-cta-closed" aria-disabled="true">
+                  {s.modeClosed}
+                </span>
+              </article>
+
+              <article className="hk-mode is-blue">
+                <div className="hk-mode-top">
+                  <span className="hk-mode-icon" dangerouslySetInnerHTML={html(globeIcon)} />
+                  <span className="hk-mode-badge">
+                    {pick(data.inPerson.modeOnlineLabelEs, data.inPerson.modeOnlineLabelEn)}
+                  </span>
+                </div>
+                <h3 className="hk-mode-h3">{pick(data.inPerson.onlineTitleEs, data.inPerson.onlineTitleEn)}</h3>
+                <p className="hk-mode-tag">{pick(data.inPerson.virtualTagEs, data.inPerson.virtualTagEn)}</p>
+                <ul className="hk-mode-perks">
+                  {data.inPerson.onlineItems.map((item, i) => (
+                    <li className="hk-mode-perk" key={i}>
+                      <span
+                        className="hk-mode-perk-ic"
+                        dangerouslySetInnerHTML={html(onlineIcons[i % onlineIcons.length])}
+                      />
+                      <span>{pick(item.es, item.en)}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="hk-mode-footer">{s.onlineFooter}</p>
+                <span className="hk-mode-cta hk-mode-cta-closed" aria-disabled="true">
+                  {s.modeClosed}
+                </span>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        {/* Who */}
+        <section className="section alt">
+          <div className="container">
+            <h2 className="section-title">{s.whoTitle}</h2>
+            <ul className="hk-who">
+              {data.eligibility.map((e, i) => (
+                <li
+                  key={i}
+                  className={`hk-who-card ${whoAccents[i % whoAccents.length]}`}
+                  style={{ "--wi": i } as React.CSSProperties}
+                >
+                  <span className="hk-who-ic" dangerouslySetInnerHTML={html(whoIcons[i % whoIcons.length])} />
+                  <span className="hk-who-label">{pick(e.es, e.en)}</span>
+                </li>
               ))}
             </ul>
-          </aside>
-        </div>
-      </section>
-
-      {/* Details */}
-      <section className="alt-details" id="details">
-        <div className="container">
-          <div className="alt-card-grid">
-            {cards.map((card, i) => (
-              <article className="alt-card" key={i}>
-                <span>{pick(card.labelEs, card.labelEn)}</span>
-                <h2>{pick(card.titleEs, card.titleEn)}</h2>
-                <p>{pick(card.bodyEs, card.bodyEn)}</p>
-                {card.links && (
-                  <div className="alt-card-links">
-                    {card.links.map((link) => (
-                      <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-                        {pick(link.labelEs, link.labelEn)}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </article>
-            ))}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Intro + modes */}
-      <section className="section hk-intro">
-        <div className="container">
-          <h2 className="section-title">{s.whatTitle}</h2>
-          <div className="hk-lead" dangerouslySetInnerHTML={html(whatBody)} />
-
-          <div className="hk-modes">
-            <article className="hk-mode is-coral">
-              <div className="hk-mode-top">
-                <span className="hk-mode-icon" dangerouslySetInnerHTML={html(pinIcon)} />
-                <span className="hk-mode-badge">
-                  {pick(data.inPerson.modeInpersonLabelEs, data.inPerson.modeInpersonLabelEn)}
-                </span>
+        {/* Why */}
+        <section className="section">
+          <div className="container">
+            <h2 className="section-title">{s.whyTitle}</h2>
+            <p className="hk-why-intro">{pick(data.whyIntroEs, data.whyIntroEn)}</p>
+            <div className="hk-why-grid">
+              {data.whyCases.map((c, i) => (
+                <article className={`hk-case ${c.accent}`} key={i}>
+                  <div className="hk-case-head">
+                    <span className="hk-case-ic" dangerouslySetInnerHTML={html(caseIcons[i % caseIcons.length])} />
+                    <h3 className="hk-case-area">{pick(c.areaEs, c.areaEn)}</h3>
+                  </div>
+                  <p className="hk-case-body" dangerouslySetInnerHTML={html(pick(c.bodyEs, c.bodyEn))} />
+                </article>
+              ))}
+            </div>
+            <p className="hk-why-close">{pick(data.whyCloseEs, data.whyCloseEn)}</p>
+          </div>
+        </section>
+      </div>
+          ),
+        },
+        {
+          id: "retos",
+          label: TABS.retos[locale],
+          anclas: ["retos"],
+          contenido: (
+      <div className="gsh">
+        {/* Tracks */}
+        <section className="section alt">
+          <div className="container">
+            <h2 id="retos" className="section-title">
+              {s.tracksTitle}
+            </h2>
+            <div className="hk-tracks">
+              {data.tracks.map((track, i) => (
+                <div className={`hk-track ${track.accent}`} key={i}>
+                  <div className="hk-track-bar"></div>
+                  <div className="hk-track-tx">
+                    <h3>{pick(track.titleEs, track.titleEn)}</h3>
+                    <p className="hk-track-desc">{pick(track.descEs, track.descEn)}</p>
+                    <ul className="hk-track-subs">
+                      {track.subareas.map((sub, si) => (
+                        <li key={si}>{pick(sub.es, sub.en)}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
+          ),
+        },
+        {
+          id: "agenda",
+          label: TABS.agenda[locale],
+          contenido: (
+      <div className="gsh">
+        {/* Agenda */}
+        <section className="section">
+          <div className="container">
+            <h2 className="section-title">{s.agendaTitle}</h2>
+            <p className="hk-agenda-note">{s.agendaNote}</p>
+            <ol className="hk-timeline">
+              {schedule.map((day, i) => (
+                <li
+                  key={i}
+                  className={`hk-tl-item ${day.accent ?? ["is-green", "is-blue", "is-yellow"][i % 3]}`}
+                  style={{ "--ti": i } as React.CSSProperties}
+                >
+                  <span className="hk-tl-marker">{i + 1}</span>
+                  <div className="hk-tl-body">
+                    <span className="hk-tl-day">{pick(day.day, day.dayEn)}</span>
+                    <ul className="hk-tl-acts">
+                      {day.events.map((ev, ei) => {
+                        const note = pick(ev.note, ev.noteEn);
+                        return (
+                          <li className="hk-tl-act" key={ei}>
+                            <span className="hk-tl-time">{pick(ev.time, ev.timeEn)}</span>
+                            <span className="hk-tl-act-tx">
+                              {pick(ev.title, ev.titleEn)}
+                              {note && <span className="hk-tl-note">{note}</span>}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="hk-deliverable">
+              <span className="hk-deliverable-ic" dangerouslySetInnerHTML={html(deliverableIcon)} />
+              <div className="hk-deliverable-tx">
+                <span className="hk-deliverable-label">{s.deliverableLabel}</span>
+                <p>{submission}</p>
               </div>
-              <h3 className="hk-mode-h3">{pick(data.inPerson.bogotaHubTitleEs, data.inPerson.bogotaHubTitleEn)}</h3>
-              <p className="hk-mode-tag">{pick(data.inPerson.bogotaTagEs, data.inPerson.bogotaTagEn)}</p>
-              <ul className="hk-mode-perks">
-                {data.inPerson.items.map((item, i) => (
-                  <li className="hk-mode-perk" key={i}>
-                    <span
-                      className="hk-mode-perk-ic"
-                      dangerouslySetInnerHTML={html(inPersonIcons[i % inPersonIcons.length])}
-                    />
-                    <span>{pick(item.es, item.en)}</span>
-                  </li>
+            </div>
+          </div>
+        </section>
+      </div>
+          ),
+        },
+        {
+          id: "premios",
+          label: TABS.premios[locale],
+          contenido: (
+      <div className="gsh">
+        {/* Prizes */}
+        <section className="section alt">
+          <div className="container">
+            <h2 className="section-title">{s.prizesTitle}</h2>
+            <div className="hk-prize">
+              <p className="hk-prize-amount">{pick(data.prizesDetail.amountEs, data.prizesDetail.amountEn)}</p>
+              <p className="hk-prize-head">{pick(data.prizesDetail.headlineEs, data.prizesDetail.headlineEn)}</p>
+              <p className="hk-prize-total">{pick(data.prizesDetail.totalEs, data.prizesDetail.totalEn)}</p>
+              <div className="hk-pills">
+                {data.prizesDetail.perks.map((perk, i) => (
+                  <span className="hk-pill" key={i}>
+                    {pick(perk.es, perk.en)}
+                  </span>
                 ))}
-              </ul>
+              </div>
               <p
-                className="hk-mode-footer"
-                dangerouslySetInnerHTML={html(pick(data.inPerson.bogotaApplyEs, data.inPerson.bogotaApplyEn))}
+                className="hk-prize-extra"
+                dangerouslySetInnerHTML={html(pick(data.prizesDetail.fellowsEs, data.prizesDetail.fellowsEn))}
               />
-              <span className="hk-mode-cta hk-mode-cta-closed" aria-disabled="true">
-                {s.modeClosed}
-              </span>
-            </article>
-
-            <article className="hk-mode is-blue">
-              <div className="hk-mode-top">
-                <span className="hk-mode-icon" dangerouslySetInnerHTML={html(globeIcon)} />
-                <span className="hk-mode-badge">
-                  {pick(data.inPerson.modeOnlineLabelEs, data.inPerson.modeOnlineLabelEn)}
-                </span>
+              <div className="hk-success">
+                <h3 className="hk-success-title">
+                  {pick(data.prizesDetail.successTitleEs, data.prizesDetail.successTitleEn)}
+                </h3>
+                <ul className="hk-success-list">
+                  {data.prizesDetail.successExamples.map((ex, i) => (
+                    <li key={i} dangerouslySetInnerHTML={html(pick(ex.es, ex.en))} />
+                  ))}
+                </ul>
+                <a
+                  className="hk-success-src"
+                  href="https://apartresearch.com/impact"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {s.sourceLabel}
+                </a>
               </div>
-              <h3 className="hk-mode-h3">{pick(data.inPerson.onlineTitleEs, data.inPerson.onlineTitleEn)}</h3>
-              <p className="hk-mode-tag">{pick(data.inPerson.virtualTagEs, data.inPerson.virtualTagEn)}</p>
-              <ul className="hk-mode-perks">
-                {data.inPerson.onlineItems.map((item, i) => (
-                  <li className="hk-mode-perk" key={i}>
-                    <span
-                      className="hk-mode-perk-ic"
-                      dangerouslySetInnerHTML={html(onlineIcons[i % onlineIcons.length])}
-                    />
-                    <span>{pick(item.es, item.en)}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="hk-mode-footer">{s.onlineFooter}</p>
-              <span className="hk-mode-cta hk-mode-cta-closed" aria-disabled="true">
-                {s.modeClosed}
-              </span>
-            </article>
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Who */}
-      <section className="section alt">
-        <div className="container">
-          <h2 className="section-title">{s.whoTitle}</h2>
-          <ul className="hk-who">
-            {data.eligibility.map((e, i) => (
-              <li
-                key={i}
-                className={`hk-who-card ${whoAccents[i % whoAccents.length]}`}
-                style={{ "--wi": i } as React.CSSProperties}
-              >
-                <span className="hk-who-ic" dangerouslySetInnerHTML={html(whoIcons[i % whoIcons.length])} />
-                <span className="hk-who-label">{pick(e.es, e.en)}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* Why */}
-      <section className="section">
-        <div className="container">
-          <h2 className="section-title">{s.whyTitle}</h2>
-          <p className="hk-why-intro">{pick(data.whyIntroEs, data.whyIntroEn)}</p>
-          <div className="hk-why-grid">
-            {data.whyCases.map((c, i) => (
-              <article className={`hk-case ${c.accent}`} key={i}>
-                <div className="hk-case-head">
-                  <span className="hk-case-ic" dangerouslySetInnerHTML={html(caseIcons[i % caseIcons.length])} />
-                  <h3 className="hk-case-area">{pick(c.areaEs, c.areaEn)}</h3>
-                </div>
-                <p className="hk-case-body" dangerouslySetInnerHTML={html(pick(c.bodyEs, c.bodyEn))} />
-              </article>
-            ))}
-          </div>
-          <p className="hk-why-close">{pick(data.whyCloseEs, data.whyCloseEn)}</p>
-        </div>
-      </section>
-
-      {/* Tracks */}
-      <section className="section alt">
-        <div className="container">
-          <h2 id="retos" className="section-title">
-            {s.tracksTitle}
-          </h2>
-          <div className="hk-tracks">
-            {data.tracks.map((track, i) => (
-              <div className={`hk-track ${track.accent}`} key={i}>
-                <div className="hk-track-bar"></div>
-                <div className="hk-track-tx">
-                  <h3>{pick(track.titleEs, track.titleEn)}</h3>
-                  <p className="hk-track-desc">{pick(track.descEs, track.descEn)}</p>
-                  <ul className="hk-track-subs">
-                    {track.subareas.map((sub, si) => (
-                      <li key={si}>{pick(sub.es, sub.en)}</li>
-                    ))}
-                  </ul>
-                </div>
+        </section>
+      </div>
+          ),
+        },
+        {
+          id: "hubs",
+          label: TABS.hubs[locale],
+          contenido: (
+      <div className="gsh">
+        {/* Hubs */}
+        <section className="section">
+          <div className="container">
+            <h2 className="section-title">{s.hubsTitle}</h2>
+            <div className="hk-globe-wrap">
+              <div className="hk-globe" aria-hidden="true">
+                <svg viewBox="0 0 240 240" role="presentation" focusable="false">
+                  <defs>
+                    <radialGradient id="hkOcean" cx="40%" cy="34%" r="80%">
+                      <stop offset="0%" stopColor="#F4FBF7" />
+                      <stop offset="58%" stopColor="#E6F5EC" />
+                      <stop offset="100%" stopColor="#D2EBDD" />
+                    </radialGradient>
+                    <radialGradient id="hkShade" cx="36%" cy="30%" r="78%">
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+                      <stop offset="54%" stopColor="#FFFFFF" stopOpacity="0" />
+                      <stop offset="100%" stopColor="#0A3D24" stopOpacity="0.20" />
+                    </radialGradient>
+                    <clipPath id="hkGlobeClip">
+                      <circle cx="120" cy="120" r="90" />
+                    </clipPath>
+                    <pattern id="hkDots" width="6.6" height="6.6" patternUnits="userSpaceOnUse">
+                      <circle cx="2.1" cy="2.1" r="1.45" fill="#1F4D32" />
+                    </pattern>
+                    {/* Equirectangular world map (one 240-wide tile = full globe). */}
+                    <g id="hkLand" fill="url(#hkDots)">
+                      {/* North America */}
+                      <path d="M22 70 C18 60 31 53 45 53 C59 51 75 56 83 64 C87 70 82 79 76 83 C84 87 86 97 80 105 C74 113 64 113 60 121 C58 127 56 133 52 133 C48 129 50 118 46 112 C40 108 34 108 30 100 C24 94 28 86 26 80 C25 76 23 73 22 70 Z" />
+                      {/* Greenland */}
+                      <path d="M98 52 C106 50 113 54 111 62 C109 69 100 71 96 66 C93 62 94 55 98 52 Z" />
+                      {/* South America */}
+                      <path d="M70 127 C79 125 89 130 91 140 C93 150 86 159 84 169 C82 179 78 191 72 195 C68 197 65 188 65 180 C65 170 60 162 62 152 C63 143 64 133 70 127 Z" />
+                      {/* Europe */}
+                      <path d="M116 66 C122 62 132 62 140 66 C146 69 144 76 138 78 C132 80 128 84 122 82 C117 80 112 78 112 72 C112 69 114 67 116 66 Z" />
+                      {/* Africa */}
+                      <path d="M120 86 C132 84 146 87 152 97 C156 105 152 115 150 124 C156 128 156 136 150 141 C146 151 142 163 134 171 C128 177 124 170 124 162 C124 150 116 143 116 131 C116 118 110 108 112 98 C113 92 115 88 120 86 Z" />
+                      {/* Asia */}
+                      <path d="M146 74 C150 64 162 58 178 58 C198 56 219 60 228 70 C232 78 226 87 218 89 C224 95 222 105 214 107 C206 109 198 105 192 109 C190 117 188 127 182 129 C178 131 176 122 176 114 C170 116 164 114 162 108 C156 110 150 106 148 98 C146 90 144 82 146 74 Z" />
+                      {/* SE Asia / Indonesia */}
+                      <ellipse cx="192" cy="120" rx="4" ry="2.4" />
+                      <ellipse cx="202" cy="127" rx="5" ry="2.6" />
+                      <ellipse cx="210" cy="121" rx="3" ry="2" />
+                      {/* Australia */}
+                      <path d="M203 143 C211 141 221 143 225 151 C227 159 220 167 212 169 C204 171 198 164 198 156 C198 150 199 146 203 143 Z" />
+                    </g>
+                  </defs>
+                  <circle cx="120" cy="120" r="90" fill="url(#hkOcean)" />
+                  <g clipPath="url(#hkGlobeClip)">
+                    <g className="hk-globe-rot">
+                      <use href="#hkLand" />
+                      <use href="#hkLand" x="240" />
+                    </g>
+                  </g>
+                  <circle cx="120" cy="120" r="90" fill="url(#hkShade)" />
+                  <g className="hk-grid" stroke="rgba(33,26,18,0.10)" fill="none" strokeWidth="1">
+                    <circle cx="120" cy="120" r="90" stroke="rgba(33,26,18,0.18)" />
+                    <ellipse cx="120" cy="120" rx="45" ry="90" />
+                    <ellipse cx="120" cy="120" rx="90" ry="45" />
+                    <line x1="30" y1="120" x2="210" y2="120" />
+                    <line x1="120" y1="30" x2="120" y2="210" />
+                  </g>
+                  <g className="hk-arcs" strokeLinecap="round" fill="none" strokeWidth="2">
+                    <path d="M92 150 Q 118 92 140 168" />
+                    <path d="M92 150 Q 150 108 172 102" />
+                  </g>
+                  <circle className="hk-node is-coral" cx="140" cy="168" r="5" />
+                  <circle className="hk-node is-blue" cx="172" cy="102" r="5" />
+                  <circle className="hk-hub-halo" cx="92" cy="150" r="9" />
+                  <circle className="hk-hub-core" cx="92" cy="150" r="5.5" />
+                  <ellipse
+                    className="hk-orbit"
+                    cx="120"
+                    cy="120"
+                    rx="110"
+                    ry="46"
+                    fill="none"
+                    stroke="var(--accent-forest)"
+                    strokeWidth="1.5"
+                    strokeDasharray="3 9"
+                    strokeLinecap="round"
+                  />
+                </svg>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Agenda */}
-      <section className="section">
-        <div className="container">
-          <h2 className="section-title">{s.agendaTitle}</h2>
-          <p className="hk-agenda-note">{s.agendaNote}</p>
-          <ol className="hk-timeline">
-            {schedule.map((day, i) => (
-              <li
-                key={i}
-                className={`hk-tl-item ${day.accent ?? ["is-green", "is-blue", "is-yellow"][i % 3]}`}
-                style={{ "--ti": i } as React.CSSProperties}
-              >
-                <span className="hk-tl-marker">{i + 1}</span>
-                <div className="hk-tl-body">
-                  <span className="hk-tl-day">{pick(day.day, day.dayEn)}</span>
-                  <ul className="hk-tl-acts">
-                    {day.events.map((ev, ei) => {
-                      const note = pick(ev.note, ev.noteEn);
-                      return (
-                        <li className="hk-tl-act" key={ei}>
-                          <span className="hk-tl-time">{pick(ev.time, ev.timeEn)}</span>
-                          <span className="hk-tl-act-tx">
-                            {pick(ev.title, ev.titleEn)}
-                            {note && <span className="hk-tl-note">{note}</span>}
-                          </span>
+              <div className="hk-regions">
+                {regions.map((region, ri) => (
+                  <article className={`hk-region ${region.accent}`} key={ri}>
+                    <div className="hk-region-head">
+                      <h3>{pick(region.nameEs, region.nameEn)}</h3>
+                      <span className="hk-region-meta">
+                        {pick(region.teamsEs, region.teamsEn)} · {pick(region.prizeEs, region.prizeEn)}
+                      </span>
+                    </div>
+                    <ul className="hk-cities">
+                      {region.cities.map((city, ci) => (
+                        <li
+                          key={ci}
+                          className={`hk-city${city.bogota ? " is-bogota" : ""}${city.tbd ? " is-tbd" : ""}`}
+                          style={{ "--ci": ci } as React.CSSProperties}
+                        >
+                          <span className="hk-city-dot" aria-hidden="true"></span>
+                          <span className="hk-city-name">{es ? (city.nameEs ?? city.name) : city.name}</span>
+                          {city.bogota && <span className="hk-city-tag">{s.ourHub}</span>}
                         </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="hk-deliverable">
-            <span className="hk-deliverable-ic" dangerouslySetInnerHTML={html(deliverableIcon)} />
-            <div className="hk-deliverable-tx">
-              <span className="hk-deliverable-label">{s.deliverableLabel}</span>
-              <p>{submission}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Prizes */}
-      <section className="section alt">
-        <div className="container">
-          <h2 className="section-title">{s.prizesTitle}</h2>
-          <div className="hk-prize">
-            <p className="hk-prize-amount">{pick(data.prizesDetail.amountEs, data.prizesDetail.amountEn)}</p>
-            <p className="hk-prize-head">{pick(data.prizesDetail.headlineEs, data.prizesDetail.headlineEn)}</p>
-            <p className="hk-prize-total">{pick(data.prizesDetail.totalEs, data.prizesDetail.totalEn)}</p>
-            <div className="hk-pills">
-              {data.prizesDetail.perks.map((perk, i) => (
-                <span className="hk-pill" key={i}>
-                  {pick(perk.es, perk.en)}
-                </span>
-              ))}
-            </div>
-            <p
-              className="hk-prize-extra"
-              dangerouslySetInnerHTML={html(pick(data.prizesDetail.fellowsEs, data.prizesDetail.fellowsEn))}
-            />
-            <div className="hk-success">
-              <h3 className="hk-success-title">
-                {pick(data.prizesDetail.successTitleEs, data.prizesDetail.successTitleEn)}
-              </h3>
-              <ul className="hk-success-list">
-                {data.prizesDetail.successExamples.map((ex, i) => (
-                  <li key={i} dangerouslySetInnerHTML={html(pick(ex.es, ex.en))} />
+                      ))}
+                    </ul>
+                  </article>
                 ))}
-              </ul>
-              <a
-                className="hk-success-src"
-                href="https://apartresearch.com/impact"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {s.sourceLabel}
-              </a>
+              </div>
             </div>
+            <p className="hk-note">{s.hubsNote}</p>
           </div>
-        </div>
-      </section>
-
-      {/* Hubs */}
-      <section className="section">
-        <div className="container">
-          <h2 className="section-title">{s.hubsTitle}</h2>
-          <div className="hk-globe-wrap">
-            <div className="hk-globe" aria-hidden="true">
-              <svg viewBox="0 0 240 240" role="presentation" focusable="false">
-                <defs>
-                  <radialGradient id="hkOcean" cx="40%" cy="34%" r="80%">
-                    <stop offset="0%" stopColor="#F4FBF7" />
-                    <stop offset="58%" stopColor="#E6F5EC" />
-                    <stop offset="100%" stopColor="#D2EBDD" />
-                  </radialGradient>
-                  <radialGradient id="hkShade" cx="36%" cy="30%" r="78%">
-                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
-                    <stop offset="54%" stopColor="#FFFFFF" stopOpacity="0" />
-                    <stop offset="100%" stopColor="#0A3D24" stopOpacity="0.20" />
-                  </radialGradient>
-                  <clipPath id="hkGlobeClip">
-                    <circle cx="120" cy="120" r="90" />
-                  </clipPath>
-                  <pattern id="hkDots" width="6.6" height="6.6" patternUnits="userSpaceOnUse">
-                    <circle cx="2.1" cy="2.1" r="1.45" fill="#1F4D32" />
-                  </pattern>
-                  {/* Equirectangular world map (one 240-wide tile = full globe). */}
-                  <g id="hkLand" fill="url(#hkDots)">
-                    {/* North America */}
-                    <path d="M22 70 C18 60 31 53 45 53 C59 51 75 56 83 64 C87 70 82 79 76 83 C84 87 86 97 80 105 C74 113 64 113 60 121 C58 127 56 133 52 133 C48 129 50 118 46 112 C40 108 34 108 30 100 C24 94 28 86 26 80 C25 76 23 73 22 70 Z" />
-                    {/* Greenland */}
-                    <path d="M98 52 C106 50 113 54 111 62 C109 69 100 71 96 66 C93 62 94 55 98 52 Z" />
-                    {/* South America */}
-                    <path d="M70 127 C79 125 89 130 91 140 C93 150 86 159 84 169 C82 179 78 191 72 195 C68 197 65 188 65 180 C65 170 60 162 62 152 C63 143 64 133 70 127 Z" />
-                    {/* Europe */}
-                    <path d="M116 66 C122 62 132 62 140 66 C146 69 144 76 138 78 C132 80 128 84 122 82 C117 80 112 78 112 72 C112 69 114 67 116 66 Z" />
-                    {/* Africa */}
-                    <path d="M120 86 C132 84 146 87 152 97 C156 105 152 115 150 124 C156 128 156 136 150 141 C146 151 142 163 134 171 C128 177 124 170 124 162 C124 150 116 143 116 131 C116 118 110 108 112 98 C113 92 115 88 120 86 Z" />
-                    {/* Asia */}
-                    <path d="M146 74 C150 64 162 58 178 58 C198 56 219 60 228 70 C232 78 226 87 218 89 C224 95 222 105 214 107 C206 109 198 105 192 109 C190 117 188 127 182 129 C178 131 176 122 176 114 C170 116 164 114 162 108 C156 110 150 106 148 98 C146 90 144 82 146 74 Z" />
-                    {/* SE Asia / Indonesia */}
-                    <ellipse cx="192" cy="120" rx="4" ry="2.4" />
-                    <ellipse cx="202" cy="127" rx="5" ry="2.6" />
-                    <ellipse cx="210" cy="121" rx="3" ry="2" />
-                    {/* Australia */}
-                    <path d="M203 143 C211 141 221 143 225 151 C227 159 220 167 212 169 C204 171 198 164 198 156 C198 150 199 146 203 143 Z" />
-                  </g>
-                </defs>
-                <circle cx="120" cy="120" r="90" fill="url(#hkOcean)" />
-                <g clipPath="url(#hkGlobeClip)">
-                  <g className="hk-globe-rot">
-                    <use href="#hkLand" />
-                    <use href="#hkLand" x="240" />
-                  </g>
-                </g>
-                <circle cx="120" cy="120" r="90" fill="url(#hkShade)" />
-                <g className="hk-grid" stroke="rgba(33,26,18,0.10)" fill="none" strokeWidth="1">
-                  <circle cx="120" cy="120" r="90" stroke="rgba(33,26,18,0.18)" />
-                  <ellipse cx="120" cy="120" rx="45" ry="90" />
-                  <ellipse cx="120" cy="120" rx="90" ry="45" />
-                  <line x1="30" y1="120" x2="210" y2="120" />
-                  <line x1="120" y1="30" x2="120" y2="210" />
-                </g>
-                <g className="hk-arcs" strokeLinecap="round" fill="none" strokeWidth="2">
-                  <path d="M92 150 Q 118 92 140 168" />
-                  <path d="M92 150 Q 150 108 172 102" />
-                </g>
-                <circle className="hk-node is-coral" cx="140" cy="168" r="5" />
-                <circle className="hk-node is-blue" cx="172" cy="102" r="5" />
-                <circle className="hk-hub-halo" cx="92" cy="150" r="9" />
-                <circle className="hk-hub-core" cx="92" cy="150" r="5.5" />
-                <ellipse
-                  className="hk-orbit"
-                  cx="120"
-                  cy="120"
-                  rx="110"
-                  ry="46"
-                  fill="none"
-                  stroke="var(--accent-forest)"
-                  strokeWidth="1.5"
-                  strokeDasharray="3 9"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-            <div className="hk-regions">
-              {regions.map((region, ri) => (
-                <article className={`hk-region ${region.accent}`} key={ri}>
-                  <div className="hk-region-head">
-                    <h3>{pick(region.nameEs, region.nameEn)}</h3>
-                    <span className="hk-region-meta">
-                      {pick(region.teamsEs, region.teamsEn)} · {pick(region.prizeEs, region.prizeEn)}
-                    </span>
-                  </div>
-                  <ul className="hk-cities">
-                    {region.cities.map((city, ci) => (
-                      <li
-                        key={ci}
-                        className={`hk-city${city.bogota ? " is-bogota" : ""}${city.tbd ? " is-tbd" : ""}`}
-                        style={{ "--ci": ci } as React.CSSProperties}
-                      >
-                        <span className="hk-city-dot" aria-hidden="true"></span>
-                        <span className="hk-city-name">{es ? (city.nameEs ?? city.name) : city.name}</span>
-                        {city.bogota && <span className="hk-city-tag">{s.ourHub}</span>}
-                      </li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          </div>
-          <p className="hk-note">{s.hubsNote}</p>
-        </div>
-      </section>
-
-      {/* Speakers */}
-      <section className="section alt">
-        <div className="container">
-          <h2 className="section-title">{s.speakersTitle}</h2>
-          <div className="hk-people">
-            {speakers.map((sp, i) => {
-              const bio = pick(sp.bioEs, sp.bioEn);
-              return (
-                <article className={`hk-person ${personAccents[i % 4]}`} key={sp.name}>
-                  {avatar(sp)}
-                  <div className="hk-person-tx">
-                    <h3>{sp.name}</h3>
-                    <p
-                      className="hk-person-aff"
-                      dangerouslySetInnerHTML={html(pick(sp.affiliationEs, sp.affiliationEn))}
-                    />
-                    {sp.attendance && (
-                      <span className={`hk-att hk-att-${sp.attendance}`}>{attLabel(sp.attendance)}</span>
-                    )}
-                    {bio && <p className="hk-person-bio" dangerouslySetInnerHTML={html(bio)} />}
-                    {personLinks(sp)}
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Judges */}
-      <section className="section">
-        <div className="container">
-          <h2 className="section-title">{s.judgesTitle}</h2>
-          {judges.length > 0 ? (
+        </section>
+      </div>
+          ),
+        },
+        {
+          id: "ponentes",
+          label: TABS.ponentes[locale],
+          contenido: (
+      <div className="gsh">
+        {/* Speakers */}
+        <section className="section alt">
+          <div className="container">
+            <h2 className="section-title">{s.speakersTitle}</h2>
             <div className="hk-people">
-              {judges.map((j, i) => {
-                const aff = pick(j.affiliationEs, j.affiliationEn);
-                const evalTopic = pick(j.evalTopicEs, j.evalTopicEn);
-                const bio = pick(j.bioEs, j.bioEn);
+              {speakers.map((sp, i) => {
+                const bio = pick(sp.bioEs, sp.bioEn);
                 return (
-                  <article className={`hk-person ${personAccents[i % 4]}`} key={j.name}>
-                    {avatar(j)}
+                  <article className={`hk-person ${personAccents[i % 4]}`} key={sp.name}>
+                    {avatar(sp)}
                     <div className="hk-person-tx">
-                      <h3>{j.name}</h3>
-                      {aff && <p className="hk-person-aff" dangerouslySetInnerHTML={html(aff)} />}
-                      {j.attendance && (
-                        <span className={`hk-att hk-att-${j.attendance}`}>{attLabel(j.attendance)}</span>
-                      )}
-                      {evalTopic && (
-                        <p className="hk-person-eval">
-                          <span className="hk-person-eval-label">{s.judgeEvalLabel}</span>
-                          {evalTopic}
-                        </p>
+                      <h3>{sp.name}</h3>
+                      <p
+                        className="hk-person-aff"
+                        dangerouslySetInnerHTML={html(pick(sp.affiliationEs, sp.affiliationEn))}
+                      />
+                      {sp.attendance && (
+                        <span className={`hk-att hk-att-${sp.attendance}`}>{attLabel(sp.attendance)}</span>
                       )}
                       {bio && <p className="hk-person-bio" dangerouslySetInnerHTML={html(bio)} />}
-                      {personLinks(j)}
+                      {personLinks(sp)}
                     </div>
                   </article>
                 );
               })}
             </div>
-          ) : (
-            <p className="hk-note">{s.judgesTba}</p>
-          )}
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="section hk-faq-section" id="faq">
-        <div className="container">
-          <h2 className="section-title">{s.faqHeading}</h2>
-          <ul className="hk-faq-list">
-            {faqs.map((f, i) => (
-              <li key={i}>
-                <details open={i === 0}>
-                  <summary>
-                    <span className="hk-faq-q">{f.q}</span>
-                    <span className="hk-faq-chev" aria-hidden="true">
-                      +
-                    </span>
-                  </summary>
-                  <div className="hk-faq-a">
-                    <p>{f.a}</p>
-                  </div>
-                </details>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
+          ),
+        },
+        {
+          id: "jurado",
+          label: TABS.jurado[locale],
+          contenido: (
+      <div className="gsh">
+        {/* Judges */}
+        <section className="section">
+          <div className="container">
+            <h2 className="section-title">{s.judgesTitle}</h2>
+            {judges.length > 0 ? (
+              <div className="hk-people">
+                {judges.map((j, i) => {
+                  const aff = pick(j.affiliationEs, j.affiliationEn);
+                  const evalTopic = pick(j.evalTopicEs, j.evalTopicEn);
+                  const bio = pick(j.bioEs, j.bioEn);
+                  return (
+                    <article className={`hk-person ${personAccents[i % 4]}`} key={j.name}>
+                      {avatar(j)}
+                      <div className="hk-person-tx">
+                        <h3>{j.name}</h3>
+                        {aff && <p className="hk-person-aff" dangerouslySetInnerHTML={html(aff)} />}
+                        {j.attendance && (
+                          <span className={`hk-att hk-att-${j.attendance}`}>{attLabel(j.attendance)}</span>
+                        )}
+                        {evalTopic && (
+                          <p className="hk-person-eval">
+                            <span className="hk-person-eval-label">{s.judgeEvalLabel}</span>
+                            {evalTopic}
+                          </p>
+                        )}
+                        {bio && <p className="hk-person-bio" dangerouslySetInnerHTML={html(bio)} />}
+                        {personLinks(j)}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="hk-note">{s.judgesTba}</p>
+            )}
+          </div>
+        </section>
+      </div>
+          ),
+        },
+        {
+          id: "preguntas",
+          label: TABS.preguntas[locale],
+          anclas: ["faq"],
+          contenido: (
+      <div className="gsh">
+        {/* FAQ */}
+        <section className="section hk-faq-section" id="faq">
+          <div className="container">
+            <h2 className="section-title">{s.faqHeading}</h2>
+            <ul className="hk-faq-list">
+              {faqs.map((f, i) => (
+                <li key={i}>
+                  <details open={i === 0}>
+                    <summary>
+                      <span className="hk-faq-q">{f.q}</span>
+                      <span className="hk-faq-chev" aria-hidden="true">
+                        +
+                      </span>
+                    </summary>
+                    <div className="hk-faq-a">
+                      <p>{f.a}</p>
+                    </div>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      </div>
+          ),
+        },
+        ]}
+      />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson }} />
 
-      {/* Final CTA */}
-      <section className="alt-cta">
-        <div className="container alt-cta-grid">
-          <div>
-            <p className="alt-eyebrow">{s.finalKicker}</p>
-            <h2>{s.finalTitle}</h2>
+      <div className="gsh">
+        {/* Final CTA */}
+        <section className="alt-cta">
+          <div className="container alt-cta-grid">
+            <div>
+              <p className="alt-eyebrow">{s.finalKicker}</p>
+              <h2>{s.finalTitle}</h2>
+            </div>
+            <span className="btn btn-closed" aria-disabled="true">
+              {s.closedButton}
+            </span>
           </div>
-          <span className="btn btn-closed" aria-disabled="true">
-            {s.closedButton}
-          </span>
-        </div>
-      </section>
+        </section>
 
-      {/* Partner strip */}
-      <section className="partners" aria-label={s.partnersTitle}>
-        <div className="container">
-          <p className="partners-title">{s.partnersTitle}</p>
+        {/* Partner strip */}
+        <section className="partners" aria-label={s.partnersTitle}>
+          <div className="container">
+            <p className="partners-title">{s.partnersTitle}</p>
 
-          <a className="partner-feature" href="https://apartresearch.com/" target="_blank" rel="noopener noreferrer">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/globalsouth/apart.png"
-              alt="Apart Research"
-              width={320}
-              height={120}
-              loading="lazy"
-              decoding="async"
-              className="partner-feature-logo"
-            />
-            <p className="partner-feature-name">Apart Research</p>
-            <p className="partner-feature-desc">{s.apartDescriptor}</p>
-          </a>
+            <a className="partner-feature" href="https://apartresearch.com/" target="_blank" rel="noopener noreferrer">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/globalsouth/apart.png"
+                alt="Apart Research"
+                width={320}
+                height={120}
+                loading="lazy"
+                decoding="async"
+                className="partner-feature-logo"
+              />
+              <p className="partner-feature-name">Apart Research</p>
+              <p className="partner-feature-desc">{s.apartDescriptor}</p>
+            </a>
 
-          <div className="partners-support">
-            <p className="partners-support-eyebrow">{s.supportEyebrow}</p>
-            <p className="partners-support-name">Schmidt Sciences</p>
+            <div className="partners-support">
+              <p className="partners-support-eyebrow">{s.supportEyebrow}</p>
+              <p className="partners-support-name">Schmidt Sciences</p>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </>
   );
 }

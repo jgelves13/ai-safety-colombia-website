@@ -22,9 +22,7 @@ export default function PaginaGlobalSouthHackathon() {
       <section className={`${HERO_SECTION} [&>header:first-child]:relative z-30 overflow-visible!`}>
         <SiteHeader active={RUTA} />
       </section>
-      <div className="gsh">
-        <GlobalSouthHackathon locale="es" />
-      </div>
+      <GlobalSouthHackathon locale="es" />
       <SiteFooter idioma="es" />
     </main>
   );

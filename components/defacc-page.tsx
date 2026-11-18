@@ -342,10 +342,14 @@ export default function DefAccPage({
                   onClick={() => abrirPestaña("proyectos", true)}
                   className={CTA_LINK_PRIMARY}
                 >
-                  Ver los {proyectos?.length} proyectos
+                  {idioma === "en"
+                    ? `See the ${proyectos?.length} projects`
+                    : idioma === "pt"
+                      ? `Ver os ${proyectos?.length} projetos`
+                      : `Ver los ${proyectos?.length} proyectos`}
                 </button>
               ) : (
-                <Link className={CTA_LINK_PRIMARY} href="/defacchackathon#proyectos">
+                <Link className={CTA_LINK_PRIMARY} href={`${rutaEn(idioma, "/defacchackathon")}#proyectos`}>
                   {idioma === "en" ? "See the projects" : idioma === "pt" ? "Ver os projetos" : "Ver los proyectos"}
                 </Link>
               )}
@@ -520,7 +524,7 @@ export default function DefAccPage({
           <div className="flex items-center gap-1 md:gap-2">
             {(
               [
-                ...(hayProyectos ? [{ id: "proyectos" as const, label: "Proyectos" }] : []),
+                ...(hayProyectos ? [{ id: "proyectos" as const, label: idioma === "en" ? "Projects" : idioma === "pt" ? "Projetos" : "Proyectos" }] : []),
                 { id: "resumen", label: d.pestañas.resumen },
                 { id: "tracks", label: d.pestañas.tracks },
                 { id: "reglas", label: d.pestañas.reglas },
@@ -557,7 +561,7 @@ export default function DefAccPage({
         <div className="min-w-0">
             {/* PESTAÑA 0: PROYECTOS (como Entries en Apart) */}
             {pestaña === "proyectos" && proyectos && (
-              <ListaConBuscador proyectos={proyectos} ruta="/defacchackathon/proyectos" />
+              <ListaConBuscador proyectos={proyectos} ruta="/defacchackathon/proyectos" lang={idioma} />
             )}
 
             {/* PESTAÑA 1: RESUMEN */}

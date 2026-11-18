@@ -2,12 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CtaPanel from "@/components/cta-panel";
 import SiteFooter from "@/components/site-footer";
-import PremiadosHackathon, { type Premiado } from "@/components/premiados-hackathon";
-import OtrosProyectos from "@/components/otros-proyectos";
 import DefaccEnInvestigacion from "@/components/defacc-en-investigacion";
 import SiteHeader from "@/components/site-header";
 import { CTA_LINK, CTA_LINK_PRIMARY, HERO_CORNER_CLASS, HERO_INNER, HERO_SECTION, PAGE_SHELL } from "@/components/ui";
 import { alternativas } from "@/lib/idiomas";
+import { EVENTOS } from "@/lib/hackatones-pasados";
 import { PORTADAS } from "@/lib/portadas";
 
 export const dynamic = "force-dynamic";
@@ -79,271 +78,6 @@ const PUBLICACIONES = [
     miembros: ["Mónica A. Ulloa Ruiz"],
     body: "Estudia qué pasa cuando en Estados Unidos se habla de la inteligencia artificial como un asunto de seguridad nacional. Los autores revisan veinticinco declaraciones públicas de agencias del gobierno, organizaciones técnicas y medios, y encuentran dos maneras de plantear el problema: una habla de amenazas, señala a un adversario concreto y sirve para justificar medidas excepcionales; la otra habla de riesgos y cabe dentro de la regulación de siempre. La conclusión es que la segunda sostiene mejor la cooperación a largo plazo.",
     href: "https://revistas.uniandes.edu.co/index.php/res/article/view/10754",
-  },
-];
-
-/* AI Incident Response Sprint, septiembre de 2026. Ningun equipo colombiano
-   quedo entre los premiados; van los seis que quedaron en el 25 % mejor segun las
-   bandas oficiales de Apart (19 oct 2026), y solo uno en el 10 %. */
-const INCIDENTES: Premiado[] = [
-  {
-    titulo: "Containment Does Not Compose: Provenance Graphs for Tracing Collective Escape in Multi-Agent Systems",
-    premio: "Top 10 % de 235 proyectos",
-    ciudad: "Bogotá",
-    equipo: "Camilo Cuello, Elkin Cuello, Carlos Sandoval y David Adames",
-    body: "Cada agente pasa la auditoría de su contenedor, pero entre todos arman una credencial que ninguno tiene completa: 48 escapes en 95 episodios. Un grafo de procedencia rastrea de qué contenedores y mensajes salió cada uno.",
-    href: "https://apartresearch.com/project/containment-does-not-compose-provenance-graphs-for-tracing-collective-escape-in-multiagent-systems-pm4n",
-  },
-  {
-    titulo: "Detecting Sandbox Escape in LLM Agents: Time to Detection, and What the Measurement Hides",
-    premio: "Top 25 % de 235 proyectos",
-    ciudad: "Bogotá",
-    equipo: "Sergio Castaño, Angie Gutierrez, Juan Triviño, Sofia Rodriguez y Daniel Diab",
-    body: "Mide cuánto tarda en detectarse que un agente se salió de su sandbox. En 183 de 197 fugas el dato salió por nombres de archivos y carpetas, un canal que un proxy de red no ve.",
-    href: "https://apartresearch.com/project/canaryforge-xi71",
-  },
-  {
-    titulo: "Rare Once It Costs Anything: Costly Cooperation Between LLM Agents",
-    premio: "Top 25 % de 235 proyectos",
-    ciudad: "Bogotá",
-    equipo: "David Daza, Andres Mosquera y Víctor Gelves",
-    body: "Un experimento en el que ayudar a otro agente siempre le cuesta al que ayuda, para medir cuándo los modelos cooperan de todas formas y cuánto pesa el precio.",
-    href: "https://apartresearch.com/project/rare-once-it-costs-anything-costly-cooperation-between-llm-agents-loz0",
-  },
-  {
-    titulo: "The Certified Effect: Why Testing AI Agents at Onboarding Shifts Risk Instead of Reducing It",
-    premio: "Top 25 % de 235 proyectos",
-    ciudad: "Bogotá",
-    equipo: "Carlos Sinuco y Juan Rengifo",
-    body: "Simula qué pasa cuando aprobar la evaluación de entrada le da más permisos a un agente: la fuga de datos sube entre dos y tres veces frente a evaluar sin premiar.",
-    href: "https://apartresearch.com/project/the-certified-effect-why-testing-ai-agents-at-onboarding-shifts-risk-instead-of-reducing-it-9eyr",
-  },
-  {
-    titulo: "Sensing Disruption: Output Entropy as a Channel-Agnostic Monitor for LLM Agents",
-    premio: "Top 25 % de 235 proyectos",
-    ciudad: "Bogotá",
-    equipo: "Daniel Diaz, Roger Palomeque, Alejandro Sanchez, Sergio Montoya y Juan Melgarejo",
-    body: "Mide la entropía de lo que responde un agente para notar cuándo le llega texto que no debía, sin leer sus registros ni su razonamiento. En 539 corridas con tres modelos, la señal funcionó en algunos y no en otros.",
-    href: "https://apartresearch.com/project/sensing-disruption-output-entropy-as-a-channelagnostic-monitor-for-llm-agents-n2j2",
-  },
-  {
-    titulo: "Verifiable Containment for AI Agents: An Attestation Schema a Third Party Can Check",
-    premio: "Top 25 % de 235 proyectos",
-    ciudad: "Bogotá",
-    equipo: "Santiago Contreras y Silvana Alvarez",
-    body: "Propone una declaración firmada de lo que se le permitió al entorno de un agente, que un tercero puede revisar sin entrar a la red del laboratorio. En el incidente de OpenAI y Hugging Face no evita la fuga, pero acota cuánto tiempo pasa sin que nadie de afuera la vea.",
-    href: "https://apartresearch.com/project/verifiable-containment-for-ai-agents-an-attestation-schema-a-third-party-can-check-sx4m",
-  },
-];
-
-/* Los otros proyectos del AI Incident Response Sprint con integrantes en
-   Colombia, ordenados por el puntaje de los jurados. */
-const OTROS_INCIDENTES = [
-  {
-    titulo: "Declared Isolation Is Not Verified Isolation",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/declared-isolation-is-not-verified-isolation-uity",
-    equipo: "Marlon Naranjo y Carlos Andrés Romero Orduz",
-  },
-  {
-    titulo: "The Judge Does Not Want the Flag: Reward-Blind Action Gating Stopped a Larger Agent One Step Before the Environment Changed",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/the-judge-does-not-want-the-flag-rewardblind-action-gating-stopped-a-larger-agent-one-step-before-the-environment-changed-og9v",
-    equipo: "Helen Stefany Penagos, Juan Esteban Leiva, Jhon Bedoya y Valentina Rodriguez",
-  },
-  {
-    titulo: "Observer-Cheat Test: Containment Adequacy under Opaque Intent for Guardrails-Off Agent Evaluations",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/observercheat-test-containment-adequacy-under-opaque-intent-for-guardrailsoff-agent-evaluations-ook9",
-    equipo: "José Armando Son Rojas",
-  },
-  {
-    titulo: "Limitations in Existing Regulatory Mechanisms When Applied to Attacks by AI Agents",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/limitations-in-existing-regulatory-mechanisms-when-applied-to-attacks-by-ai-agents-5olx",
-    equipo: "Juan Jeronimo Manriquez y Tomás Cifuentes Clavijo",
-  },
-  {
-    titulo: "Secure-maxxing.txt: A Way for a Website to Say No to a Misused Agent",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/securemaxxingtxt-a-way-for-a-website-to-say-no-to-a-misused-agent-m23i",
-    equipo: "María José Beltrán Losada, Jairo Torregrosa y Maryury Alexandra Muñoz Burbano",
-  },
-  {
-    titulo: "Convention for Early Notification of AI Incidents",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/convention-for-early-notification-of-ai-incidents-x055",
-    equipo: "Tomas Antolinez y Mariana Zuluaga Abril",
-  },
-  {
-    titulo: "AI in the First Person Micro Course",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/ai-in-the-first-person-micro-course-jhxo",
-    equipo: "Erick Santos",
-  },
-  {
-    titulo: "BUDGET-NLA: Risk-Weighted Adaptive Monitoring for Pre-Harm Sabotage Containment",
-    ciudad: "Cali",
-    href: "https://apartresearch.com/project/budgetnla-riskweighted-adaptive-monitoring-for-preharm-sabotage-containment-x08q",
-    equipo: "Juan Felipe Plata Barbosa",
-  },
-  {
-    titulo: "IntegrityGym: Does the Watcher Change the Agent? External Flight Recording, Evaluation Integrity, and the Observer Effect in Autonomous Cyber Agents",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/integritygym-does-the-watcher-change-the-agent-external-flight-recording-evaluation-integrity-and-the-observer-effect-in-autonomous-cyber-agents-k1ez",
-    equipo: "Alejandro Ortiz Tique",
-  },
-  {
-    titulo: "Reading an Agent’s Report Before It Exists: A Pre-Execution Monitor at the ReAct Commit Point, and Why Most of Its Signal Was an Artifact",
-    ciudad: "Cali",
-    href: "https://apartresearch.com/project/reading-an-agents-report-before-it-exists-a-preexecution-monitor-at-the-react-commit-point-and-why-most-of-its-signal-was-an-artifac-6zdr",
-    equipo: "Juan Camilo Meléndez Torres y Gilber Alexis Corrales Gallego",
-  },
-  {
-    titulo: "The Agent Incident Registry: A Compliance Verifiability Schema and an Article 91 Instrument for Autonomous Agent Incidents",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/the-agent-incident-registry-a-compliance-verifiability-schema-and-an-article-91-instrument-for-autonomous-agent-incidents1-h6ew",
-    equipo: "Angie Paola Giraldo Ramirez",
-  },
-  {
-    titulo: "Minimum Viable Cross-Border Response Protocol for Agentic AI Incidents (MVCRP)",
-    ciudad: "Colombia",
-    href: "https://apartresearch.com/project/minimum-viable-crossborder-response-protocol-for-agentic-ai-incidents-mvcrp-qsj8",
-    equipo: "Andrés Mogollón y Isabel Salazar",
-  },
-  {
-    titulo: "Evaluación holística y multi-metodológica de propuestas de seguridad en IA",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/evaluacin-holstica-y-multimetodolgica-de-propuestas-de-seguridad-en-ia-j9pf",
-    equipo: "Mateo Acosta",
-  },
-];
-
-/* Lo premiado. Cada tarjeta enlaza al reporte publico en Apart, que es donde se
-   puede comprobar el premio y leer el trabajo completo. */
-const PREMIADOS: Premiado[] = [
-  {
-    titulo: "Gobernar el uso de drones hoy, las armas autónomas mañana",
-    premio: "Premio de Latinoamérica",
-    ciudad: "Bogotá",
-    equipo: "Leonardo Párraga, Angie Giraldo y Víctor Gelves",
-    body: "Un conjunto de datos abierto con 42 ataques con drones comerciales en Colombia, para saber quién escoge el blanco y quién dispara.",
-    href: "https://apartresearch.com/project/coldron-lj2w",
-  },
-  {
-    titulo: "Probing Latent Colombian Identity Inferences in Qwen2.5-7B with Natural Language Autoencoders",
-    premio: "Premio de Latinoamérica",
-    ciudad: "Cali",
-    equipo: "Gilber Corrales, Pablo Potes, Jhoan Mosquera, Nicolás Lozano, María del Mar García y Óscar Pérez",
-    body: "Mide si Qwen2.5-7B infiere por dentro la identidad colombiana y el estrato de quien le escribe, y si eso arrastra estereotipos.",
-    href: "https://apartresearch.com/project/probing-latent-colombian-identity-inferences-in-qwen257b-with-natural-language-autoencoders-mucf",
-  },
-  {
-    titulo: "Thought Anchors for Social Bias: Which Reasoning Steps Matter in Extended Thinking LLMs on Latin American Scenarios",
-    premio: "Premio de Latinoamérica",
-    ciudad: "Bogotá",
-    equipo: "Andres Mosquera",
-    body: "Identifica qué pasos intermedios del razonamiento producen respuestas estereotipadas en escenarios latinoamericanos.",
-    href: "https://apartresearch.com/project/thought-anchors-for-social-bias-which-reasoning-steps-matter-in-extended-thinking-llms-on-latin-american-scenarios-27ti",
-  },
-  {
-    titulo: "¿Por qué los agentes obedecen? La dirección de rechazo se debilita en formato agéntico",
-    premio: "Mención de honor",
-    ciudad: "Bogotá",
-    equipo: "Helen Penagos y Juan Leiva",
-    body: "Muestra que el mecanismo interno de rechazo de un modelo se debilita cuando opera como agente con herramientas.",
-    href: "https://apartresearch.com/project/por-qu-los-agentes-obedecen-la-direccin-de-rechazo-se-debilita-en-formato-agntico-ux70",
-  },
-  {
-    titulo: "JusticIA: A Counterfactual Benchmark for Auditing Contextual Biases in Language Models for Transitional Justice",
-    premio: "Mención de honor",
-    ciudad: "Bogotá",
-    equipo: "Lina Gomez, Brenda Barahona y Ernesto Duarte",
-    body: "Una prueba para justicia transicional: cambia un solo dato de contexto y mide cuánto se mueve la sanción que recomiendan seis modelos.",
-    href: "https://apartresearch.com/project/justicia-a-counterfactual-benchmark-for-auditing-contextual-biases-in-language-models-for-transitional-justice-jjvl",
-  },
-];
-
-/* El resto de equipos con integrantes en Colombia, en el orden en que aparecen
-   en el catalogo publico de Apart. */
-const OTROS = [
-  {
-    titulo: "Marco ético para IA aplicada a la preservación lingüística guna de Panamá",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/marco-tico-para-ia-aplicada-a-la-preservacin-lingstica-guna-de-panam-6uxw",
-    equipo: "Ana María González Aldana, Kelvin Alvarado y Mariana Zuluaga Abril",
-  },
-  {
-    titulo: "Governance Drift Evaluation Framework (GDEF)",
-    ciudad: "Colombia",
-    href: "https://apartresearch.com/project/governance-drift-evaluation-framework-gdef-vfzj",
-    equipo: "Andrés Mogollón, Juan Manuel Cortes Jimenez, Oscar Poveda, Devesh Sawant y Liliana Isabel Salazar",
-  },
-  {
-    titulo: "MnM: Real-Time Behavioral Detection of Prompt Injection via Reasoning Stream Monitoring",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/dualclassifier-system-for-llm-security-s491",
-    equipo: "Nicolás David Galindo, Daniel Libardo Diaz Gonzalez, Juan Jacobo Izquierdo Becerra y David Andrés Ramírez",
-  },
-  {
-    titulo: "Los peajes de los de abajo",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/los-peajes-de-los-de-abajo-i6wx",
-    equipo: "Mongui Rogers",
-  },
-  {
-    titulo: "Contestabilidad algorítmica en el Estado colombiano: un canal de objeción asistido por IA",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/contestabilidad-algortmica-en-el-estado-colombiano-un-canal-de-objecin-asistido-por-ia-lbsm",
-    equipo: "Emely Condor y Federico Perez",
-  },
-  {
-    titulo: "Agentic Commerce and Consumer Protection: Emerging Risks and Regulatory Gaps",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/agentic-commerce-and-consumer-protection-emerging-risks-and-regulatory-gaps-be7b",
-    equipo: "Francely Carreño, Sofía Botía y Vanessa Reyes",
-  },
-  {
-    titulo: "JurisGuard-LATAM",
-    ciudad: "Jamundí",
-    href: "https://apartresearch.com/project/jurisguardlatam-sadx",
-    equipo: "Jhon Harvey Tejada Tabares",
-  },
-  {
-    titulo: "Honest-Code",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/honestcode-8pnk",
-    equipo: "Yoel Alfonso",
-  },
-  {
-    titulo: "Mapeo de herramientas (IA) en contextos laborales: el caso de los call centers en Colombia",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/mapeo-de-herramientas-ia-en-contextos-laborales-el-caso-de-los-call-centers-en-colombia-k1kk",
-    equipo: "Daniel Bravo",
-  },
-  {
-    titulo: "Confía-CO: A Reliability Evaluation for an AI Customer-Service Assistant Operating in Colombian Spanish",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/confaco-a-reliability-evaluation-for-an-ai-customerservice-assistant-operating-in-colombian-spanish-vfxt",
-    equipo: "Marlon Naranjo",
-  },
-  {
-    titulo: "Herramienta de evaluación y recomendación para la promoción de uso responsable de IA en pymes latinoamericanas",
-    ciudad: "Bogotá",
-    href: "https://apartresearch.com/project/herramienta-de-evaluacin-y-recomendacin-para-la-promocin-de-uso-responsable-de-ia-en-pymes-latinoamericanas-1gvb",
-    equipo: "Diana Marcela Daza Jaimes, David José Daza Jaimes, Juan Camilo Medina Moreno, Luis Carlos Ordoñez Montenegro y Ángela Pinilla Parra",
-  },
-  {
-    titulo: "Beyond English: Assessing the Robustness of LLM Safety Mechanisms Against Structural Jailbreaks in Spanish",
-    ciudad: "Cali",
-    href: "https://apartresearch.com/project/beyond-english-assessing-the-robustness-of-llm-safety-mechanisms-against-structural-jailbreaks-in-spanish-s4zk",
-    equipo: "Jonathan Narvaez",
-  },
-  {
-    titulo: "Guardian LATAM: Early Detection of Hallucination Risk in Spanish-Speaking Multi-Agent AI Systems Using Consensus Geometry",
-    ciudad: "Armenia",
-    href: "https://apartresearch.com/project/guardian-latam-early-detection-of-hallucination-risk-in-spanishspeaking-multiagent-ai-systems-using-consensus-geometry-5lzw",
-    equipo: "Edwin Hernan Cedeño Vargas",
   },
 ];
 
@@ -464,41 +198,34 @@ export default function Investigacion() {
 
           <DefaccEnInvestigacion idioma="es" className="mb-12 md:mb-14" />
 
-          <a
-            className="text-meta text-aisc-muted transition-colors hover:text-aisc-forest"
-            href="https://apartresearch.com/sprints/ai-incident-response-sprint-2026-09-11-to-2026-09-13"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            AI Incident Response Sprint · septiembre de 2026
-          </a>
-          <div className="mt-4">
-            <PremiadosHackathon premiados={INCIDENTES} />
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-2">
+            <div>
+              <Link
+                className="text-meta text-aisc-muted transition-colors hover:text-aisc-forest"
+                href={EVENTOS.sprint.inicio.es}
+              >
+                AI Incident Response Sprint · septiembre de 2026
+              </Link>
+              <div className="mt-4">
+                <Link className={CTA_LINK} href={`${EVENTOS.sprint.inicio.es}#proyectos`}>
+                  Ver los {EVENTOS.sprint.filas.length} proyectos del sprint
+                </Link>
+              </div>
+            </div>
+            <div>
+              <Link
+                className="text-meta text-aisc-muted transition-colors hover:text-aisc-forest"
+                href={EVENTOS.gs.inicio.es}
+              >
+                Global South AI Safety Hackathon · junio de 2026
+              </Link>
+              <div className="mt-4">
+                <Link className={CTA_LINK} href={`${EVENTOS.gs.inicio.es}#proyectos`}>
+                  Ver los {EVENTOS.gs.filas.length} proyectos del hackathon
+                </Link>
+              </div>
+            </div>
           </div>
-
-          <OtrosProyectos
-            className="mt-6 mb-12 md:mb-14"
-            etiqueta={`Ver los otros ${OTROS_INCIDENTES.length} proyectos colombianos de esta edición`}
-            proyectos={OTROS_INCIDENTES}
-          />
-
-          <a
-            className="text-meta text-aisc-muted transition-colors hover:text-aisc-forest"
-            href="https://apartresearch.com/sprints/global-south-ais-hackathon-2026-06-19-to-2026-06-21"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Global South AI Safety Hackathon · junio de 2026
-          </a>
-          <div className="mt-4">
-            <PremiadosHackathon premiados={PREMIADOS} />
-          </div>
-
-          <OtrosProyectos
-            className="mt-6"
-            etiqueta={`Ver los otros ${OTROS.length} proyectos colombianos de esta edición`}
-            proyectos={OTROS}
-          />
         </div>
       </section>
 

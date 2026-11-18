@@ -258,10 +258,39 @@ export function idiomaDe(ruta: string): Idioma {
   return "es";
 }
 
+/* Las páginas de cada proyecto de hackatón llevan el mismo slug en los tres
+   idiomas; solo cambia el prefijo. Donde un idioma no tiene esas páginas,
+   se cae en la página del evento. */
+const PROYECTOS: (Partial<Record<Idioma, string>> & { evento: Partial<Record<Idioma, string>> })[] = [
+  {
+    es: "/sprint/proyectos",
+    en: "/en/sprint/projects",
+    pt: "/pt/sprint/projetos",
+    evento: {},
+  },
+  {
+    es: "/globalsouthaishackathon/proyectos",
+    en: "/en/globalsouthaishackathon/projects",
+    pt: "/pt/globalsouthaishackathon/projetos",
+    evento: {},
+  },
+  {
+    es: "/defacchackathon/proyectos",
+    evento: { en: "/en/defacchackathon", pt: "/pt/defacchackathon" },
+  },
+];
+
 /** La misma página en otro idioma. Si esa página todavía no existe traducida,
     el inicio de ese idioma, que es mejor que un 404. */
 export function rutaEn(idioma: Idioma, rutaActual: string): string {
   const limpia = rutaActual.length > 1 ? rutaActual.replace(/\/+$/, "") : rutaActual;
+  for (const pre of PROYECTOS) {
+    const desde = IDIOMAS.find((i) => limpia.startsWith(`${pre[i]}/`));
+    if (desde) {
+      const slug = limpia.slice(pre[desde]!.length + 1);
+      return pre[idioma] ? `${pre[idioma]}/${slug}` : (pre.evento[idioma] ?? INICIO[idioma]);
+    }
+  }
   const fila = PAGINAS.find((p) => p.ruta && IDIOMAS.some((i) => p.ruta![i] === limpia));
   return fila?.ruta ? fila.ruta[idioma] : INICIO[idioma];
 }

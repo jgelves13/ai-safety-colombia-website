@@ -170,3 +170,25 @@ export function masProyectos(todos: ProyectoPublico[], slug: string, n = 3): Pro
   const resto = [...todos.slice(i + 1), ...todos.slice(0, Math.max(i, 0))].filter((p) => p.slug !== slug);
   return resto.slice(0, n);
 }
+
+const PUESTO_EN: Record<"en" | "pt", Record<1 | 2 | 3, string>> = {
+  en: { 1: "First place", 2: "Second place", 3: "Third place" },
+  pt: { 1: "Primeiro lugar", 2: "Segundo lugar", 3: "Terceiro lugar" },
+};
+
+/** Las tarjetas de la pestaña Proyectos, en el idioma de la página. Los
+    títulos, resúmenes y tracks quedan como los entregaron los equipos. */
+export async function tarjetasDefAcc(
+  idioma: "es" | "en" | "pt",
+  nombresTracks: Record<string, string>,
+) {
+  return (await proyectosPublicos()).map((p) => ({
+    slug: p.slug,
+    titulo: p.titulo,
+    autores: nombresAutores(p.autores),
+    track: nombresTracks[p.track] ?? p.track,
+    resumen: p.resumen,
+    puesto: p.puesto ? (idioma === "es" ? NOMBRE_PUESTO[p.puesto] : PUESTO_EN[idioma][p.puesto]) : null,
+    portada: p.portada,
+  }));
+}

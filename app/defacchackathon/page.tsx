@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import DefAccPage from "@/components/defacc-page";
 import { NOMBRES_TRACKS } from "@/lib/defacc-revision";
-import { NOMBRE_PUESTO, nombresAutores, proyectosPublicos } from "@/lib/defacc-proyectos";
+import { tarjetasDefAcc } from "@/lib/defacc-proyectos";
 import { alternativas } from "@/lib/idiomas";
 import { openGraph } from "@/lib/metadatos";
 
@@ -17,14 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default async function PaginaDefAccHackathon() {
-  const proyectos = (await proyectosPublicos()).map((p) => ({
-    slug: p.slug,
-    titulo: p.titulo,
-    autores: nombresAutores(p.autores),
-    track: NOMBRES_TRACKS[p.track] ?? p.track,
-    resumen: p.resumen,
-    puesto: p.puesto ? NOMBRE_PUESTO[p.puesto] : null,
-    portada: p.portada,
-  }));
-  return <DefAccPage idioma="es" proyectos={proyectos} />;
+  return <DefAccPage idioma="es" proyectos={await tarjetasDefAcc("es", NOMBRES_TRACKS)} />;
 }

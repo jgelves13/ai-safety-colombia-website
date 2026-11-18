@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import DefAccPage from "@/components/defacc-page";
+import { NOMBRES_TRACKS } from "@/lib/defacc-revision";
+import { tarjetasDefAcc } from "@/lib/defacc-proyectos";
 import { alternativas } from "@/lib/idiomas";
 import { openGraph } from "@/lib/metadatos";
+
+/* Lee los proyectos publicados en cada visita, como la versión en español. */
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Defensive Acceleration Hackathon · AI Safety Colombia × IEEE CS Uniandes",
@@ -11,6 +16,6 @@ export const metadata: Metadata = {
   openGraph: openGraph("en", "/en/defacchackathon"),
 };
 
-export default function EnglishDefAccHackathonPage() {
-  return <DefAccPage idioma="en" />;
+export default async function EnglishDefAccHackathonPage() {
+  return <DefAccPage idioma="en" proyectos={await tarjetasDefAcc("en", NOMBRES_TRACKS)} />;
 }
