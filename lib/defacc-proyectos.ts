@@ -50,6 +50,13 @@ export type ProyectoPublico = {
   puesto: 1 | 2 | 3 | null;
 };
 
+/* Integrantes que se registraron con el equipo el sábado pero que el formulario
+   de entrega dejó por fuera; se suman al final de los autores. */
+const AUTORES_FALTANTES: Record<string, string[]> = {
+  colossus: ["Yamid Gonzalez", "Carlos Andres Romero Orduz"],
+  dedalus: ["Juan Cepeda", "Juan Hernández"],
+};
+
 function publico(e: Entrega): ProyectoPublico {
   return {
     slug: e.slug,
@@ -58,7 +65,7 @@ function publico(e: Entrega): ProyectoPublico {
     track: e.track,
     resumen: e.resumen.trim(),
     enlace: /^https?:\/\//i.test(e.enlace) ? e.enlace.trim() : "",
-    autores: e.integrantes.map((i) => i.nombre.trim()).filter(Boolean),
+    autores: [...e.integrantes.map((i) => i.nombre.trim()), ...(AUTORES_FALTANTES[e.slug] ?? [])].filter(Boolean),
     tienePdf: !!e.pdf,
     portada: e.pdf ? portadaDefAcc(e.slug) : null,
     puesto: PODIO[e.slug] ?? null,
