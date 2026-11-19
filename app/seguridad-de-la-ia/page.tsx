@@ -884,7 +884,7 @@ export default function SeguridadDeLaIA() {
         title="¿Y qué hago con esto?"
         body="Lo que limita al campo es cuánta gente alcanza a entrar. Acortar ese camino es lo que hacemos."
       >
-        <Link className={CTA_LINK_PRIMARY} href="/unete">
+        <Link className={CTA_LINK_PRIMARY} href="/#programas">
           Unirse a la comunidad
         </Link>
         <Link className={CTA_LINK} href="/recursos">

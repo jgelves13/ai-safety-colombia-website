@@ -5,7 +5,6 @@ import SiteFooter from "./site-footer";
 import SiteHeader from "./site-header";
 import { CTA_LINK, CTA_LINK_PRIMARY, CTA_LINK_VERDE } from "./ui";
 import { type Idioma, rutaEn } from "@/lib/idiomas";
-import { PORTADAS } from "@/lib/portadas";
 import { cargarEventos, fechaLarga, partirEventos } from "@/lib/eventos";
 
 /* La portada, en los tres idiomas. La estructura es la de apartresearch.com
@@ -22,7 +21,6 @@ const AGENDAR = "https://cal.com/josegelves/meeting";
 type Textos = {
   hero: { titulo: string; texto: string; programas: string; unete: string };
   aliados: string;
-  investigacion: { titulo: string; texto: string; piezas: { tipo: string; fecha: string; venue: string; autores: string }[] };
   programas: {
     titulo: string;
     texto: string;
@@ -41,15 +39,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
       unete: "Únete a la comunidad",
     },
     aliados: "Trabajamos con",
-    investigacion: {
-      titulo: "Investigación",
-      texto: "Artículos y documentos de trabajo firmados por miembros de la comunidad.",
-      piezas: [
-        { tipo: "Documento de trabajo", fecha: "Diciembre de 2025", venue: "Oxford Martin AI Governance Initiative", autores: "Camila Beltran y 18 coautores" },
-        { tipo: "Artículo aceptado en taller", fecha: "Octubre de 2025", venue: "Dos talleres de NeurIPS 2025", autores: "Fernando Avalos y 5 coautores" },
-        { tipo: "Artículo revisado por pares", fecha: "Julio de 2025", venue: "Revista de Estudios Sociales, Universidad de los Andes", autores: "Mónica A. Ulloa Ruiz y Guillem Bas Graells" },
-      ],
-    },
     programas: {
       titulo: "Programas",
       texto: "Para estudiar el campo en grupo, sacar adelante un primer proyecto o escuchar a quienes ya investigan.",
@@ -70,13 +59,19 @@ export const TEXTOS: Record<Idioma, Textos> = {
           kicker: "Cada quince días",
           titulo: "Grupo de lectura",
           texto: "Leemos y discutimos trabajos sobre AI Control: cómo supervisar a un sistema de IA que actúa por su cuenta. Abierto y sin requisitos previos.",
-          enlaces: ["Ver el grupo"],
+          enlaces: ["Entrar al grupo"],
         },
         {
           kicker: "Una vez al mes",
           titulo: "Charlas de investigación",
           texto: "Alguien que investiga en seguridad de la IA presenta su trabajo en quince minutos y después responde preguntas.",
           enlaces: ["Ver las charlas"],
+        },
+        {
+          kicker: "Siempre abierto",
+          titulo: "Grupo de WhatsApp",
+          texto: "Ahí avisamos de seminarios, hackatones y charlas, y conversamos sobre seguridad de la IA entre una actividad y otra.",
+          enlaces: ["Entrar al WhatsApp"],
         },
       ],
     },
@@ -101,15 +96,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
       unete: "Join the community",
     },
     aliados: "We work with",
-    investigacion: {
-      titulo: "Research",
-      texto: "Papers and working papers by members of the community.",
-      piezas: [
-        { tipo: "Working paper", fecha: "December 2025", venue: "Oxford Martin AI Governance Initiative", autores: "Camila Beltran and 18 co-authors" },
-        { tipo: "Workshop paper", fecha: "October 2025", venue: "Two NeurIPS 2025 workshops", autores: "Fernando Avalos and 5 co-authors" },
-        { tipo: "Peer-reviewed article", fecha: "July 2025", venue: "Revista de Estudios Sociales, Universidad de los Andes", autores: "Mónica A. Ulloa Ruiz and Guillem Bas Graells" },
-      ],
-    },
     programas: {
       titulo: "Programs",
       texto: "To study the field in a group, get a first project done, or hear from the people already doing research.",
@@ -130,13 +116,19 @@ export const TEXTOS: Record<Idioma, Textos> = {
           kicker: "Every two weeks",
           titulo: "Reading group",
           texto: "We read and discuss work on AI control: how to oversee an AI system that acts on its own. Open, with no prerequisites.",
-          enlaces: ["See the group"],
+          enlaces: ["Join the group"],
         },
         {
           kicker: "Once a month",
           titulo: "Research talks",
           texto: "Someone doing AI safety research presents their work in fifteen minutes and then takes questions.",
           enlaces: ["See the talks"],
+        },
+        {
+          kicker: "Always open",
+          titulo: "WhatsApp group",
+          texto: "Where we announce seminars, hackathons and talks, and keep talking about AI safety between one activity and the next.",
+          enlaces: ["Join the WhatsApp"],
         },
       ],
     },
@@ -161,15 +153,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
       unete: "Entre na comunidade",
     },
     aliados: "Trabalhamos com",
-    investigacion: {
-      titulo: "Pesquisa",
-      texto: "Artigos e documentos de trabalho assinados por membros da comunidade.",
-      piezas: [
-        { tipo: "Documento de trabalho", fecha: "Dezembro de 2025", venue: "Oxford Martin AI Governance Initiative", autores: "Camila Beltran e 18 coautores" },
-        { tipo: "Artigo aceito em workshop", fecha: "Outubro de 2025", venue: "Dois workshops da NeurIPS 2025", autores: "Fernando Avalos e 5 coautores" },
-        { tipo: "Artigo revisado por pares", fecha: "Julho de 2025", venue: "Revista de Estudios Sociales, Universidad de los Andes", autores: "Mónica A. Ulloa Ruiz e Guillem Bas Graells" },
-      ],
-    },
     programas: {
       titulo: "Programas",
       texto: "Para estudar a área em grupo, tirar do papel um primeiro projeto ou ouvir quem já pesquisa.",
@@ -190,13 +173,19 @@ export const TEXTOS: Record<Idioma, Textos> = {
           kicker: "A cada quinze dias",
           titulo: "Grupo de leitura",
           texto: "Lemos e discutimos trabalhos sobre AI Control: como supervisionar um sistema de IA que age por conta própria. Aberto e sem pré-requisitos.",
-          enlaces: ["Ver o grupo"],
+          enlaces: ["Entrar no grupo"],
         },
         {
           kicker: "Uma vez por mês",
           titulo: "Palestras de pesquisa",
           texto: "Alguém que pesquisa segurança da IA apresenta seu trabalho em quinze minutos e depois responde perguntas.",
           enlaces: ["Ver as palestras"],
+        },
+        {
+          kicker: "Sempre aberto",
+          titulo: "Grupo de WhatsApp",
+          texto: "Lá avisamos sobre seminários, hackathons e palestras, e conversamos sobre segurança da IA entre uma atividade e outra.",
+          enlaces: ["Entrar no WhatsApp"],
         },
       ],
     },
@@ -223,28 +212,13 @@ const ALIADOS = [
   { name: "Coefficient Giving", logo: "/aisc/aliados/coefficient-giving.svg", href: "https://www.coefficientgiving.org", alto: "h-7" },
 ];
 
-/** Las tres publicaciones de /investigacion, en el mismo orden. */
-const PUBLICACIONES = [
-  {
-    titulo: "AI Benefit-Sharing Framework: Balancing Access and Safety",
-    href: "https://aigi.ox.ac.uk/publications/ai-benefit-sharing-framework-balancing-access-and-safety/",
-  },
-  {
-    titulo: "Approximating Human Preferences Using a Multi-Judge Learned System",
-    href: "https://arxiv.org/abs/2510.25884",
-  },
-  {
-    titulo: "La securitización de la inteligencia artificial: un análisis de sus impulsores y sus consecuencias",
-    href: "https://revistas.uniandes.edu.co/index.php/res/article/view/10754",
-  },
-];
-
-/** Para cada programa, su ícono y a dónde lleva cada enlace (rutas en español; se traducen abajo). */
+/** Para cada programa, su ícono y a dónde lleva cada enlace (rutas en español; se traducen abajo; las externas se abren aparte). */
 const PROGRAMAS: { patron: Patron; rutas: string[] }[] = [
   { patron: "seminarios", rutas: ["/seminarios/tecnico", "/seminarios/futuro-y-riesgos"] },
-  { patron: "sprints", rutas: ["/defacchackathon", "/investigacion#hackathons"] },
-  { patron: "lectura", rutas: ["/unete"] },
+  { patron: "sprints", rutas: ["/defacchackathon", "/defacchackathon/proyectos"] },
+  { patron: "lectura", rutas: [WHATSAPP] },
   { patron: "charlas", rutas: ["/eventos"] },
+  { patron: "whatsapp", rutas: [WHATSAPP] },
 ];
 
 const COLUMNA = "mx-auto w-full max-w-[1448px] px-8 md:px-16";
@@ -290,9 +264,9 @@ export default async function Portada({ idioma }: { idioma: Idioma }) {
             <a className={CTA_LINK_PRIMARY} href="#programas">
               {t.hero.programas}
             </a>
-            <Link className={CTA_LINK} href={ruta("/unete")}>
+            <a className={CTA_LINK} href={WHATSAPP} target="_blank" rel="noopener noreferrer">
               {t.hero.unete}
-            </Link>
+            </a>
           </div>
         </div>
       </section>
@@ -321,27 +295,30 @@ export default async function Portada({ idioma }: { idioma: Idioma }) {
       <section id="programas" className="scroll-mt-24 pt-14 md:pt-16">
         <div className={COLUMNA}>
           <Cabecera titulo={t.programas.titulo}>{t.programas.texto}</Cabecera>
-          <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 xl:grid-cols-4">
+          <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 xl:grid-cols-5">
             {PROGRAMAS.map((p, i) => {
               const d = t.programas.tarjetas[i];
-              const oscura = i === 0;
               return (
                 <li
                   key={p.patron}
-                  className={`flex flex-col rounded-[var(--radius)] p-7 md:p-8 ${
-                    oscura ? "bg-aisc-forest-deep text-aisc-sand" : "border border-aisc-forest-deep/25"
-                  }`}
+                  className="flex flex-col rounded-[var(--radius)] border border-aisc-forest-deep/25 p-7 last:md:col-span-2 md:p-8 last:xl:col-span-1"
                 >
-                  <Puntos patron={p.patron} className={`size-9 ${oscura ? "text-aisc-mint" : "text-aisc-forest"}`} />
-                  <span className={`text-kicker mt-8 ${oscura ? "text-aisc-mint" : "text-aisc-muted"}`}>{d.kicker}</span>
+                  <Puntos patron={p.patron} className="size-9 text-aisc-forest" />
+                  <span className="text-kicker mt-8 text-aisc-muted">{d.kicker}</span>
                   <h3 className="text-display-3 md:text-display-3-lg mt-3">{d.titulo}</h3>
-                  <p className={`text-body-sm mt-3 ${oscura ? "text-aisc-sand/80" : "text-aisc-ink/80"}`}>{d.texto}</p>
+                  <p className="text-body-sm mt-3 text-aisc-ink/80">{d.texto}</p>
                   <div className="mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-8">
-                    {p.rutas.map((r, j) => (
-                      <Link key={r} href={conAncla(r)} className={`${ENLACE_SERIF} ${oscura ? "text-aisc-sand" : "text-aisc-forest"}`}>
-                        {d.enlaces[j]}
-                      </Link>
-                    ))}
+                    {p.rutas.map((r, j) =>
+                      r.startsWith("https") ? (
+                        <a key={r} href={r} target="_blank" rel="noopener noreferrer" className={`${ENLACE_SERIF} text-aisc-forest`}>
+                          {d.enlaces[j]}
+                        </a>
+                      ) : (
+                        <Link key={r} href={conAncla(r)} className={`${ENLACE_SERIF} text-aisc-forest`}>
+                          {d.enlaces[j]}
+                        </Link>
+                      ),
+                    )}
                   </div>
                 </li>
               );
@@ -351,7 +328,7 @@ export default async function Portada({ idioma }: { idioma: Idioma }) {
       </section>
 
       {/* ------------------------------------------------------- comunidad */}
-      <section className="pt-14 md:pt-16">
+      <section className="pt-14 pb-14 md:pt-16 md:pb-16">
         <div className="mx-auto w-full max-w-[1448px] px-4 md:px-8">
           <div className="grid items-center gap-10 rounded-[var(--radius)] bg-aisc-sand px-4 py-10 md:px-8 md:py-14 lg:grid-cols-2 lg:gap-16 lg:px-12 lg:py-16">
             <ul className="grid grid-cols-2 gap-2 md:gap-3">
@@ -376,53 +353,6 @@ export default async function Portada({ idioma }: { idioma: Idioma }) {
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* --------------------------------------------------- investigación */}
-      <section className="pt-14 pb-14 md:pt-16 md:pb-16">
-        <div className={COLUMNA}>
-          <Cabecera titulo={t.investigacion.titulo}>{t.investigacion.texto}</Cabecera>
-          <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-3">
-            {PUBLICACIONES.map((p, i) => {
-              const d = t.investigacion.piezas[i];
-              return (
-                <li key={p.href} className="flex">
-                  <a
-                    href={p.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex w-full flex-col overflow-hidden rounded-[var(--radius)] border border-aisc-forest-deep/25 transition-colors hover:border-aisc-forest-deep/60"
-                  >
-                    {/* la primera página del documento, como una hoja sobre la mesa:
-                        se ve el título y el resto se va por debajo del borde */}
-                    <div aria-hidden="true" className="relative aspect-[600/340] w-full overflow-hidden border-b border-aisc-forest-deep/25 bg-aisc-sand">
-                      <img
-                        src={PORTADAS[p.href]}
-                        alt=""
-                        width={900}
-                        height={1165}
-                        loading="lazy"
-                        className="absolute top-[14%] left-1/2 w-[58%] -translate-x-1/2 shadow-[0_10px_30px_-8px_rgba(20,54,32,0.35)] ring-1 ring-aisc-forest-deep/10 transition-transform duration-300 group-hover:-translate-y-1.5"
-                      />
-                    </div>
-                    <div className="flex flex-1 flex-col p-6 md:p-7">
-                      <span className="text-meta text-aisc-muted">
-                        {d.tipo} · {d.fecha}
-                      </span>
-                      <h3 className="text-display-4 md:text-display-4-lg mt-3 text-balance transition-colors group-hover:text-aisc-forest">
-                        {p.titulo}
-                      </h3>
-                      <div className="text-body-sm mt-auto flex flex-col gap-0.5 pt-6 text-aisc-muted">
-                        <span>{d.venue}</span>
-                        <span>{d.autores}</span>
-                      </div>
-                    </div>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
         </div>
       </section>
 

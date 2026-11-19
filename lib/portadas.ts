@@ -1,8 +1,7 @@
 import { CON_PORTADA } from "@/lib/defacc-portadas";
 
 /* La primera página de cada publicación, sacada del PDF que publicó el editor
-   (`public/aisc/publicaciones/`). Se busca por el enlace, que es lo que las
-   tres versiones de /investigacion y la portada comparten. */
+   (`public/aisc/publicaciones/`). Se busca por el enlace de la publicación. */
 export const PORTADAS: Record<string, string> = {
   "https://aigi.ox.ac.uk/publications/ai-benefit-sharing-framework-balancing-access-and-safety/":
     "/aisc/publicaciones/oxford-aigi-benefit-sharing.jpg",

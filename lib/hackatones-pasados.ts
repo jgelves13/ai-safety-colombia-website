@@ -71,7 +71,7 @@ export const EVENTOS: Record<ClaveEvento, EventoPasado> = {
 };
 
 /* Los premios vienen escritos en español; en inglés y portugués se dicen como
-   ya aparecen en /en/research y /pt/pesquisa. */
+   ya aparecen en las páginas de cada hackathon. */
 const PREMIOS: Record<string, Record<Idioma, string>> = {
   "Top 10 % de 235 proyectos": { es: "Top 10 % de 235 proyectos", en: "Top 10% of 235 submissions", pt: "Top 10% de 235 projetos" },
   "Top 25 % de 235 proyectos": { es: "Top 25 % de 235 proyectos", en: "Top 25% of 235 submissions", pt: "Top 25% de 235 projetos" },

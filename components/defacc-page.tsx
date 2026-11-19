@@ -520,7 +520,7 @@ export default function DefAccPage({
         aria-label="Secciones del evento"
         className={`sticky top-[72px] z-40 border-b border-aisc-line bg-white/95 backdrop-blur-md md:top-[88px] md:px-12 before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[72px] before:bg-white md:before:h-[88px] ${pegada ? "before:block" : "before:hidden"}`}
       >
-        <div className="mx-auto flex max-w-[860px] items-center justify-start gap-4 overflow-x-auto px-4 py-2.5 no-scrollbar [mask-image:linear-gradient(to_right,black_88%,transparent)] sm:[mask-image:none] md:px-0 md:py-3">
+        <div className="mx-auto flex max-w-[860px] items-center justify-start gap-4 overflow-x-auto sm:justify-center px-4 py-2.5 no-scrollbar [mask-image:linear-gradient(to_right,black_88%,transparent)] sm:[mask-image:none] md:px-0 md:py-3">
           <div className="flex items-center gap-1 md:gap-2">
             {(
               [

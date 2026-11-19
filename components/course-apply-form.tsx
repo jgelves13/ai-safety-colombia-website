@@ -10,7 +10,7 @@ import {
   FORMATOS,
   LIMITES_CURSOS as LIMITES,
   PREGUNTAS,
-  RUTA_UNETE,
+  RUTA_PROGRAMAS,
   TEXTOS_CURSOS,
   obligatorios,
   type CursoId,
@@ -420,7 +420,7 @@ export default function CourseApplyForm({
           >
             {t.enviadoGrupo}
           </a>
-          <Link className={BOTON_CONTORNO} href={RUTA_UNETE[idioma]}>
+          <Link className={BOTON_CONTORNO} href={RUTA_PROGRAMAS[idioma]}>
             {t.volver}
           </Link>
         </div>

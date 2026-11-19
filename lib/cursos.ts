@@ -28,11 +28,13 @@ export const RUTA_APLICAR_CURSOS: Record<Idioma, string> = {
   pt: "/pt/seminarios/inscricao",
 };
 
-export const RUTA_UNETE: Record<Idioma, string> = {
-  es: "/unete",
-  en: "/en/join",
-  pt: "/pt/participe",
+/** Programas en la portada: a donde vuelve quien ya aplicó. */
+export const RUTA_PROGRAMAS: Record<Idioma, string> = {
+  es: "/#programas",
+  en: "/en#programas",
+  pt: "/pt#programas",
 };
+
 
 export const AREAS = [
   "biology",
@@ -237,7 +239,7 @@ export const TEXTOS_CURSOS: Record<Idioma, TextosCursos> = {
     enviadoCuerpo:
       "Te llega una confirmación al correo. Revisamos las aplicaciones después del cierre, el 9 de octubre, y le respondemos a todo el mundo, quede o no.",
     enviadoGrupo: "Entrar al grupo de WhatsApp",
-    volver: "Volver a Únete",
+    volver: "Ver los programas",
     fallaAntes: "No pudimos guardar tu aplicación. Intenta de nuevo en un momento o escríbenos a ",
     fallaDespues: " y la recibimos a mano.",
 
@@ -465,7 +467,7 @@ export const TEXTOS_CURSOS: Record<Idioma, TextosCursos> = {
     enviadoCuerpo:
       "A confirmation is on its way to your inbox. We review applications after the 9 October deadline and reply to everyone, whether or not they get in.",
     enviadoGrupo: "Join the WhatsApp group",
-    volver: "Back to Join us",
+    volver: "See the programs",
     fallaAntes: "We couldn't save your application. Try again in a moment or write to ",
     fallaDespues: " and we'll take it by hand.",
 
@@ -693,7 +695,7 @@ export const TEXTOS_CURSOS: Record<Idioma, TextosCursos> = {
     enviadoCuerpo:
       "Uma confirmação chega no seu e-mail. Revisamos as inscrições depois do encerramento, em 9 de outubro, e respondemos a todo mundo, com ou sem vaga.",
     enviadoGrupo: "Entrar no grupo de WhatsApp",
-    volver: "Voltar para Participe",
+    volver: "Ver os programas",
     fallaAntes: "Não conseguimos salvar sua inscrição. Tente de novo em instantes ou escreva para ",
     fallaDespues: " e a recebemos manualmente.",
 

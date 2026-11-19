@@ -8,6 +8,13 @@ import { ListaConBuscador } from "@/components/defacc-proyectos-cliente";
 import { CTA_LINK, CTA_LINK_PRIMARY, CTA_LINK_VERDE } from "@/components/ui";
 import { EVENTOS, tarjetasDe } from "@/lib/hackatones-pasados";
 import { rutaEn } from "@/lib/idiomas";
+import {
+  MAPA_ALTO,
+  MAPA_ANCHO,
+  SEDES_XY,
+  TIERRA_NORTE,
+  TIERRA_SUR,
+} from "@/lib/mapa-sur-global";
 
 /* La página del Global South AI Safety Hackathon, armada como la del
    Defensive Acceleration Hackathon: hero oscuro, banda de organizadores,
@@ -39,7 +46,6 @@ const ui = {
     altMeta: "19-21 de junio · Bogotá presencial u online",
     altLead:
       "Un fin de semana para construir herramientas, evaluaciones e investigación de política sobre los riesgos de IA que más importan en la región.",
-    closedNote: "Este hackathon ya terminó",
     altPanelTitle: "Destacados",
     altPanelAria: "Datos clave del hackathon",
     whatTitle: "¿Qué es?",
@@ -73,7 +79,6 @@ const ui = {
     altMeta: "June 19-21 · Bogotá in person or online",
     altLead:
       "A weekend building tools, evaluations, and policy research on the AI risks that matter most in the region.",
-    closedNote: "This hackathon has ended",
     altPanelTitle: "Highlights",
     altPanelAria: "Hackathon key facts",
     whatTitle: "What it is",
@@ -107,7 +112,6 @@ const ui = {
     altMeta: "19-21 de junho · Bogotá presencial ou online",
     altLead:
       "Um fim de semana construindo ferramentas, avaliações e pesquisa de políticas sobre os riscos de IA que mais importam na região.",
-    closedNote: "Este hackathon já terminou",
     altPanelTitle: "Destaques",
     altPanelAria: "Dados principais do hackathon",
     whatTitle: "O que é?",
@@ -308,18 +312,58 @@ function CuerpoPestana({
 }
 
 
-const GLOBO_CSS = `.gs-globo .hk-globe-rot{animation:hk-globe-rotate 26s linear infinite}
-.gs-globo .hk-orbit{transform-box:fill-box;transform-origin:center;animation:hk-spin 18s linear infinite}
-.gs-globo .hk-node.is-coral,.gs-globo .hk-hub-core{fill:#E5604D}
-.gs-globo .hk-node.is-blue{fill:#4A8466}
-.gs-globo .hk-arcs path{stroke:#1F4D32;stroke-dasharray:4 6;opacity:.55;animation:hk-flow 2.4s linear infinite}
-.gs-globo .hk-arcs path:last-child{animation-delay:1.2s}
-.gs-globo .hk-hub-halo{fill:#E5604D;transform-box:fill-box;transform-origin:center;animation:hk-hub-pulse 2.2s ease-out infinite}
-@keyframes hk-globe-rotate{from{transform:translateX(0)}to{transform:translateX(-240px)}}
-@keyframes hk-spin{to{transform:rotate(360deg)}}
-@keyframes hk-flow{to{stroke-dashoffset:-20}}
-@keyframes hk-hub-pulse{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.4)}}
-@media (prefers-reduced-motion:reduce){.gs-globo .hk-globe-rot,.gs-globo .hk-orbit,.gs-globo .hk-arcs path,.gs-globo .hk-hub-halo{animation:none}}`;
+const MAPA_CSS = `.gs-mapa .gsm-sede{opacity:0;animation:gsm-aparece .5s ease-out forwards}
+.gs-mapa .gsm-halo{opacity:0;transform-box:fill-box;transform-origin:center;animation:gsm-pulso 3.2s ease-out infinite}
+@keyframes gsm-aparece{to{opacity:1}}
+@keyframes gsm-pulso{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(3.4)}}
+@media (prefers-reduced-motion:reduce){.gs-mapa .gsm-sede{animation:none;opacity:1}.gs-mapa .gsm-halo{display:none}}`;
+
+const MAPA_ARIA = {
+  es: "Mapa del mundo con el Sur Global resaltado y las sedes del hackathon marcadas",
+  en: "World map with the Global South highlighted and the hackathon hubs marked",
+  pt: "Mapa do mundo com o Sul Global em destaque e as sedes do hackathon marcadas",
+} satisfies Record<Locale, string>;
+
+/* El mundo en puntos: el Sur Global claro, el Norte tenue y cada sede
+   en su lugar real, todas iguales, latiendo por turnos. */
+function MapaSurGlobal({ locale }: { locale: Locale }) {
+  const sedes = Object.entries(SEDES_XY);
+  return (
+    <figure className="gs-mapa relative w-full" role="img" aria-label={MAPA_ARIA[locale]}>
+      <svg
+        viewBox={`0 0 ${MAPA_ANCHO} ${MAPA_ALTO}`}
+        className="block h-auto w-full text-aisc-sand"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d={TIERRA_NORTE} stroke="currentColor" strokeOpacity="0.2" strokeWidth="0.8" strokeLinecap="round" fill="none" />
+        <path d={TIERRA_SUR} stroke="currentColor" strokeOpacity="0.92" strokeWidth="1.05" strokeLinecap="round" fill="none" />
+        {sedes.map(([c, [x, y]], i) => (
+          <g key={c}>
+            <circle
+              className="gsm-halo"
+              cx={x}
+              cy={y}
+              r="1"
+              fill="#e5604d"
+              style={{ animationDelay: `${1 + ((i * 7) % sedes.length) * 0.45}s` }}
+            />
+            <circle
+              className="gsm-sede"
+              cx={x}
+              cy={y}
+              r="1"
+              fill="#e5604d"
+              stroke="#143620"
+              strokeWidth="0.3"
+              style={{ animationDelay: `${0.3 + i * 0.08}s` }}
+            />
+          </g>
+        ))}
+      </svg>
+    </figure>
+  );
+}
 
 export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
   const es = locale === "es";
@@ -489,8 +533,8 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
         <FondoBinario />
         <SiteHeader active={EVENTOS.gs.inicio[locale]} />
 
-        <style>{GLOBO_CSS}</style>
-        <div className="relative z-10 mx-auto grid w-full max-w-[1448px] items-end gap-8 px-8 pt-28 pb-12 md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] md:gap-12 md:px-16 md:pt-32 md:pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+        <style>{MAPA_CSS}</style>
+        <div className="relative z-10 mx-auto grid w-full max-w-[1448px] items-center gap-10 px-8 pt-28 pb-12 md:gap-12 md:px-16 md:pt-32 md:pb-16 xl:grid-cols-[minmax(0,1fr)_minmax(0,640px)]">
           <div className="flex max-w-[860px] flex-col items-start text-left">
             <h1 className="text-display-1 md:text-display-1-lg text-aisc-sand">
               <span className="block">{s.altHubTitle}</span>
@@ -501,9 +545,6 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
             </p>
             <p className="mt-6 max-w-[720px] text-body md:text-body-lg text-aisc-sand/90">
               {s.altLead}
-            </p>
-            <p className="text-meta mt-6 w-fit rounded-full border border-aisc-sand/30 px-4 py-1.5 font-medium text-aisc-sand/85">
-              {s.closedNote}
             </p>
 
             <div className="mt-8 flex w-full max-w-[360px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center [&>*]:justify-center">
@@ -521,86 +562,8 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
             </div>
           </div>
 
-          <div
-            className="gs-globo mx-auto hidden w-full max-w-[360px] self-center md:block lg:max-w-[420px]"
-            aria-hidden="true"
-          >
-              <svg viewBox="0 0 240 240" className="block h-auto w-full overflow-visible" role="presentation" focusable="false">
-              <defs>
-              <radialGradient id="hkOcean" cx="40%" cy="34%" r="80%">
-              <stop offset="0%" stopColor="#F4FBF7" />
-              <stop offset="58%" stopColor="#E6F5EC" />
-              <stop offset="100%" stopColor="#D2EBDD" />
-              </radialGradient>
-              <radialGradient id="hkShade" cx="36%" cy="30%" r="78%">
-              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
-              <stop offset="54%" stopColor="#FFFFFF" stopOpacity="0" />
-              <stop offset="100%" stopColor="#0A3D24" stopOpacity="0.20" />
-              </radialGradient>
-              <clipPath id="hkGlobeClip">
-              <circle cx="120" cy="120" r="90" />
-              </clipPath>
-              <pattern id="hkDots" width="6.6" height="6.6" patternUnits="userSpaceOnUse">
-              <circle cx="2.1" cy="2.1" r="1.45" fill="#1F4D32" />
-              </pattern>
-              {/* Equirectangular world map (one 240-wide tile = full globe). */}
-              <g id="hkLand" fill="url(#hkDots)">
-              {/* North America */}
-              <path d="M22 70 C18 60 31 53 45 53 C59 51 75 56 83 64 C87 70 82 79 76 83 C84 87 86 97 80 105 C74 113 64 113 60 121 C58 127 56 133 52 133 C48 129 50 118 46 112 C40 108 34 108 30 100 C24 94 28 86 26 80 C25 76 23 73 22 70 Z" />
-              {/* Greenland */}
-              <path d="M98 52 C106 50 113 54 111 62 C109 69 100 71 96 66 C93 62 94 55 98 52 Z" />
-              {/* South America */}
-              <path d="M70 127 C79 125 89 130 91 140 C93 150 86 159 84 169 C82 179 78 191 72 195 C68 197 65 188 65 180 C65 170 60 162 62 152 C63 143 64 133 70 127 Z" />
-              {/* Europe */}
-              <path d="M116 66 C122 62 132 62 140 66 C146 69 144 76 138 78 C132 80 128 84 122 82 C117 80 112 78 112 72 C112 69 114 67 116 66 Z" />
-              {/* Africa */}
-              <path d="M120 86 C132 84 146 87 152 97 C156 105 152 115 150 124 C156 128 156 136 150 141 C146 151 142 163 134 171 C128 177 124 170 124 162 C124 150 116 143 116 131 C116 118 110 108 112 98 C113 92 115 88 120 86 Z" />
-              {/* Asia */}
-              <path d="M146 74 C150 64 162 58 178 58 C198 56 219 60 228 70 C232 78 226 87 218 89 C224 95 222 105 214 107 C206 109 198 105 192 109 C190 117 188 127 182 129 C178 131 176 122 176 114 C170 116 164 114 162 108 C156 110 150 106 148 98 C146 90 144 82 146 74 Z" />
-              {/* SE Asia / Indonesia */}
-              <ellipse cx="192" cy="120" rx="4" ry="2.4" />
-              <ellipse cx="202" cy="127" rx="5" ry="2.6" />
-              <ellipse cx="210" cy="121" rx="3" ry="2" />
-              {/* Australia */}
-              <path d="M203 143 C211 141 221 143 225 151 C227 159 220 167 212 169 C204 171 198 164 198 156 C198 150 199 146 203 143 Z" />
-              </g>
-              </defs>
-              <circle cx="120" cy="120" r="90" fill="url(#hkOcean)" />
-              <g clipPath="url(#hkGlobeClip)">
-              <g className="hk-globe-rot">
-              <use href="#hkLand" />
-              <use href="#hkLand" x="240" />
-              </g>
-              </g>
-              <circle cx="120" cy="120" r="90" fill="url(#hkShade)" />
-              <g className="hk-grid" stroke="rgba(33,26,18,0.10)" fill="none" strokeWidth="1">
-              <circle cx="120" cy="120" r="90" stroke="rgba(33,26,18,0.18)" />
-              <ellipse cx="120" cy="120" rx="45" ry="90" />
-              <ellipse cx="120" cy="120" rx="90" ry="45" />
-              <line x1="30" y1="120" x2="210" y2="120" />
-              <line x1="120" y1="30" x2="120" y2="210" />
-              </g>
-              <g className="hk-arcs" strokeLinecap="round" fill="none" strokeWidth="2">
-              <path d="M92 150 Q 118 92 140 168" />
-              <path d="M92 150 Q 150 108 172 102" />
-              </g>
-              <circle className="hk-node is-coral" cx="140" cy="168" r="5" />
-              <circle className="hk-node is-blue" cx="172" cy="102" r="5" />
-              <circle className="hk-hub-halo" cx="92" cy="150" r="9" />
-              <circle className="hk-hub-core" cx="92" cy="150" r="5.5" />
-              <ellipse
-              className="hk-orbit"
-              cx="120"
-              cy="120"
-              rx="110"
-              ry="46"
-              fill="none"
-              stroke="#E5D7BC"
-              strokeWidth="1.5" strokeOpacity="0.7"
-              strokeDasharray="3 9"
-              strokeLinecap="round"
-              />
-              </svg>
+          <div className="mx-auto w-full max-w-[720px] xl:max-w-none">
+            <MapaSurGlobal locale={locale} />
           </div>
         </div>
       </section>
@@ -747,7 +710,7 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
             contenido: (
               <CuerpoPestana ancho="max-w-[1240px] px-4 md:px-8">
                 <div className="mb-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-                  <p className="text-body-sm max-w-[620px] text-aisc-muted">
+                  <p className="text-body-sm text-aisc-muted sm:flex-1">
                     {PROYECTOS.nota[locale]}
                   </p>
                   <a

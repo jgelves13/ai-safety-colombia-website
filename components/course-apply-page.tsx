@@ -2,7 +2,7 @@ import CourseApplyForm from "@/components/course-apply-form";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { HERO_CORNER_CLASS, HERO_INNER, HERO_SECTION, PAGE_SHELL } from "@/components/ui";
-import { CURSOS, RUTA_UNETE, TEXTOS_CURSOS, cursosCerrados, type CursoId } from "@/lib/cursos";
+import { CURSOS, RUTA_APLICAR_CURSOS, TEXTOS_CURSOS, cursosCerrados, type CursoId } from "@/lib/cursos";
 import type { Idioma } from "@/lib/idiomas";
 import { verificarPase } from "@/lib/pase-seminario";
 
@@ -44,7 +44,7 @@ export default function CourseApplyPage({ idioma, curso, pase }: { idioma: Idiom
           style={{ color: "transparent" }}
           src="/aisc/patterns/aisc-hero-unete.svg"
         />
-        <SiteHeader active={RUTA_UNETE[idioma]} />
+        <SiteHeader active={RUTA_APLICAR_CURSOS[idioma]} />
         <div className={HERO_INNER}>
           <div className="flex max-w-[760px] flex-col gap-5">
             <span className="text-kicker text-aisc-sand/70">{t.kicker}</span>

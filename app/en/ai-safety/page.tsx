@@ -878,7 +878,7 @@ export default function AiSafety() {
         title="So what do I do with this?"
         body="What limits the field is how many people manage to get in. Shortening that path is what we do."
       >
-        <Link className={CTA_LINK_PRIMARY} href="/en/join">
+        <Link className={CTA_LINK_PRIMARY} href="/en#programas">
           Join the community
         </Link>
         <Link className={CTA_LINK} href="/en/resources">

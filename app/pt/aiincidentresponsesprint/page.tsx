@@ -12,7 +12,6 @@ import {
 import {
   APART_FELLOWSHIP_URL,
   APART_SPRINT_URL,
-  CIERRE_TEXTO_IDIOMA,
 } from "@/app/aiincidentresponsesprint/datos";
 import { alternativas } from "@/lib/idiomas";
 import { orderSprintMentors } from "@/lib/sprint-mentor-order.mjs";
@@ -20,12 +19,11 @@ import PestanasEvento from "@/components/pestanas-evento";
 import { ListaConBuscador } from "@/components/defacc-proyectos-cliente";
 import { EVENTOS, tarjetasDe } from "@/lib/hackatones-pasados";
 
-const CIERRE_TEXTO = CIERRE_TEXTO_IDIOMA.pt;
 
 export const metadata: Metadata = {
   title: "AI Incident Response Sprint",
   description:
-    "Sprint de 11 a 13 de setembro de 2026, convocado pela Apart Research e pelo CeSIA, com hub presencial em Bogotá. Este sprint já terminou: aqui estão os projetos da nossa comunidade.",
+    "Sprint de 11 a 13 de setembro de 2026, convocado pela Apart Research e pelo CeSIA, com hub presencial em Bogotá. Aqui estão os projetos da nossa comunidade.",
   alternates: {
     canonical: "/pt/aiincidentresponsesprint",
     languages: alternativas("/pt/aiincidentresponsesprint"),
@@ -898,13 +896,13 @@ export default function Hackathon() {
             <h1 className="text-display-1 md:text-display-1-lg text-balance text-aisc-sand">
               AI Incident Response Sprint
             </h1>
-            <p className="text-body md:text-body-lg mt-8 max-w-[720px] text-aisc-sand/90">
+            <p className="text-meta-lg mt-6 font-semibold tracking-wide text-aisc-coral uppercase">
+              11-13 de setembro · Bogotá presencial ou online
+            </p>
+            <p className="text-body md:text-body-lg mt-6 max-w-[720px] text-aisc-sand/90">
               Um laboratório põe um modelo à prova, o modelo escapa e ataca um
               terceiro. Neste sprint, engenharia, cibersegurança, política
               pública e jornalismo se unem para construir a resposta.
-            </p>
-            <p className="text-meta mt-6 w-fit rounded-full border border-aisc-sand/30 px-4 py-1.5 font-medium text-aisc-sand/85">
-              {CIERRE_TEXTO}
             </p>
             <div className="mt-8 flex w-full max-w-[360px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center [&>*]:justify-center">
               <Link
@@ -1018,7 +1016,7 @@ export default function Hackathon() {
               <section className={CUERPO}>
                 <div className="mx-auto w-full max-w-[1240px] px-4 py-12 md:px-8 md:py-16">
                   <div className="mb-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <p className="text-body-sm max-w-[620px] text-aisc-muted">
+                    <p className="text-body-sm text-aisc-muted sm:flex-1">
                       Estes são os projetos da nossa comunidade. A lista
                       completa do sprint, com equipes do mundo todo, está na
                       Apart.

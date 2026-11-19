@@ -883,7 +883,7 @@ export default function SegurancaDaIa() {
         title="E o que faço com isto?"
         body="O que limita o campo é quanta gente consegue entrar. Encurtar esse caminho é o que fazemos."
       >
-        <Link className={CTA_LINK_PRIMARY} href="/pt/participe">
+        <Link className={CTA_LINK_PRIMARY} href="/pt#programas">
           Entrar na comunidade
         </Link>
         <Link className={CTA_LINK} href="/pt/recursos">

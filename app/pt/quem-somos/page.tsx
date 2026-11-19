@@ -28,7 +28,7 @@ const SOBRE = [
   <>
     A comunidade reúne estudantes, pesquisadores, engenheiros e profissionais de políticas públicas. A participação é pelo
     grupo de leitura, pelos seminários, pelas palestras e pelos hackathons de pesquisa:{" "}
-    <Link className={ENLACE} href="/pt/participe">
+    <Link className={ENLACE} href="/pt#programas">
       veja como entrar
     </Link>
     .
@@ -169,31 +169,6 @@ const GRUPOS: GrupoPersonas[] = [
             Estudante de Direito na <Ext href="https://uniandes.edu.co/">Universidad de los Andes</Ext>. Assistente de
             pesquisa na <Ext href="https://www.psu.edu/">Penn State</Ext> e monitora de pesquisa na{" "}
             <Ext href="https://www.hbs.edu/">Harvard Business School</Ext>.
-          </>
-        ),
-      },
-      {
-        nombre: "Leonardo Párraga",
-        rol: "Voluntário",
-        foto: "/aisc/equipo/leonardo-parraga.png",
-        linkedin: "https://www.linkedin.com/in/leonardoparraga/",
-        bio: (
-          <>
-            Cofundador e codiretor da Coalizão Colombiana de Juventudes, Paz e Segurança. Mestrado em política educativa
-            internacional pela <Ext href="https://www.gse.harvard.edu/">Harvard Graduate School of Education</Ext>.
-          </>
-        ),
-      },
-      {
-        nombre: "Manuel Cabrera",
-        rol: "Voluntário",
-        foto: "/aisc/equipo/manuel-cabrera.png",
-        linkedin: "https://www.linkedin.com/in/manueloff14/",
-        bio: (
-          <>
-            Trabalhou recentemente como programador full stack no{" "}
-            <Ext href="https://www.linkedin.com/company/aeuniandes">Altruísmo Eficaz Uniandes</Ext>. Acaba de terminar o
-            ensino médio.
           </>
         ),
       },

@@ -12,6 +12,8 @@ const PATRONES = {
   lectura: ["xxxx...", "x..x...", "x..xxxx", "xxxx..x", "...x..x", "...xxxx"],
   /* ondas desde un punto: alguien habla */
   charlas: ["...x...", "..x.x..", ".x...x.", "x..x..x", ".x...x.", "..x.x..", "...x..."],
+  /* un globo de conversación: el grupo de WhatsApp */
+  whatsapp: [".xxxxx.", "x.....x", "x.....x", "x.....x", ".xxxxx.", ".x.....", "x......"],
   /* un frontón */
   universidades: ["...x...", "..x.x..", ".xxxxx.", ".x.x.x.", ".x.x.x.", "xxxxxxx"],
   /* una balanza */

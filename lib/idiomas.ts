@@ -165,20 +165,12 @@ export const PAGINAS: Pagina[] = [
     nav: { es: "Eventos", en: "Events", pt: "Eventos" },
   },
   {
-    ruta: { es: "/investigacion", en: "/en/research", pt: "/pt/pesquisa" },
-    nav: { es: "Investigación", en: "Research", pt: "Pesquisa" },
-  },
-  {
     ruta: { es: "/recursos", en: "/en/resources", pt: "/pt/recursos" },
     nav: { es: "Recursos", en: "Resources", pt: "Recursos" },
   },
   {
     ruta: { es: "/oportunidades", en: "/en/opportunities", pt: "/pt/oportunidades" },
     nav: { es: "Oportunidades", en: "Opportunities", pt: "Oportunidades" },
-  },
-  {
-    ruta: { es: "/unete", en: "/en/join", pt: "/pt/participe" },
-    nav: { es: "Únete", en: "Join us", pt: "Participe" },
   },
   {
     ruta: { es: "/quienes-somos", en: "/en/about", pt: "/pt/quem-somos" },
