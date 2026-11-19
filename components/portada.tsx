@@ -50,10 +50,10 @@ export const TEXTOS: Record<Idioma, Textos> = {
           enlaces: ["Ver el técnico", "Ver futuro y riesgos"],
         },
         {
-          kicker: "14 de noviembre · Uniandes",
-          titulo: "Hackatón y sprints",
-          texto: "Diseña defensas de IA en el Defensive Acceleration Hackathon (Uniandes) o investiga en sprints con Apart Research.",
-          enlaces: ["Hackatón 14 Nov", "Ver proyectos"],
+          kicker: "Tres en 2026",
+          titulo: "Hackatones y sprints",
+          texto: "En uno a tres días armas con tu equipo un proyecto de seguridad de la IA. Este año hicimos el Defensive Acceleration Hackathon con IEEE Computer Society Uniandes y dos sprints con Apart Research.",
+          enlaces: ["Proyectos de def/acc", "Proyectos del sprint"],
         },
         {
           kicker: "Cada quince días",
@@ -107,10 +107,10 @@ export const TEXTOS: Record<Idioma, Textos> = {
           enlaces: ["See Technical", "See Future and Risks"],
         },
         {
-          kicker: "November 14 · Uniandes",
-          titulo: "Hackathon & sprints",
-          texto: "Build AI defenses at the Defensive Acceleration Hackathon (Uniandes) or conduct research in sprints with Apart Research.",
-          enlaces: ["Hackathon Nov 14", "See projects"],
+          kicker: "Three in 2026",
+          titulo: "Hackathons & sprints",
+          texto: "In one to three days you and your team build an AI safety project. This year we ran the Defensive Acceleration Hackathon with IEEE Computer Society Uniandes and two sprints with Apart Research.",
+          enlaces: ["def/acc projects", "Sprint projects"],
         },
         {
           kicker: "Every two weeks",
@@ -164,10 +164,10 @@ export const TEXTOS: Record<Idioma, Textos> = {
           enlaces: ["Ver o técnico", "Ver futuro e riscos"],
         },
         {
-          kicker: "14 de novembro · Uniandes",
-          titulo: "Hackathon e sprints",
-          texto: "Construa defesas de IA no Defensive Acceleration Hackathon (Uniandes) ou pesquise em sprints com a Apart Research.",
-          enlaces: ["Hackathon 14 Nov", "Ver projetos"],
+          kicker: "Três em 2026",
+          titulo: "Hackathons e sprints",
+          texto: "Em um a três dias você e sua equipe constroem um projeto de segurança da IA. Este ano fizemos o Defensive Acceleration Hackathon com a IEEE Computer Society Uniandes e dois sprints com a Apart Research.",
+          enlaces: ["Projetos do def/acc", "Projetos do sprint"],
         },
         {
           kicker: "A cada quinze dias",
@@ -215,7 +215,7 @@ const ALIADOS = [
 /** Para cada programa, su ícono y a dónde lleva cada enlace (rutas en español; se traducen abajo; las externas se abren aparte). */
 const PROGRAMAS: { patron: Patron; rutas: string[] }[] = [
   { patron: "seminarios", rutas: ["/seminarios/tecnico", "/seminarios/futuro-y-riesgos"] },
-  { patron: "sprints", rutas: ["/defacchackathon", "/defacchackathon/proyectos"] },
+  { patron: "sprints", rutas: ["/defacchackathon#proyectos", "/aiincidentresponsesprint#proyectos"] },
   { patron: "lectura", rutas: [WHATSAPP] },
   { patron: "charlas", rutas: ["/eventos"] },
   { patron: "whatsapp", rutas: [WHATSAPP] },
