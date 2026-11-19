@@ -67,12 +67,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
           texto: "Alguien que investiga en seguridad de la IA presenta su trabajo en quince minutos y después responde preguntas.",
           enlaces: ["Ver las charlas"],
         },
-        {
-          kicker: "Siempre abierto",
-          titulo: "Grupo de WhatsApp",
-          texto: "Ahí avisamos de seminarios, hackatones y charlas, y conversamos sobre seguridad de la IA entre una actividad y otra.",
-          enlaces: ["Entrar al WhatsApp"],
-        },
       ],
     },
     comunidad: {
@@ -123,12 +117,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
           titulo: "Research talks",
           texto: "Someone doing AI safety research presents their work in fifteen minutes and then takes questions.",
           enlaces: ["See the talks"],
-        },
-        {
-          kicker: "Always open",
-          titulo: "WhatsApp group",
-          texto: "Where we announce seminars, hackathons and talks, and keep talking about AI safety between one activity and the next.",
-          enlaces: ["Join the WhatsApp"],
         },
       ],
     },
@@ -181,12 +169,6 @@ export const TEXTOS: Record<Idioma, Textos> = {
           texto: "Alguém que pesquisa segurança da IA apresenta seu trabalho em quinze minutos e depois responde perguntas.",
           enlaces: ["Ver as palestras"],
         },
-        {
-          kicker: "Sempre aberto",
-          titulo: "Grupo de WhatsApp",
-          texto: "Lá avisamos sobre seminários, hackathons e palestras, e conversamos sobre segurança da IA entre uma atividade e outra.",
-          enlaces: ["Entrar no WhatsApp"],
-        },
       ],
     },
     comunidad: {
@@ -218,7 +200,6 @@ const PROGRAMAS: { patron: Patron; rutas: string[] }[] = [
   { patron: "sprints", rutas: ["/defacchackathon#proyectos"] },
   { patron: "lectura", rutas: [WHATSAPP] },
   { patron: "charlas", rutas: ["/eventos"] },
-  { patron: "whatsapp", rutas: [WHATSAPP] },
 ];
 
 const COLUMNA = "mx-auto w-full max-w-[1448px] px-8 md:px-16";
@@ -295,13 +276,13 @@ export default async function Portada({ idioma }: { idioma: Idioma }) {
       <section id="programas" className="scroll-mt-24 pt-14 md:pt-16">
         <div className={COLUMNA}>
           <Cabecera titulo={t.programas.titulo}>{t.programas.texto}</Cabecera>
-          <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 xl:grid-cols-5">
+          <ul className="mt-10 grid gap-5 md:mt-12 md:grid-cols-2 xl:grid-cols-4">
             {PROGRAMAS.map((p, i) => {
               const d = t.programas.tarjetas[i];
               return (
                 <li
                   key={p.patron}
-                  className="flex flex-col rounded-[var(--radius)] border border-aisc-forest-deep/25 p-7 last:md:col-span-2 md:p-8 last:xl:col-span-1"
+                  className="flex flex-col rounded-[var(--radius)] border border-aisc-forest-deep/25 p-7 md:p-8"
                 >
                   <Puntos patron={p.patron} className="size-9 text-aisc-forest" />
                   <span className="text-kicker mt-8 text-aisc-muted">{d.kicker}</span>
