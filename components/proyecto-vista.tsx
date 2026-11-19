@@ -117,11 +117,11 @@ export default function ProyectoVista({ d }: { d: DatosVista }) {
       <article className="bg-white pb-20 md:pb-24">
         <BodyMain className="pt-10 md:pt-14">
           <nav aria-label={t.migas} className="text-[0.875rem] text-aisc-muted">
-            <Link href={d.inicio} className="hover:text-aisc-forest-deep hover:underline">
+  <Link href={d.inicio} className="hover:text-aisc-forest-deep">
               {d.corto}
             </Link>
             <span className="mx-2 text-aisc-line" aria-hidden="true">/</span>
-            <Link href={lista} className="hover:text-aisc-forest-deep hover:underline">
+  <Link href={lista} className="hover:text-aisc-forest-deep">
               {t.proyectos}
             </Link>
           </nav>
@@ -243,7 +243,7 @@ export default function ProyectoVista({ d }: { d: DatosVista }) {
               </h2>
               <Link
                 href={lista}
-                className="text-[0.9375rem] font-medium text-aisc-forest hover:text-aisc-forest-deep hover:underline"
+  className="text-[0.9375rem] font-medium text-aisc-forest hover:text-aisc-forest-deep"
               >
                 {t.todos}
               </Link>

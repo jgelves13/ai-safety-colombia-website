@@ -25,7 +25,7 @@ export const SOPORTE_APART = "sprints@apartresearch.com";
 export const PAGINA_HUB = "/aiincidentresponsesprint";
 
 export const ENLACE =
-  "text-aisc-forest underline decoration-aisc-forest/40 underline-offset-4 transition-colors hover:decoration-aisc-forest";
+  "font-medium text-aisc-forest transition-colors hover:text-aisc-coral";
 /* Lecturas de preparación. El núcleo son dos y el resto se lee después de que
    el equipo escoge frente el viernes, así que la sección se parte en esos dos
    tiempos y no en una lista sola de veinte enlaces.

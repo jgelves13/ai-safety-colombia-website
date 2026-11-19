@@ -288,7 +288,7 @@ export function ListaConBuscador({
           <button
             type="button"
             onClick={() => setQ("")}
-            className="mt-3 text-[0.9375rem] font-medium text-aisc-forest underline decoration-aisc-forest/35 underline-offset-4 hover:decoration-aisc-forest"
+  className="mt-3 text-[0.9375rem] font-medium text-aisc-forest transition-colors hover:text-aisc-coral"
           >
             {T.todos}
           </button>
@@ -317,7 +317,7 @@ export function Comentario({ texto, lang = "es" }: { texto: string; lang?: Idiom
         <button
           type="button"
           onClick={() => setAbierto((v) => !v)}
-          className="mt-3 text-[0.875rem] font-medium text-aisc-forest underline decoration-aisc-forest/35 underline-offset-4 hover:decoration-aisc-forest"
+  className="mt-3 text-[0.875rem] font-medium text-aisc-forest transition-colors hover:text-aisc-coral"
           aria-expanded={abierto}
         >
           {abierto ? T.menos : T.completo}
@@ -350,7 +350,7 @@ export function Cita({ bibtex, lang = "es" }: { bibtex: string; lang?: Idioma })
         <button
           type="button"
           onClick={() => copiar(bibtex)}
-          className="text-[0.875rem] font-medium text-aisc-forest underline decoration-aisc-forest/35 underline-offset-4 hover:decoration-aisc-forest"
+  className="text-[0.875rem] font-medium text-aisc-forest transition-colors hover:text-aisc-coral"
         >
           {copiado ? T.copiado : T.copiarBib}
         </button>

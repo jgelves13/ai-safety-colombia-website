@@ -144,7 +144,7 @@ function VideoHeroBanner({ idioma = "es" }: { idioma?: Idioma }) {
 const MOSTRAR_VIDEO = false;
 
 const ENLACE =
-  "text-aisc-forest underline underline-offset-[3px] font-medium transition-colors hover:text-aisc-forest-deep";
+  "font-medium text-aisc-forest transition-colors hover:text-aisc-coral";
 
 function diasHasta(iso: string) {
   const [y, m, d] = iso.split("T")[0].split("-").map(Number);

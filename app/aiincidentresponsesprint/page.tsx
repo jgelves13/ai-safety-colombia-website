@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 const ENLACE =
-  "text-aisc-forest underline underline-offset-[3px] transition-colors hover:text-aisc-forest-deep";
+  "font-medium text-aisc-forest transition-colors hover:text-aisc-coral";
 
 /* Los tres datos que alguien busca antes de leer nada más. Una cifra grande y
    una línea de apoyo, sin más: es lo que hace que se lean de un vistazo. */
@@ -126,6 +126,7 @@ const GRUPOS = [
         name: "CeSIA",
         body: "Centro francés para la seguridad de la IA. Coorganiza el sprint y lleva a reguladores europeos el material que sale de él.",
         logo: "/aisc/aliados/cesia.svg",
+        conNombre: true,
         href: "https://www.securite-ia.fr",
       },
     ],
@@ -888,8 +889,8 @@ export default function Hackathon() {
       <section className="relative overflow-hidden bg-aisc-forest-deep text-aisc-sand">
         <HeroHackathon className={HERO_FUGA_CLASS} />
         <SiteHeader active="/aiincidentresponsesprint" />
-        <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 pt-28 pb-12 sm:px-8 md:pt-36 md:pb-16">
-          <div className="flex flex-col items-center text-center">
+        <div className="relative z-10 mx-auto flex min-h-[330px] w-full max-w-[1448px] flex-col justify-end px-8 pt-28 pb-12 md:px-16 md:pt-32 md:pb-16">
+          <div className="flex max-w-[860px] flex-col items-start text-left">
             <h1 className="text-display-1 md:text-display-1-lg text-balance text-aisc-sand">
               AI Incident Response Sprint
             </h1>
@@ -898,10 +899,10 @@ export default function Hackathon() {
               a un tercero. En este sprint, ingeniería, ciberseguridad, política
               pública y periodismo se unen para construir la respuesta.
             </p>
-            <p className="text-meta mt-6 rounded-full border border-aisc-sand/30 px-4 py-1.5 font-medium text-aisc-sand/85">
+            <p className="text-meta mt-6 w-fit rounded-full border border-aisc-sand/30 px-4 py-1.5 font-medium text-aisc-sand/85">
               {CIERRE_TEXTO}
             </p>
-            <div className="mt-8 flex w-full max-w-[360px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center [&>*]:justify-center">
+            <div className="mt-8 flex w-full max-w-[360px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center [&>*]:justify-center">
               <Link
                 className={CTA_LINK_PRIMARY}
                 href={`${EVENTOS.sprint.inicio[lang]}#proyectos`}
@@ -931,7 +932,7 @@ export default function Hackathon() {
                 {GRUPOS[0].orgs.map((o) => (
                   <li key={o.name}>
                     <a
-                      className="block transition-opacity hover:opacity-60"
+                      className="flex items-center gap-2.5 transition-opacity hover:opacity-60"
                       href={o.href}
                       rel="noopener noreferrer"
                       target="_blank"
@@ -943,6 +944,11 @@ export default function Hackathon() {
                         decoding="async"
                         src={o.logo}
                       />
+                      {"conNombre" in o && o.conNombre ? (
+                        <span className="text-[22px] leading-none font-semibold tracking-tight text-aisc-forest-deep md:text-[26px]">
+                          {o.name}
+                        </span>
+                      ) : null}
                     </a>
                   </li>
                 ))}

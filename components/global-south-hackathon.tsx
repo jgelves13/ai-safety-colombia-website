@@ -46,10 +46,6 @@ const ui = {
     whyTitle: "¿Por qué participar?",
     tracksTitle: "Retos",
     prizesTitle: "Premios",
-    hubsTitle: "Hubs en el Sur Global",
-    hubsNote:
-      "Bogotá es el hub presencial que organiza AI Safety Colombia. Cualquier persona del Sur Global puede participar en línea.",
-    ourHub: "Nuestro hub",
     whoTitle: "¿Quién puede participar?",
     agendaTitle: "Agenda · 3 días",
     agendaNote:
@@ -84,10 +80,6 @@ const ui = {
     whyTitle: "Why take part",
     tracksTitle: "Challenges",
     prizesTitle: "Prizes",
-    hubsTitle: "Hubs across the Global South",
-    hubsNote:
-      "Bogotá is the in-person hub organized by AI Safety Colombia. Anyone in the Global South can take part online.",
-    ourHub: "Our hub",
     whoTitle: "Who can take part",
     agendaTitle: "Agenda · 3 days",
     agendaNote:
@@ -122,10 +114,6 @@ const ui = {
     whyTitle: "Por que participar?",
     tracksTitle: "Desafios",
     prizesTitle: "Prêmios",
-    hubsTitle: "Hubs no Sul Global",
-    hubsNote:
-      "Bogotá é o hub presencial organizado pela AI Safety Colombia. Qualquer pessoa do Sul Global pode participar online.",
-    ourHub: "Nosso hub",
     whoTitle: "Quem pode participar?",
     agendaTitle: "Agenda · 3 dias",
     agendaNote:
@@ -163,17 +151,6 @@ type Person = {
   photo?: string;
 };
 
-type City = { name: string; nameEs?: string; bogota?: boolean; tbd?: boolean };
-type Region = {
-  nameEs: string;
-  nameEn: string;
-  accent: string;
-  teamsEs: string;
-  teamsEn: string;
-  prizeEs: string;
-  prizeEn: string;
-  cities: City[];
-};
 
 type ScheduleEvent = {
   time: string;
@@ -235,7 +212,7 @@ const PILDORA =
   "text-meta inline-flex items-center gap-1.5 rounded-full border border-aisc-forest/30 bg-aisc-sand/30 px-3 py-1 font-medium text-aisc-forest transition-colors hover:border-aisc-forest hover:bg-aisc-forest hover:text-aisc-sand";
 /* Los textos del JSON traen enlaces, negritas y párrafos en HTML. */
 const PROSA =
-  "[&_a]:font-medium [&_a]:text-aisc-forest [&_a]:underline [&_a]:underline-offset-[3px] [&_a:hover]:text-aisc-coral [&_strong]:font-semibold [&_strong]:text-aisc-ink [&_p+p]:mt-4";
+  "[&_a]:font-medium [&_a]:text-aisc-forest [&_a:hover]:text-aisc-coral [&_strong]:font-semibold [&_strong]:text-aisc-ink [&_p+p]:mt-4";
 
 const initials = (name: string) =>
   name
@@ -330,20 +307,19 @@ function CuerpoPestana({
   );
 }
 
-function IconoLinkedin() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width="14"
-      height="14"
-      fill="currentColor"
-      aria-hidden="true"
-      focusable="false"
-    >
-      <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z" />
-    </svg>
-  );
-}
+
+const GLOBO_CSS = `.gs-globo .hk-globe-rot{animation:hk-globe-rotate 26s linear infinite}
+.gs-globo .hk-orbit{transform-box:fill-box;transform-origin:center;animation:hk-spin 18s linear infinite}
+.gs-globo .hk-node.is-coral,.gs-globo .hk-hub-core{fill:#E5604D}
+.gs-globo .hk-node.is-blue{fill:#4A8466}
+.gs-globo .hk-arcs path{stroke:#1F4D32;stroke-dasharray:4 6;opacity:.55;animation:hk-flow 2.4s linear infinite}
+.gs-globo .hk-arcs path:last-child{animation-delay:1.2s}
+.gs-globo .hk-hub-halo{fill:#E5604D;transform-box:fill-box;transform-origin:center;animation:hk-hub-pulse 2.2s ease-out infinite}
+@keyframes hk-globe-rotate{from{transform:translateX(0)}to{transform:translateX(-240px)}}
+@keyframes hk-spin{to{transform:rotate(360deg)}}
+@keyframes hk-flow{to{stroke-dashoffset:-20}}
+@keyframes hk-hub-pulse{0%{opacity:.55;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.4)}}
+@media (prefers-reduced-motion:reduce){.gs-globo .hk-globe-rot,.gs-globo .hk-orbit,.gs-globo .hk-arcs path,.gs-globo .hk-hub-halo{animation:none}}`;
 
 export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
   const es = locale === "es";
@@ -357,7 +333,6 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
   const submission = pick(data.submissionEs, data.submissionEn);
   const judges = data.judges as Person[];
   const speakers = data.speakers as Person[];
-  const regions = data.regions as Region[];
   const schedule = data.schedule as ScheduleDay[];
   const faqs = pick(data.faqs.es, data.faqs.en) as Faq[];
   const totalProyectos = EVENTOS.gs.filas.length;
@@ -395,22 +370,12 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
   const enlacePersona =
     "text-meta inline-flex items-center gap-1.5 rounded-full border border-aisc-forest/40 px-3 py-1 font-medium text-aisc-forest transition-colors hover:bg-aisc-forest/10";
 
+  const enlacePrincipal = (p: Person) => p.linkedin || p.openreview || p.camara;
+
   const personLinks = (p: Person) =>
-    p.linkedin || p.openreview || p.camara ? (
+    (p.linkedin && p.openreview) || ((p.linkedin || p.openreview) && p.camara) ? (
       <div className="mt-auto flex flex-wrap gap-2 pt-1">
-        {p.linkedin && (
-          <a
-            className={enlacePersona}
-            href={p.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`LinkedIn — ${p.name}`}
-          >
-            <IconoLinkedin />
-            <span>LinkedIn</span>
-          </a>
-        )}
-        {p.openreview && (
+        {p.linkedin && p.openreview && (
           <a
             className={enlacePersona}
             href={p.openreview}
@@ -421,7 +386,7 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
             OpenReview
           </a>
         )}
-        {p.camara && (
+        {p.camara && enlacePrincipal(p) !== p.camara && (
           <a
             className={enlacePersona}
             href={p.camara}
@@ -477,7 +442,18 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
               </span>
             )}
             <h3 className="text-display-4 mt-0.5 font-semibold text-aisc-forest">
-              {p.name}
+              {enlacePrincipal(p) ? (
+                <a
+                  className="transition-colors hover:text-aisc-coral"
+                  href={enlacePrincipal(p)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {p.name}
+                </a>
+              ) : (
+                p.name
+              )}
             </h3>
             {aff && (
               <p
@@ -513,9 +489,10 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
         <FondoBinario />
         <SiteHeader active={EVENTOS.gs.inicio[locale]} />
 
-        <div className="relative z-10 mx-auto w-full max-w-[1240px] px-6 pt-28 pb-12 sm:px-8 md:pt-36 md:pb-16">
-          <div className="flex flex-col items-center text-center">
-            <h1 className="text-display-1 md:text-display-1-lg max-w-[900px] text-aisc-sand">
+        <style>{GLOBO_CSS}</style>
+        <div className="relative z-10 mx-auto grid w-full max-w-[1448px] items-end gap-8 px-8 pt-28 pb-12 md:grid-cols-[minmax(0,1fr)_minmax(0,360px)] md:gap-12 md:px-16 md:pt-32 md:pb-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
+          <div className="flex max-w-[860px] flex-col items-start text-left">
+            <h1 className="text-display-1 md:text-display-1-lg text-aisc-sand">
               <span className="block">{s.altHubTitle}</span>
               {s.altHeadline}
             </h1>
@@ -525,11 +502,11 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
             <p className="mt-6 max-w-[720px] text-body md:text-body-lg text-aisc-sand/90">
               {s.altLead}
             </p>
-            <p className="text-meta mt-6 rounded-full border border-aisc-sand/30 px-4 py-1.5 font-medium text-aisc-sand/85">
+            <p className="text-meta mt-6 w-fit rounded-full border border-aisc-sand/30 px-4 py-1.5 font-medium text-aisc-sand/85">
               {s.closedNote}
             </p>
 
-            <div className="mt-8 flex w-full max-w-[360px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center [&>*]:justify-center">
+            <div className="mt-8 flex w-full max-w-[360px] flex-col items-stretch gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center [&>*]:justify-center">
               <Link className={CTA_LINK_PRIMARY} href="#proyectos">
                 {PROYECTOS.ver[locale](totalProyectos)}
               </Link>
@@ -542,6 +519,88 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                 {PROYECTOS.apart[locale]}
               </a>
             </div>
+          </div>
+
+          <div
+            className="gs-globo mx-auto hidden w-full max-w-[360px] self-center md:block lg:max-w-[420px]"
+            aria-hidden="true"
+          >
+              <svg viewBox="0 0 240 240" className="block h-auto w-full overflow-visible" role="presentation" focusable="false">
+              <defs>
+              <radialGradient id="hkOcean" cx="40%" cy="34%" r="80%">
+              <stop offset="0%" stopColor="#F4FBF7" />
+              <stop offset="58%" stopColor="#E6F5EC" />
+              <stop offset="100%" stopColor="#D2EBDD" />
+              </radialGradient>
+              <radialGradient id="hkShade" cx="36%" cy="30%" r="78%">
+              <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+              <stop offset="54%" stopColor="#FFFFFF" stopOpacity="0" />
+              <stop offset="100%" stopColor="#0A3D24" stopOpacity="0.20" />
+              </radialGradient>
+              <clipPath id="hkGlobeClip">
+              <circle cx="120" cy="120" r="90" />
+              </clipPath>
+              <pattern id="hkDots" width="6.6" height="6.6" patternUnits="userSpaceOnUse">
+              <circle cx="2.1" cy="2.1" r="1.45" fill="#1F4D32" />
+              </pattern>
+              {/* Equirectangular world map (one 240-wide tile = full globe). */}
+              <g id="hkLand" fill="url(#hkDots)">
+              {/* North America */}
+              <path d="M22 70 C18 60 31 53 45 53 C59 51 75 56 83 64 C87 70 82 79 76 83 C84 87 86 97 80 105 C74 113 64 113 60 121 C58 127 56 133 52 133 C48 129 50 118 46 112 C40 108 34 108 30 100 C24 94 28 86 26 80 C25 76 23 73 22 70 Z" />
+              {/* Greenland */}
+              <path d="M98 52 C106 50 113 54 111 62 C109 69 100 71 96 66 C93 62 94 55 98 52 Z" />
+              {/* South America */}
+              <path d="M70 127 C79 125 89 130 91 140 C93 150 86 159 84 169 C82 179 78 191 72 195 C68 197 65 188 65 180 C65 170 60 162 62 152 C63 143 64 133 70 127 Z" />
+              {/* Europe */}
+              <path d="M116 66 C122 62 132 62 140 66 C146 69 144 76 138 78 C132 80 128 84 122 82 C117 80 112 78 112 72 C112 69 114 67 116 66 Z" />
+              {/* Africa */}
+              <path d="M120 86 C132 84 146 87 152 97 C156 105 152 115 150 124 C156 128 156 136 150 141 C146 151 142 163 134 171 C128 177 124 170 124 162 C124 150 116 143 116 131 C116 118 110 108 112 98 C113 92 115 88 120 86 Z" />
+              {/* Asia */}
+              <path d="M146 74 C150 64 162 58 178 58 C198 56 219 60 228 70 C232 78 226 87 218 89 C224 95 222 105 214 107 C206 109 198 105 192 109 C190 117 188 127 182 129 C178 131 176 122 176 114 C170 116 164 114 162 108 C156 110 150 106 148 98 C146 90 144 82 146 74 Z" />
+              {/* SE Asia / Indonesia */}
+              <ellipse cx="192" cy="120" rx="4" ry="2.4" />
+              <ellipse cx="202" cy="127" rx="5" ry="2.6" />
+              <ellipse cx="210" cy="121" rx="3" ry="2" />
+              {/* Australia */}
+              <path d="M203 143 C211 141 221 143 225 151 C227 159 220 167 212 169 C204 171 198 164 198 156 C198 150 199 146 203 143 Z" />
+              </g>
+              </defs>
+              <circle cx="120" cy="120" r="90" fill="url(#hkOcean)" />
+              <g clipPath="url(#hkGlobeClip)">
+              <g className="hk-globe-rot">
+              <use href="#hkLand" />
+              <use href="#hkLand" x="240" />
+              </g>
+              </g>
+              <circle cx="120" cy="120" r="90" fill="url(#hkShade)" />
+              <g className="hk-grid" stroke="rgba(33,26,18,0.10)" fill="none" strokeWidth="1">
+              <circle cx="120" cy="120" r="90" stroke="rgba(33,26,18,0.18)" />
+              <ellipse cx="120" cy="120" rx="45" ry="90" />
+              <ellipse cx="120" cy="120" rx="90" ry="45" />
+              <line x1="30" y1="120" x2="210" y2="120" />
+              <line x1="120" y1="30" x2="120" y2="210" />
+              </g>
+              <g className="hk-arcs" strokeLinecap="round" fill="none" strokeWidth="2">
+              <path d="M92 150 Q 118 92 140 168" />
+              <path d="M92 150 Q 150 108 172 102" />
+              </g>
+              <circle className="hk-node is-coral" cx="140" cy="168" r="5" />
+              <circle className="hk-node is-blue" cx="172" cy="102" r="5" />
+              <circle className="hk-hub-halo" cx="92" cy="150" r="9" />
+              <circle className="hk-hub-core" cx="92" cy="150" r="5.5" />
+              <ellipse
+              className="hk-orbit"
+              cx="120"
+              cy="120"
+              rx="110"
+              ry="46"
+              fill="none"
+              stroke="#E5D7BC"
+              strokeWidth="1.5" strokeOpacity="0.7"
+              strokeDasharray="3 9"
+              strokeLinecap="round"
+              />
+              </svg>
           </div>
         </div>
       </section>
@@ -587,11 +646,11 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     alt="Apart Research"
-                    className="h-12 w-auto object-contain sm:h-14 md:h-16"
+                    className="h-8 w-auto object-contain sm:h-9 md:h-10"
                     decoding="async"
-                    width={320}
-                    height={120}
-                    src="/globalsouth/apart.png"
+                    width={2106}
+                    height={312}
+                    src="/aisc/aliados/apart.png"
                   />
                 </a>
               </div>
@@ -609,9 +668,44 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
               <span className="text-kicker font-semibold tracking-wider text-aisc-muted uppercase">
                 {s.supportEyebrow}
               </span>
-              <span className="text-display-3 font-semibold text-aisc-forest">
-                Schmidt Sciences
-              </span>
+              <a
+                className="block text-aisc-forest transition-opacity hover:opacity-60"
+                href="https://www.schmidtsciences.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Schmidt Sciences"
+              >
+                <svg
+                  className="h-12 w-auto sm:h-14 md:h-16"
+                  viewBox="0 0 104 34"
+                  role="img"
+                  aria-label="Schmidt Sciences"
+                >
+                  <g fill="currentColor">
+                    <circle cx="61.82" cy="4.02" r="1.99" />
+                    <circle cx="57.26" cy="8.23" r="1.56" />
+                    <circle cx="49.59" cy="9.16" r="2.35" />
+                    <circle cx="67.56" cy="8.92" r="1.11" />
+                    <circle cx="63.18" cy="12.98" r="2.42" />
+                    <circle cx="54.22" cy="14.73" r="3.39" />
+                    <circle cx="46.82" cy="17.28" r="2.04" />
+                    <circle cx="67.89" cy="17.32" r="0.93" />
+                    <circle cx="39.84" cy="18.75" r="1.21" />
+                    <circle cx="62.04" cy="19.12" r="1.19" />
+                  </g>
+                  <text
+                    x="0.5"
+                    y="31"
+                    fill="currentColor"
+                    fontFamily="Georgia, 'Times New Roman', serif"
+                    fontSize="13"
+                    textLength="103"
+                    lengthAdjust="spacingAndGlyphs"
+                  >
+                    Schmidt Sciences
+                  </text>
+                </svg>
+              </a>
             </div>
           </div>
         </div>
@@ -976,46 +1070,6 @@ export function GlobalSouthHackathon({ locale }: { locale: Locale }) {
                     >
                       {s.sourceLabel} ↗
                     </a>
-                  </div>
-                  <div className={`${SUBSECCION} space-y-8`}>
-                    <h2 className={H2}>{s.hubsTitle}</h2>
-                    <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
-                      {regions.map((region, ri) => (
-                        <li key={ri} className={`${TARJETA} space-y-4 p-5`}>
-                          <div>
-                            <h3 className={H3}>
-                              {pick(region.nameEs, region.nameEn)}
-                            </h3>
-                            <p className="text-meta mt-0.5 font-medium text-aisc-muted">
-                              {pick(region.teamsEs, region.teamsEn)} ·{" "}
-                              {pick(region.prizeEs, region.prizeEn)}
-                            </p>
-                          </div>
-                          <ul className="flex flex-wrap gap-2">
-                            {region.cities.map((city, ci) => (
-                              <li
-                                key={ci}
-                                className={`text-meta inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium ${
-                                  city.bogota
-                                    ? "bg-aisc-forest text-aisc-cream"
-                                    : city.tbd
-                                      ? "border border-dashed border-aisc-line text-aisc-muted"
-                                      : "border border-aisc-forest/30 bg-aisc-sand/30 text-aisc-forest"
-                                }`}
-                              >
-                                {es ? (city.nameEs ?? city.name) : city.name}
-                                {city.bogota && (
-                                  <span className="text-kicker font-bold text-aisc-coral">
-                                    · {s.ourHub}
-                                  </span>
-                                )}
-                              </li>
-                            ))}
-                          </ul>
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="text-body-sm text-aisc-muted">{s.hubsNote}</p>
                   </div>
                   <div className={`${SUBSECCION} space-y-8`}>
                     <h2 className={H2}>{s.judgesTitle}</h2>

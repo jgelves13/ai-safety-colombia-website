@@ -93,11 +93,11 @@ export default async function ProyectoPage({ params }: Props) {
       <article className="bg-white pb-20 md:pb-24">
         <BodyMain className="pt-10 md:pt-14">
           <nav aria-label="Migas de pan" className="text-[0.875rem] text-aisc-muted">
-            <Link href="/defacchackathon" className="hover:text-aisc-forest-deep hover:underline">
+  <Link href="/defacchackathon" className="hover:text-aisc-forest-deep">
               DefAcc Hackathon
             </Link>
             <span className="mx-2 text-aisc-line" aria-hidden="true">/</span>
-            <Link href="/defacchackathon#proyectos" className="hover:text-aisc-forest-deep hover:underline">
+  <Link href="/defacchackathon#proyectos" className="hover:text-aisc-forest-deep">
               Proyectos
             </Link>
           </nav>
@@ -219,7 +219,7 @@ export default async function ProyectoPage({ params }: Props) {
               </h2>
               <Link
                 href="/defacchackathon#proyectos"
-                className="text-[0.9375rem] font-medium text-aisc-forest hover:text-aisc-forest-deep hover:underline"
+  className="text-[0.9375rem] font-medium text-aisc-forest hover:text-aisc-forest-deep"
               >
                 Ver todos los proyectos →
               </Link>
