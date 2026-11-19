@@ -50,10 +50,10 @@ export const TEXTOS: Record<Idioma, Textos> = {
           enlaces: ["Ver el técnico", "Ver futuro y riesgos"],
         },
         {
-          kicker: "Tres en 2026",
+          kicker: "Varias veces al año",
           titulo: "Hackatones y sprints",
-          texto: "En uno a tres días armas con tu equipo un proyecto de seguridad de la IA. Este año hicimos el Defensive Acceleration Hackathon con IEEE Computer Society Uniandes y dos sprints con Apart Research.",
-          enlaces: ["Proyectos de def/acc", "Proyectos del sprint"],
+          texto: "En uno a tres días armas con tu equipo un proyecto de seguridad de la IA, presencial en Bogotá u online. No necesitas experiencia previa ni llegar con equipo.",
+          enlaces: ["Ver proyectos"],
         },
         {
           kicker: "Cada quince días",
@@ -107,10 +107,10 @@ export const TEXTOS: Record<Idioma, Textos> = {
           enlaces: ["See Technical", "See Future and Risks"],
         },
         {
-          kicker: "Three in 2026",
+          kicker: "Several times a year",
           titulo: "Hackathons & sprints",
-          texto: "In one to three days you and your team build an AI safety project. This year we ran the Defensive Acceleration Hackathon with IEEE Computer Society Uniandes and two sprints with Apart Research.",
-          enlaces: ["def/acc projects", "Sprint projects"],
+          texto: "In one to three days you and your team build an AI safety project, in person in Bogotá or online. No prior experience needed, and you do not need to arrive with a team.",
+          enlaces: ["See projects"],
         },
         {
           kicker: "Every two weeks",
@@ -164,10 +164,10 @@ export const TEXTOS: Record<Idioma, Textos> = {
           enlaces: ["Ver o técnico", "Ver futuro e riscos"],
         },
         {
-          kicker: "Três em 2026",
+          kicker: "Várias vezes por ano",
           titulo: "Hackathons e sprints",
-          texto: "Em um a três dias você e sua equipe constroem um projeto de segurança da IA. Este ano fizemos o Defensive Acceleration Hackathon com a IEEE Computer Society Uniandes e dois sprints com a Apart Research.",
-          enlaces: ["Projetos do def/acc", "Projetos do sprint"],
+          texto: "Em um a três dias você e sua equipe constroem um projeto de segurança da IA, presencial em Bogotá ou online. Não precisa de experiência prévia nem de chegar com equipe.",
+          enlaces: ["Ver projetos"],
         },
         {
           kicker: "A cada quinze dias",
@@ -215,7 +215,7 @@ const ALIADOS = [
 /** Para cada programa, su ícono y a dónde lleva cada enlace (rutas en español; se traducen abajo; las externas se abren aparte). */
 const PROGRAMAS: { patron: Patron; rutas: string[] }[] = [
   { patron: "seminarios", rutas: ["/seminarios/tecnico", "/seminarios/futuro-y-riesgos"] },
-  { patron: "sprints", rutas: ["/defacchackathon#proyectos", "/aiincidentresponsesprint#proyectos"] },
+  { patron: "sprints", rutas: ["/defacchackathon#proyectos"] },
   { patron: "lectura", rutas: [WHATSAPP] },
   { patron: "charlas", rutas: ["/eventos"] },
   { patron: "whatsapp", rutas: [WHATSAPP] },

@@ -62,7 +62,9 @@ export const TEXTOS: Record<Idioma, Textos> = {
       navPasados: "Eventos pasados",
       proximos: "Próximos eventos",
       zonaHoraria: "Horas en hora de Colombia",
-      sinProximos: "No hay eventos anunciados por ahora. Se anuncian primero en el grupo de WhatsApp y en Luma.",
+      sinProximos: "No hay eventos anunciados por ahora.",
+      avisoWhatsapp: "Avisos por WhatsApp",
+      avisoLuma: "Calendario en Luma",
       sinFiltro: "No hay eventos de este tipo.",
       detalles: "Detalles del evento",
       inscribirse: "Inscribirse en Luma",
@@ -70,7 +72,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
       pasadosIntro: "Charlas, cenas de diálogo y paneles anteriores.",
       destacados: "Destacados",
       verEvento: "Ver el evento",
-      anio: "Pasados",
+      aniosAnteriores: "Años anteriores",
       grabaciones: "Grabaciones",
       ampliar: "Ampliar la imagen",
       cerrar: "Cerrar",
@@ -102,7 +104,9 @@ export const TEXTOS: Record<Idioma, Textos> = {
       navPasados: "Past events",
       proximos: "Upcoming events",
       zonaHoraria: "Times in Colombia time",
-      sinProximos: "No events announced yet. They are announced first in the WhatsApp group and on Luma.",
+      sinProximos: "No events announced yet.",
+      avisoWhatsapp: "Get notified on WhatsApp",
+      avisoLuma: "Luma calendar",
       sinFiltro: "No events of this type.",
       detalles: "Event details",
       inscribirse: "Register on Luma",
@@ -110,7 +114,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
       pasadosIntro: "Previous talks, dinner conversations and panels.",
       destacados: "Highlights",
       verEvento: "View event",
-      anio: "Past",
+      aniosAnteriores: "Previous years",
       grabaciones: "Recordings",
       ampliar: "Enlarge image",
       cerrar: "Close",
@@ -142,7 +146,9 @@ export const TEXTOS: Record<Idioma, Textos> = {
       navPasados: "Eventos anteriores",
       proximos: "Próximos eventos",
       zonaHoraria: "Horários no fuso da Colômbia",
-      sinProximos: "Ainda não há eventos anunciados. Eles são anunciados primeiro no grupo de WhatsApp e no Luma.",
+      sinProximos: "Ainda não há eventos anunciados.",
+      avisoWhatsapp: "Avisos no WhatsApp",
+      avisoLuma: "Calendário no Luma",
       sinFiltro: "Não há eventos deste tipo.",
       detalles: "Detalhes do evento",
       inscribirse: "Inscrever-se no Luma",
@@ -150,7 +156,7 @@ export const TEXTOS: Record<Idioma, Textos> = {
       pasadosIntro: "Palestras, jantares de diálogo e painéis anteriores.",
       destacados: "Destaques",
       verEvento: "Ver o evento",
-      anio: "Anteriores",
+      aniosAnteriores: "Anos anteriores",
       grabaciones: "Gravações",
       ampliar: "Ampliar a imagem",
       cerrar: "Fechar",
@@ -244,6 +250,7 @@ export default async function EventosPagina({ idioma, active }: { idioma: Idioma
         pasados={pasados.map((e) => vista(e, idioma, t, false))}
         t={t.listado}
         calendario={LUMA_PERFIL}
+        whatsapp={WHATSAPP}
         suscripcion={LUMA_WEBCAL}
         pie={
           <>

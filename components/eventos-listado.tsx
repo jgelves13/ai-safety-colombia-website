@@ -60,8 +60,11 @@ export type TextosListado = {
   pasadosIntro: string;
   destacados: string;
   verEvento: string;
-  /** «Pasados» en «Pasados · 2026». */
-  anio: string;
+  /** Los años viejos van juntos y plegados bajo este rótulo. */
+  aniosAnteriores: string;
+  /** Los dos enlaces de la línea de «Próximos» cuando no hay ninguno. */
+  avisoWhatsapp: string;
+  avisoLuma: string;
   grabaciones: string;
   ampliar: string;
   cerrar: string;
@@ -298,12 +301,16 @@ function Lista({ eventos, children }: { eventos: number; children: ReactNode }) 
 }
 
 /* Un destacado de MAIA: la imagen a todo lo ancho y abajo fecha, inscritos y título.
-   Con recorte, este llena la caja; sin él, el flyer va entero sobre una copia difuminada de sí mismo. */
+   Con recorte, este llena la caja; sin él, el flyer va entero sobre una copia difuminada de sí mismo.
+   El destacado no se repite en la lista de su año, así que lleva el ancla que usa
+   la portada y enlaza directo al evento en Luma o Instagram. */
 function Destacado({ evento, t }: { evento: EventoVista; t: TextosListado }) {
   return (
     <a
-      href={`#evento-${evento.id}`}
-      className={`group block overflow-hidden rounded-xl border ${FILETE} bg-aisc-forest-deep text-aisc-sand transition-colors hover:border-[#8cc9a0]/60 ${FOCO}`}
+      id={`evento-${evento.id}`}
+      href={evento.url ?? `#evento-${evento.id}`}
+      {...(evento.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+      className={`group block scroll-mt-28 overflow-hidden rounded-xl border ${FILETE} bg-aisc-forest-deep text-aisc-sand transition-colors hover:border-[#8cc9a0]/60 ${FOCO}`}
     >
       <div aria-hidden="true" className="relative aspect-[16/9] w-full overflow-hidden bg-aisc-forest-deep">
         {evento.portada ? (
@@ -329,12 +336,39 @@ function Destacado({ evento, t }: { evento: EventoVista; t: TextosListado }) {
   );
 }
 
+function Destacados({ eventos, t, arriba = false }: { eventos: EventoVista[]; t: TextosListado; arriba?: boolean }) {
+  return (
+    <section className={arriba ? "" : "mt-9"}>
+      <h2 id="destacados" className="font-display mb-4 scroll-mt-28 text-[1.5rem] font-semibold">
+        {t.destacados}
+      </h2>
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {eventos.map((e) => (
+          <Destacado key={e.id} evento={e} t={t} />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* Los eventos de un año, en su línea de tiempo. */
+function Anio({ eventos, t, ampliar }: { eventos: EventoVista[]; t: TextosListado; ampliar: (e: EventoVista) => void }) {
+  return (
+    <Lista eventos={eventos.length}>
+      {eventos.map((e) => (
+        <Fila key={e.id} evento={e} t={t} proximo={false} ampliar={ampliar} />
+      ))}
+    </Lista>
+  );
+}
+
 export default function EventosListado({
   proximos,
   pasados,
   t,
   calendario,
   suscripcion,
+  whatsapp,
   pie,
 }: {
   proximos: EventoVista[];
@@ -342,6 +376,7 @@ export default function EventosListado({
   t: TextosListado;
   calendario: string;
   suscripcion: string;
+  whatsapp: string;
   /** La nota del final, como la de MAIA bajo el archivo. */
   pie: ReactNode;
 }) {
@@ -353,7 +388,14 @@ export default function EventosListado({
   const pasadosVisibles = pasados.filter(pasa);
   /* Los pasados llegan del más reciente al más viejo, y así se quedan los destacados. */
   const destacados = pasados.filter((e) => e.destacado).slice(0, 4);
-  const anios = [...new Set(pasadosVisibles.map((e) => e.anio))];
+  const conDestacados = filtro === "todos" && destacados.length > 0;
+  /* Con los destacados a la vista, no se repiten en la lista de su año. */
+  const enDestacados = new Set(conDestacados ? destacados.map((e) => e.id) : []);
+  const enLista = pasadosVisibles.filter((e) => !enDestacados.has(e.id));
+  const anios = [...new Set(enLista.map((e) => e.anio))];
+  /* El año más reciente queda abierto; los demás, juntos bajo «Años anteriores». */
+  const [reciente, ...anteriores] = anios;
+  const sinAnunciar = proximos.length === 0;
 
   /* Un destacado lleva a su fila: se abren el año y el detalle que la guardan. */
   useEffect(() => {
@@ -414,70 +456,88 @@ export default function EventosListado({
           </div>
         </div>
 
-        <nav className="flex flex-wrap gap-x-6 gap-y-3 pb-6 text-[1.05rem]">
-          <a className={`font-semibold ${ACENTO} transition-colors hover:text-aisc-coral`} href="#proximos">
-            {t.navProximos}
-          </a>
-          <a className="text-aisc-sand transition-colors hover:text-aisc-coral" href="#pasados">
-            {t.navPasados}
-          </a>
-        </nav>
+        {sinAnunciar ? null : (
+          <nav className="flex flex-wrap gap-x-6 gap-y-3 pb-6 text-[1.05rem]">
+            <a className={`font-semibold ${ACENTO} transition-colors hover:text-aisc-coral`} href="#proximos">
+              {t.navProximos}
+            </a>
+            <a className="text-aisc-sand transition-colors hover:text-aisc-coral" href="#pasados">
+              {t.navPasados}
+            </a>
+          </nav>
+        )}
 
-        <section className="border-t-2 border-[#8cc9a0]/70 pt-7">
-          <header className="mb-4">
-            <h2 id="proximos" className="font-display scroll-mt-28 text-[clamp(1.75rem,4vw,2.3rem)] leading-tight font-semibold">
-              {t.proximos}
-            </h2>
-            <p className={`mt-1 text-[.85rem] ${TENUE}`}>{t.zonaHoraria}</p>
-          </header>
-          <Lista eventos={proximosVisibles.length}>
-            {proximosVisibles.length > 0 ? (
-              proximosVisibles.map((e) => <Fila key={e.id} evento={e} t={t} proximo ampliar={setAmpliada} />)
-            ) : (
-              <p className={`pt-2 pb-6 text-[.9rem] ${TENUE}`}>{proximos.length === 0 ? t.sinProximos : t.sinFiltro}</p>
-            )}
-          </Lista>
-        </section>
+        {/* Sin nada anunciado, los destacados suben arriba y «Próximos» queda en un renglón. */}
+        {sinAnunciar && conDestacados ? <Destacados eventos={destacados} t={t} arriba /> : null}
 
-        <header id="pasados" className={`mt-14 scroll-mt-28 border-t ${FILETE} pt-10 md:mt-16`}>
+        {sinAnunciar ? (
+          <section
+            id="proximos"
+            className={`flex scroll-mt-28 flex-wrap items-baseline gap-x-5 gap-y-2 border-y ${FILETE} py-5 ${conDestacados ? "mt-12" : ""}`}
+          >
+            <h2 className="font-display text-[1.2rem] font-semibold">{t.proximos}</h2>
+            <p className={`text-[.95rem] ${TENUE}`}>{t.sinProximos}</p>
+            <span className="flex flex-wrap gap-x-5">
+              <a className={`${LINK} text-[.95rem]`} href={whatsapp} target="_blank" rel="noopener noreferrer">
+                {t.avisoWhatsapp}
+              </a>
+              <a className={`${LINK} text-[.95rem]`} href={calendario} target="_blank" rel="noopener noreferrer">
+                {t.avisoLuma}
+              </a>
+            </span>
+          </section>
+        ) : (
+          <section className="border-t-2 border-[#8cc9a0]/70 pt-7">
+            <header className="mb-4">
+              <h2 id="proximos" className="font-display scroll-mt-28 text-[clamp(1.75rem,4vw,2.3rem)] leading-tight font-semibold">
+                {t.proximos}
+              </h2>
+              <p className={`mt-1 text-[.85rem] ${TENUE}`}>{t.zonaHoraria}</p>
+            </header>
+            <Lista eventos={proximosVisibles.length}>
+              {proximosVisibles.length > 0 ? (
+                proximosVisibles.map((e) => <Fila key={e.id} evento={e} t={t} proximo ampliar={setAmpliada} />)
+              ) : (
+                <p className={`pt-2 pb-6 text-[.9rem] ${TENUE}`}>{t.sinFiltro}</p>
+              )}
+            </Lista>
+          </section>
+        )}
+
+        <header id="pasados" className={`scroll-mt-28 pt-10 ${sinAnunciar ? "mt-6" : `mt-14 border-t ${FILETE} md:mt-16`}`}>
           <h2 className="font-display mb-2 text-[clamp(1.75rem,4vw,2.3rem)] leading-tight font-semibold">{t.pasados}</h2>
           <p className={TENUE}>{t.pasadosIntro}</p>
         </header>
 
-        {filtro === "todos" && destacados.length > 0 ? (
-          <section className="mt-9 mb-10">
-            <h2 id="destacados" className="font-display mb-4 scroll-mt-28 text-[1.5rem] font-semibold">
-              {t.destacados}
-            </h2>
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-              {destacados.map((e) => (
-                <Destacado key={e.id} evento={e} t={t} />
-              ))}
-            </div>
-          </section>
-        ) : null}
+        {!sinAnunciar && conDestacados ? <Destacados eventos={destacados} t={t} /> : null}
 
         {anios.length === 0 ? <p className={`pt-6 text-[.9rem] ${TENUE}`}>{t.sinFiltro}</p> : null}
-        <div className={`border-b ${FILETE}`}>
-          {anios.map((anio) => {
-            const delAnio = pasadosVisibles.filter((e) => e.anio === anio);
-            return (
-              <details key={anio} className={`border-t ${FILETE}`}>
-                <summary className={`${SUMMARY} py-5 ${FOCO}`}>
-                  <h2 id={`anio-${anio}`} className="font-display scroll-mt-28 text-[1.4rem] font-semibold">
-                    {t.anio} · {anio}
-                  </h2>
-                </summary>
-                <div className="pb-6">
-                  <Lista eventos={delAnio.length}>
-                    {delAnio.map((e) => (
-                      <Fila key={e.id} evento={e} t={t} proximo={false} ampliar={setAmpliada} />
-                    ))}
-                  </Lista>
-                </div>
-              </details>
-            );
-          })}
+        <div className={`${anios.length ? "mt-8" : ""} border-b ${FILETE}`}>
+          {reciente ? (
+            <section className={`border-t ${FILETE} pt-5 pb-6`}>
+              <h3 id={`anio-${reciente}`} className="font-display mb-1 scroll-mt-28 text-[1.4rem] font-semibold">
+                {reciente}
+              </h3>
+              <Anio eventos={enLista.filter((e) => e.anio === reciente)} t={t} ampliar={setAmpliada} />
+            </section>
+          ) : null}
+          {anteriores.length > 0 ? (
+            <details className={`border-t ${FILETE}`}>
+              <summary className={`${SUMMARY} py-5 ${FOCO}`}>
+                <h3 className="font-display text-[1.4rem] font-semibold">{t.aniosAnteriores}</h3>
+              </summary>
+              <div className="pb-6">
+                {anteriores.map((anio) => (
+                  <div key={anio} className="pt-3">
+                    <h4 id={`anio-${anio}`} className={`font-display scroll-mt-28 text-[1.15rem] font-semibold ${ACENTO}`}>
+                      {anio}
+                    </h4>
+                    <Anio eventos={enLista.filter((e) => e.anio === anio)} t={t} ampliar={setAmpliada} />
+                  </div>
+                ))}
+              </div>
+            </details>
+          ) : null}
         </div>
 
         <div className={`mt-8 text-[.85rem] leading-relaxed ${TENUE}`}>{pie}</div>

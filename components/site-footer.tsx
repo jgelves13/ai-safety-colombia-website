@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { CTA_LINK_PRIMARY } from "./ui";
-import { type Idioma, menu } from "@/lib/idiomas";
+import BotonMenu from "./abrir-menu";
+import { type Idioma, menuAgrupado } from "@/lib/idiomas";
 import { RUTA_POLITICA, TEXTOS_POLITICA } from "@/lib/politica-datos";
 
 const WHATSAPP = "https://chat.whatsapp.com/KhjJqDNVviK3aX5S4q79EF";
 
-/* Las mismas seis entradas del encabezado, en el mismo orden y del mismo
-   archivo. Programas, Eventos y Actualidad no están en el menú, así que
-   tampoco acá. */
+/* Las mismas entradas del encabezado, en el mismo orden y del mismo archivo.
+   Un grupo (Programas) no se despliega acá: su nombre sube la página y abre
+   ese submenú arriba. */
 
 /* Lo poco que el pie dice por su cuenta, en los tres idiomas. */
 const TEXTOS: Record<Idioma, {
@@ -83,7 +84,7 @@ const ENLACE = "text-body-sm block py-1.5 text-aisc-sand/75 transition-colors ho
 
 export default function SiteFooter({ idioma = "es" }: { idioma?: Idioma }) {
   const t = TEXTOS[idioma];
-  const navegacion = menu(idioma);
+  const navegacion = menuAgrupado(idioma);
   return (
     <footer className="border-aisc-sand/15 bg-aisc-forest-deep border-t text-aisc-sand">
       <div className="mx-auto w-full max-w-[1400px] px-6 pt-16 pb-8 md:px-12 md:pt-20 lg:px-16">
@@ -112,13 +113,19 @@ export default function SiteFooter({ idioma = "es" }: { idioma?: Idioma }) {
           <nav aria-label={t.secciones}>
             <h2 className={TITULO}>{t.navegacion}</h2>
             <ul className="mt-4 flex flex-col">
-              {navegacion.map((l) => (
-                <li key={l.href}>
-                  <Link className={ENLACE} href={l.href}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
+              {navegacion.map((l) =>
+                "hijos" in l ? (
+                  <li key={l.label}>
+                    <BotonMenu grupo={l.label} className={ENLACE} />
+                  </li>
+                ) : (
+                  <li key={l.href}>
+                    <Link className={ENLACE} href={l.href}>
+                      {l.label}
+                    </Link>
+                  </li>
+                ),
+              )}
             </ul>
           </nav>
 

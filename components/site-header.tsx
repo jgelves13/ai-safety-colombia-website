@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import SelectorIdioma from "./selector-idioma";
 import { BANDERA } from "./banderas";
+import { EVENTO_MENU } from "@/components/abrir-menu";
 import { IDIOMAS_LISTOS, INICIO, NOMBRE_IDIOMA, type EntradaMenu, type HijoMenu, type Idioma, idiomaDe, menuAgrupado, rutaEn } from "@/lib/idiomas";
 
 /* Seis entradas, en el orden en que alguien nuevo las necesita: los programas
@@ -92,9 +93,12 @@ function Opcion({ h, active, cerrar }: { h: HijoMenu; active?: string; cerrar: (
 function Submenu({
   entrada,
   active,
+  escuchar = false,
 }: {
   entrada: Extract<EntradaMenu, { hijos: unknown }>;
   active?: string;
+  /** Solo el encabezado de arriba responde cuando el pie pide abrir el menú. */
+  escuchar?: boolean;
 }) {
   const [abierto, setAbierto] = useState(false);
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
@@ -103,6 +107,18 @@ function Submenu({
   const panel = useRef<HTMLDivElement>(null);
   const dentro = entrada.hijos.some((h) => h.href === active);
   const secciones = porSeccion(entrada.hijos);
+
+  useEffect(() => {
+    if (!escuchar) return;
+    const abrir = (e: Event) => {
+      if ((e as CustomEvent<string>).detail === entrada.label && window.matchMedia("(min-width: 80rem)").matches) {
+        setAbierto(true);
+        boton.current?.focus({ preventScroll: true });
+      }
+    };
+    window.addEventListener(EVENTO_MENU, abrir);
+    return () => window.removeEventListener(EVENTO_MENU, abrir);
+  }, [escuchar, entrada.label]);
 
   useEffect(() => {
     if (!abierto) return;
@@ -207,15 +223,17 @@ function Nav({
   idioma,
   active,
   className,
+  escuchar = false,
 }: {
   idioma: Idioma;
   active?: string;
   className: string;
+  escuchar?: boolean;
 }) {
   return (
     <nav className={className}>
       {menuAgrupado(idioma).map((item) => {
-        if ("hijos" in item) return <Submenu key={item.label} entrada={item} active={active} />;
+        if ("hijos" in item) return <Submenu key={item.label} entrada={item} active={active} escuchar={escuchar} />;
         const current = item.href === active;
         return (
           <Link
@@ -426,6 +444,16 @@ export default function SiteHeader({ active }: { active?: string }) {
     setAbierto(false);
   }, [ruta]);
 
+  /* Cuando el pie pide un submenú y no hay barra de escritorio, se abre el
+     panel, que trae los mismos grupos. */
+  useEffect(() => {
+    const abrir = () => {
+      if (!window.matchMedia("(min-width: 80rem)").matches) setAbierto(true);
+    };
+    window.addEventListener(EVENTO_MENU, abrir);
+    return () => window.removeEventListener(EVENTO_MENU, abrir);
+  }, []);
+
   useEffect(() => {
     const el = floating.current;
     if (!el) return;
@@ -475,7 +503,7 @@ export default function SiteHeader({ active }: { active?: string }) {
         />
         <div className="mx-auto flex h-12 w-full max-w-md items-center gap-4 text-aisc-sand md:h-14 md:max-w-[1440px] md:gap-8">
           <Logo idioma={idioma} />
-          <Nav idioma={idioma} active={active} className="hidden items-center gap-0.5 xl:flex 2xl:gap-2 ml-1" />
+          <Nav idioma={idioma} active={active} escuchar className="hidden items-center gap-0.5 xl:flex 2xl:gap-2 ml-1" />
           <div className="ml-auto flex items-center gap-2">
             <SelectorIdioma />
             <MenuButton idioma={idioma} abierto={abierto} onClick={() => setAbierto((v) => !v)} />
