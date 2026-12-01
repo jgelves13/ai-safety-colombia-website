@@ -6,8 +6,11 @@ import {
   COMPARTIR,
   HORAS,
   INTERES,
+  PLAN_ACEPTA,
+  PLAN_MAX_BYTES,
   PLANTILLA_PLAN,
   enlaceValido,
+  extensionPlan,
 } from "@/lib/seminarios-cierre";
 
 /* Cierre del seminario: plan de carrera (one pager) y encuesta de
@@ -107,7 +110,9 @@ function Opciones<T extends string>({
 
 export default function SeminarioCierreForm({ token, nombre }: { token: string; nombre: string }) {
   const [certificado, setCertificado] = useState(nombre);
+  const [modo, setModo] = useState<"enlace" | "archivo">("enlace");
   const [plan, setPlan] = useState("");
+  const [archivo, setArchivo] = useState<File | null>(null);
   const [compartir, setCompartir] = useState("");
   const [recomienda, setRecomienda] = useState<number | null>(null);
   const [facilitacion, setFacilitacion] = useState<number | null>(null);
@@ -125,8 +130,12 @@ export default function SeminarioCierreForm({ token, nombre }: { token: string; 
   function revisar(): boolean {
     const e: Record<string, string> = {};
     if (!certificado.trim()) e.certificado = "Escribe tu nombre como debe salir en el certificado.";
-    if (!plan.trim()) e.plan = "Pega el enlace a tu plan de carrera.";
-    else if (!enlaceValido(plan)) e.plan = "Revisa el enlace: debe empezar por https://.";
+    if (modo === "enlace") {
+      if (!plan.trim()) e.plan = "Pega el enlace a tu plan de carrera.";
+      else if (!enlaceValido(plan)) e.plan = "Revisa el enlace: debe empezar por https://.";
+    } else if (!archivo) e.plan = "Escoge el archivo de tu plan de carrera.";
+    else if (!extensionPlan(archivo.name)) e.plan = "Sube un PDF o un Word (.docx).";
+    else if (archivo.size > PLAN_MAX_BYTES) e.plan = "El archivo pesa más de 4 MB. Comprímelo o pega un enlace.";
     if (!compartir) e.compartir = "Dinos si podemos compartirlo.";
     if (recomienda === null) e.recomienda = "Escoge un número.";
     if (facilitacion === null) e.facilitacion = "Escoge un número.";
@@ -147,24 +156,24 @@ export default function SeminarioCierreForm({ token, nombre }: { token: string; 
     if (!revisar()) return;
     setEstado("enviando");
     try {
-      const respuesta = await fetch("/api/seminarios/cierre", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          token,
-          certificado,
-          plan,
-          compartir: compartir === "si",
-          recomienda,
-          facilitacion,
-          horas,
-          interes,
-          mejor,
-          mejorar,
-          nota,
-          website: trampa,
-        }),
-      });
+      const datos = new FormData();
+      const campos: Record<string, string> = {
+        token,
+        certificado,
+        plan: modo === "enlace" ? plan : "",
+        compartir: compartir === "si" ? "si" : "no",
+        recomienda: String(recomienda),
+        facilitacion: String(facilitacion),
+        horas,
+        interes,
+        mejor,
+        mejorar,
+        nota,
+        website: trampa,
+      };
+      for (const [k, v] of Object.entries(campos)) datos.append(k, v);
+      if (modo === "archivo" && archivo) datos.append("archivo", archivo);
+      const respuesta = await fetch("/api/seminarios/cierre", { method: "POST", body: datos });
       if (!respuesta.ok) throw new Error(String(respuesta.status));
       setEstado("enviado");
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -234,19 +243,56 @@ export default function SeminarioCierreForm({ token, nombre }: { token: string; 
             <a className={ENLACE} href={PLANTILLA_PLAN} target="_blank" rel="noopener noreferrer">
               usa esta plantilla
             </a>{" "}
-            (Archivo → Hacer una copia). Pega aquí el enlace a tu documento y déjalo con acceso para
-            que cualquier persona con el enlace pueda comentar.
+            (se crea una copia tuya). Pega el enlace a tu documento o sube el archivo.
           </span>
-          <input
-            id="plan"
-            type="url"
-            inputMode="url"
-            placeholder="https://docs.google.com/document/d/…"
-            value={plan}
-            onChange={(e) => setPlan(e.target.value)}
-            maxLength={1000}
-            className={`${INPUT} mt-4`}
-          />
+          <div className="mt-4 flex flex-wrap gap-2">
+            {(
+              [
+                ["enlace", "Pegar enlace"],
+                ["archivo", "Subir archivo"],
+              ] as const
+            ).map(([id, label]) => (
+              <label key={id} className={`${PUNTO} px-4`} htmlFor={`modo-${id}`}>
+                <input
+                  id={`modo-${id}`}
+                  type="radio"
+                  name="modo"
+                  checked={modo === id}
+                  onChange={() => setModo(id)}
+                  className="sr-only"
+                />
+                {label}
+              </label>
+            ))}
+          </div>
+          {modo === "enlace" ? (
+            <>
+              <input
+                id="plan"
+                type="url"
+                inputMode="url"
+                placeholder="https://docs.google.com/document/d/…"
+                value={plan}
+                onChange={(e) => setPlan(e.target.value)}
+                maxLength={1000}
+                className={`${INPUT} mt-4`}
+              />
+              <span className={AYUDA}>
+                Déjalo con acceso para que cualquier persona con el enlace pueda comentar.
+              </span>
+            </>
+          ) : (
+            <>
+              <input
+                id="plan"
+                type="file"
+                accept={PLAN_ACEPTA}
+                onChange={(e) => setArchivo(e.target.files?.[0] ?? null)}
+                className={`${INPUT} mt-4 file:mr-3 file:rounded-full file:border-0 file:bg-aisc-forest file:px-4 file:py-1.5 file:text-aisc-cream`}
+              />
+              <span className={AYUDA}>PDF o Word (.docx), hasta 4 MB.</span>
+            </>
+          )}
           {errores.plan ? <span className={ERROR}>{errores.plan}</span> : null}
         </section>
 
@@ -262,6 +308,11 @@ export default function SeminarioCierreForm({ token, nombre }: { token: string; 
 
         <div className="border-t border-aisc-line pt-10">
           <span className={PARTE}>2 de 2 · Encuesta</span>
+          <p className={AYUDA}>
+            Toda la retroalimentación, buena o mala, nos sirve y nos ayuda a ofrecer mejores
+            programas en próximas ocasiones. Te pedimos total sinceridad: lo que respondas no
+            afecta en nada tu certificado ni tu participación en futuros programas.
+          </p>
         </div>
 
         <section id="campo-recomienda" className="-mt-4">
