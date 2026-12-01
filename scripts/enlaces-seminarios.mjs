@@ -28,6 +28,9 @@ if (!archivo) {
 }
 
 const BASE = process.env.SITIO ?? "https://aisafetycolombia.org";
+/* RUTA=cierre arma el enlace de /seminarios/cierre (plan de carrera y
+   encuesta) en vez del de confirmación. El token es el mismo. */
+const RUTA = process.env.RUTA === "cierre" ? "cierre" : "confirmar";
 
 const base64url = (buf) =>
   buf.toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -77,7 +80,7 @@ for (const linea of lineas) {
       correo,
       seminario,
       remoto ? "sí" : "",
-      `${BASE}/seminarios/confirmar?t=${firmar(nombre, correo, seminario, remoto)}`,
+      `${BASE}/seminarios/${RUTA}?t=${firmar(nombre, correo, seminario, remoto)}`,
     ].join("\t"),
   );
 }
