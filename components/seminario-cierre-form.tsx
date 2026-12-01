@@ -319,8 +319,8 @@ export default function SeminarioCierreForm({ token, nombre }: { token: string; 
           <h2 className={TITULO}>¿Qué tan probable es que recomiendes el seminario?</h2>
           <Escala
             nombre="recomienda"
-            desde={0}
-            hasta={10}
+            desde={1}
+            hasta={5}
             valor={recomienda}
             onChange={setRecomienda}
             izquierda="nada probable"
