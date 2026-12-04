@@ -7,8 +7,8 @@
    (lib/firma-seminario.ts), que trae nombre, correo y seminario. Este módulo
    lo importa el navegador: nada secreto acá. */
 
-/** Hasta cuándo pedimos la entrega para tener el certificado en la ceremonia. */
-export const PLAZO_CIERRE = "el jueves 3 de diciembre a las 11:59 p. m.";
+/* Sin fecha límite: el formulario recibe entregas cuando lleguen y la página no
+   menciona plazo. */
 
 export const PLANTILLA_PLAN =
   "https://docs.google.com/document/d/1bHkyW6QDQuYDAJLEnop5PMe7FX_I31U8VwAjb3jTraE/copy";

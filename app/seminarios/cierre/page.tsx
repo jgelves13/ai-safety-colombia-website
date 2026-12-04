@@ -4,7 +4,6 @@ import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { HERO_CORNER_CLASS, HERO_INNER, HERO_SECTION, PAGE_SHELL } from "@/components/ui";
 import { verificarSeleccionada } from "@/lib/firma-seminario";
-import { PLAZO_CIERRE } from "@/lib/seminarios-cierre";
 import { DATOS_SEMINARIO, type SeminarioId } from "@/lib/seminarios-confirmar";
 
 /* Entrega del plan de carrera y encuesta de cierre. Como /seminarios/confirmar:
@@ -60,8 +59,8 @@ function Marco({
             </h1>
             {d ? (
               <p className="text-body md:text-body-lg max-w-[660px] text-aisc-sand/90">
-                Para recibir tu certificado, entrega tu plan de carrera y responde la encuesta antes
-                del {PLAZO_CIERRE.replace(/^el /, "")}
+                Para recibir tu certificado, entrega tu plan de carrera y responde la encuesta. Si
+                aún no lo has hecho, todavía estás a tiempo.
               </p>
             ) : null}
           </div>
