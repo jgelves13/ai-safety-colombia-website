@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { verificarSeleccionada, type Seleccionada } from "@/lib/firma-seminario";
 import { DATOS_SEMINARIO } from "@/lib/seminarios-confirmar";
+import { estamparNombre } from "@/lib/certificado-seminario";
 import {
   HORAS,
   INTERES,
@@ -20,9 +21,14 @@ const TABLA = "seminar_closings";
 /* Bucket privado: los archivos solo se ven con la llave de servicio o con un
    enlace firmado desde el panel de Supabase. */
 const BUCKET = "planes-carrera";
-/* Bucket privado con los certificados virtuales, uno por persona en
-   <seminario>/<correo-en-slug>.pdf. Si no está, el acuse sale sin adjunto. */
+/* Bucket privado con plantillas de certificado sin nombre, una por persona en
+   <seminario>/<correo-en-slug>.pdf, más la fuente del nombre. Solo tienen
+   plantilla quienes cumplieron la asistencia y aún no tenían certificado: al
+   entregar el cierre se les estampa el nombre que escribieron y se les envía. */
 const BUCKET_CERTIFICADOS = "certificados";
+const FUENTE_CERTIFICADO = "_fuente/InterTight-700.ttf";
+const REMITENTE_CERTIFICADO = "Jose Gelves <jose@aisafetycolombia.org>";
+const RESPONDER_CERTIFICADO = "jose@aisafetycolombia.org";
 const TIPO_POR_EXT = Object.fromEntries(Object.entries(PLAN_TIPOS).map(([t, e]) => [e, t]));
 
 const VENTANA_MS = 10 * 60 * 1000;
@@ -61,25 +67,29 @@ function slugCorreo(correo: string): string {
   return correo.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-function normalizar(nombre: string): string {
-  return nombre.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/\s+/g, " ").trim();
-}
+type Lectura = { estado: "ok"; datos: Uint8Array } | { estado: "no-esta" } | { estado: "error" };
 
-/* Devuelve el PDF del certificado en base64, o null si no está. */
-async function certificado(p: Seleccionada): Promise<string | null> {
+/* Lee un archivo del bucket de certificados. Distingue "no existe" (la persona
+   no tiene plantilla) de una falla de red o de Supabase. */
+async function leerDeCertificados(ruta: string): Promise<Lectura> {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) return null;
+  if (!url || !key) return { estado: "error" };
   try {
-    const res = await fetch(
-      `${url}/storage/v1/object/${BUCKET_CERTIFICADOS}/${p.seminario}/${slugCorreo(p.correo)}.pdf`,
-      { headers: { apikey: key, Authorization: `Bearer ${key}` } },
-    );
-    if (!res.ok) return null;
-    return Buffer.from(await res.arrayBuffer()).toString("base64");
+    const res = await fetch(`${url}/storage/v1/object/${BUCKET_CERTIFICADOS}/${ruta}`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` },
+      cache: "no-store",
+    });
+    if (res.ok) return { estado: "ok", datos: new Uint8Array(await res.arrayBuffer()) };
+    const cuerpo = await res.text();
+    /* Storage responde 400 o 404 con "not_found" cuando el objeto no existe. */
+    if (res.status === 404 || (res.status === 400 && /not.?found/i.test(cuerpo)))
+      return { estado: "no-esta" };
+    console.error("[seminarios/cierre] Storage respondió al leer", ruta, res.status, cuerpo);
+    return { estado: "error" };
   } catch (err) {
-    console.error("[seminarios/cierre] no se pudo leer el certificado", err);
-    return null;
+    console.error("[seminarios/cierre] no se pudo leer", ruta, err);
+    return { estado: "error" };
   }
 }
 
@@ -231,23 +241,112 @@ async function avisarDeLaFalla(e: Entrega): Promise<void> {
   );
 }
 
-async function acusar(e: Entrega): Promise<void> {
-  const d = DATOS_SEMINARIO[e.seminario];
-  /* El PDF ya está hecho con el nombre de la lista; si la persona pidió otro
-     nombre, no se adjunta y se le avisa que llega corregido. */
-  const mismoNombre = normalizar(e.certificado) === normalizar(e.nombre);
-  const pdf = mismoNombre ? await certificado(e) : null;
-  const lineaCertificado = pdf
-    ? "Te adjuntamos tu certificado virtual. Si asististe presencialmente, también lo recibirás en físico en la ceremonia de cierre."
-    : `Con esto cumples los requisitos del certificado, que saldrá a nombre de ${e.certificado}. Te lo enviaremos en versión virtual y, si asististe presencialmente, también lo recibirás en físico en la ceremonia de cierre.`;
-  const saludo = `Hola, ${e.nombre.trim().split(/\s+/)[0]}:`;
-  const recibido = `Recibimos tu plan de carrera y tus respuestas a la encuesta del ${d.nombre}.`;
+function primerNombre(nombre: string): string {
+  return nombre.trim().split(/\s+/)[0];
+}
+
+function escaparHtml(s: string): string {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+/* Envía por Resend y reintenta si responde 429. Devuelve si salió. */
+async function enviarConReintento(mensaje: Record<string, unknown>): Promise<boolean> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return false;
+  for (let intento = 1; intento <= 3; intento++) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+        body: JSON.stringify(mensaje),
+      });
+      if (res.ok) return true;
+      const cuerpo = await res.text();
+      if (res.status !== 429 || intento === 3) {
+        console.error("[seminarios/cierre] Resend rechazó el certificado", res.status, cuerpo);
+        return false;
+      }
+    } catch (err) {
+      console.error("[seminarios/cierre] no salió el certificado", err);
+      return false;
+    }
+    await new Promise((r) => setTimeout(r, 2000));
+  }
+  return false;
+}
+
+/* Si la persona tiene plantilla, le estampa el nombre que escribió en el
+   formulario y le envía el mismo correo de certificado que recibieron los
+   demás el 6 de diciembre. "sin-plantilla": no le corresponde por esta vía.
+   "fallo": le corresponde pero algo falló y hay que enviarlo a mano. */
+async function enviarCertificado(e: Entrega): Promise<"enviado" | "sin-plantilla" | "fallo"> {
+  const plantilla = await leerDeCertificados(`${e.seminario}/${slugCorreo(e.correo)}.pdf`);
+  if (plantilla.estado === "no-esta") return "sin-plantilla";
+  if (plantilla.estado === "error") return "fallo";
+
+  const fuente = await leerDeCertificados(FUENTE_CERTIFICADO);
+  if (fuente.estado !== "ok") return "fallo";
+
+  const nombreCertificado = e.certificado.replace(/\s+/g, " ").trim();
+  let pdf: Uint8Array;
+  try {
+    pdf = await estamparNombre(plantilla.datos, fuente.datos, nombreCertificado);
+  } catch (err) {
+    console.error("[seminarios/cierre] no se pudo estampar el certificado", err);
+    return "fallo";
+  }
+
+  const seminario = DATOS_SEMINARIO[e.seminario].nombre;
+  const html = [
+    `<div><p>Hola, ${escaparHtml(primerNombre(e.nombre))}:</p>`,
+    `<p>Te adjuntamos tu certificado virtual del ${seminario}, a nombre de ${escaparHtml(nombreCertificado)}.</p>`,
+    "<p>Gracias por acompañarnos estas semanas y por enviarnos tu plan de carrera y tus respuestas a la encuesta. Vamos a leerlas con cuidado para mejorar las próximas cohortes.</p>",
+    "<p>Si quieres compartirlo en LinkedIn, puedes agregarlo en la sección Licencias y certificaciones, con AI Safety Colombia como entidad emisora.</p>",
+    '<p>Saludos,<br>Jose Gelves<br>Director, AI Safety Colombia<br><a href="https://aisafetycolombia.org">aisafetycolombia.org</a></p></div>',
+  ].join("");
+  const archivo = `Certificado - ${nombreCertificado.replace(/[\\/:*?"<>|]/g, "")}.pdf`;
+
+  const salio = await enviarConReintento({
+    from: REMITENTE_CERTIFICADO,
+    to: [e.correo],
+    reply_to: RESPONDER_CERTIFICADO,
+    subject: `Tu certificado del ${seminario}`,
+    html,
+    attachments: [{ filename: archivo, content: Buffer.from(pdf).toString("base64") }],
+  });
+  return salio ? "enviado" : "fallo";
+}
+
+/* Le avisa al equipo que a alguien le corresponde el certificado y no salió. */
+async function avisarCertificadoPendiente(e: Entrega): Promise<void> {
   await correo(
-    e.correo,
-    "Recibimos tu plan de carrera y tu retroalimentación",
-    [saludo, "", recibido, "", lineaCertificado, "", "AI Safety Colombia"].join("\n"),
-    pdf ? [{ filename: `Certificado - ${e.nombre}.pdf`, content: pdf }] : [],
+    CORREO_CONTACTO,
+    `[seminarios] Falta enviar a mano el certificado de ${e.nombre}`,
+    [
+      `${e.nombre} <${e.correo}> entregó el cierre y tiene plantilla de certificado, pero no se pudo estampar o enviar.`,
+      `Seminario: ${DATOS_SEMINARIO[e.seminario].nombre}`,
+      `Nombre en el certificado: ${e.certificado}`,
+      `Plantilla: ${BUCKET_CERTIFICADOS}/${e.seminario}/${slugCorreo(e.correo)}.pdf`,
+      "La entrega sí quedó guardada y la persona recibió el acuse.",
+    ].join("\n"),
   );
+}
+
+/* Acuse en texto plano para quien no recibe el certificado en este envío. */
+async function acusar(e: Entrega, certificadoPendiente: boolean): Promise<void> {
+  const d = DATOS_SEMINARIO[e.seminario];
+  const lineas = [
+    `Hola, ${primerNombre(e.nombre)}:`,
+    "",
+    `Recibimos tu plan de carrera y tus respuestas a la encuesta del ${d.nombre}.`,
+    "",
+    certificadoPendiente
+      ? `Tu certificado virtual saldrá a nombre de ${e.certificado} y te lo enviaremos por correo en los próximos días.`
+      : "Gracias por tomarte el tiempo de responder.",
+    "",
+    "AI Safety Colombia",
+  ];
+  await correo(e.correo, "Recibimos tu plan de carrera y tu retroalimentación", lineas.join("\n"));
 }
 
 export async function POST(req: Request) {
@@ -315,6 +414,11 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "guardar" }, { status: 502 });
   }
 
-  await acusar(entrega);
+  /* Quien tiene plantilla recibe el certificado en lugar del acuse. */
+  const certificado = await enviarCertificado(entrega);
+  if (certificado !== "enviado") {
+    await acusar(entrega, certificado === "fallo");
+    if (certificado === "fallo") await avisarCertificadoPendiente(entrega);
+  }
   return NextResponse.json({ ok: true });
 }
